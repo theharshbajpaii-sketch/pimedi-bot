@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic Owner Portal | Admin Dashboard & Live Config</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <!-- Background Orbs -->
+  <div class="ambient-glow orb-1"></div>
+  <div class="ambient-glow orb-2"></div>
+  <div class="ambient-glow orb-3"></div>
+
+  <!-- LOGIN SCREEN (Shown if not authenticated) -->
+  <div id="loginScreen" class="admin-login-wrapper">
+    <div class="glass-card login-card">
+      <div class="login-header">
+        <div class="brand-icon-wrapper mx-auto mb-3">
+          <i data-lucide="lock" class="brand-icon"></i>
+        </div>
+        <h1 class="login-title">Clinic Owner Portal</h1>
+        <p class="login-subtitle">Enter admin password to manage clinic settings &amp; appointments</p>
+      </div>
+
+      <form id="adminLoginForm" onsubmit="Admin.handleLogin(event)" class="mt-4">
+        <div class="form-group">
+          <label for="adminPassword" class="form-label">Admin Security Key / Password</label>
+          <div class="input-wrapper">
+            <i data-lucide="key" class="input-icon"></i>
+            <input type="password" id="adminPassword" class="glass-input" placeholder="Default: admin123" required autofocus>
+          </div>
+          <small class="text-muted mt-2 d-block"><i data-lucide="info" class="icon-xs"></i> Default demo password: <code>admin123</code></small>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg mt-4" id="loginBtn">
+          <i data-lucide="log-in"></i>
+          <span>Authenticate &amp; Enter Dashboard</span>
+        </button>
+
+        <div id="loginAlert" class="booking-alert-msg hidden mt-3"></div>
+      </form>
+
+      <div class="login-footer mt-4">
+        <a href="/" class="link-styled"><i data-lucide="arrow-left" class="icon-xs"></i> Back to Public Landing Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD (Shown when authenticated) -->
+  <div id="dashboardScreen" class="admin-dashboard-wrapper hidden">
+    <!-- Admin Sticky Top Navbar -->
+    <header class="admin-navbar glass-card">
+      <div class="admin-nav-content">
+        <div class="admin-brand">
+          <div class="brand-icon-wrapper">
+            <i data-lucide="shield-check" class="brand-icon"></i>
+          </div>
+          <div>
+            <h2 class="admin-brand-title">Clinic Command Center</h2>
+            <span class="admin-sync-tag"><span class="sync-dot"></span> Real-Time Persistence Active</span>
+          </div>
+        </div>
+
+        <div class="admin-nav-actions">
+          <a href="/" target="_blank" class="btn btn-secondary btn-sm" title="Open Public Landing Page in New Tab">
+            <i data-lucide="external-link" class="icon-sm"></i>
+            <span>View Live Clinic Site</span>
+          </a>
+          <button class="btn btn-glass-sm" onclick="Admin.logout()" title="End Admin Session">
+            <i data-lucide="log-out" class="icon-sm"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Main Container -->
+    <main class="container admin-container mt-4">
+      <!-- Quick Metric Tiles -->
+      <div class="metrics-grid mb-4">
+        <div class="glass-card metric-tile">
+          <div class="metric-icon-box text-teal">
+            <i data-lucide="calendar-check" class="icon-md"></i>
+          </div>
+          <div>
+            <span class="metric-label">Total Bookings</span>
+            <h3 class="metric-value" id="statBookingsCount">0</h3>
+          </div>
+        </div>
+
+        <div class="glass-card metric-tile">
+          <div class="metric-icon-box text-cyan">
+            <i data-lucide="user-check" class="icon-md"></i>
+          </div>
+          <div>
+            <span class="metric-label">Lead Physician</span>
+            <h3 class="metric-value" id="statDoctorName">Dr. Aditi Sharma</h3>
+          </div>
+        </div>
+
+        <div class="glass-card metric-tile">
+          <div class="metric-icon-box text-emerald">
+            <i data-lucide="credit-card" class="icon-md"></i>
+          </div>
+          <div>
+            <span class="metric-label">Consultation Fee</span>
+            <h3 class="metric-value" id="statConsultFee">₹800</h3>
+          </div>
+        </div>
+
+        <div class="glass-card metric-tile">
+          <div class="metric-icon-box text-indigo">
+            <i data-lucide="bot" class="icon-md"></i>
+          </div>
+          <div>
+            <span class="metric-label">Pill AI Assistant</span>
+            <h3 class="metric-value text-teal">Active</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="dashboard-tabs-bar glass-card">
+        <button class="tab-btn active" onclick="Admin.switchTab('settingsTab', this)">
+          <i data-lucide="sliders" class="icon-sm"></i>
+          <span>Clinic &amp; Doctor Config</span>
+        </button>
+        <button class="tab-btn" onclick="Admin.switchTab('appointmentsTab', this)">
+          <i data-lucide="calendar" class="icon-sm"></i>
+          <span>Patient Appointments (<span id="tabAptBadge">0</span>)</span>
+        </button>
+        <button class="tab-btn" onclick="Admin.switchTab('simulatorTab', this)">
+          <i data-lucide="bot" class="icon-sm"></i>
+          <span>Pill Bot Live Test Console</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: CLINIC & DOCTOR CONFIGURATION -->
+      <section id="settingsTab" class="admin-tab-content">
+        <form id="clinicConfigForm" onsubmit="Admin.saveClinicConfig(event)">
+          <div class="config-grid">
+            
+            <!-- CLINIC IDENTITY -->
+            <div class="glass-card config-card">
+              <div class="config-card-header">
+                <i data-lucide="building-2" class="text-teal"></i>
+                <h3>Clinic Identity &amp; Branding</h3>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_clinic_name" class="form-label">Clinic Name *</label>
+                <input type="text" id="cfg_clinic_name" class="glass-input" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_clinic_tagline" class="form-label">Hero Headline Tagline</label>
+                <input type="text" id="cfg_clinic_tagline" class="glass-input">
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_clinic_desc" class="form-label">Short Clinic Description</label>
+                <textarea id="cfg_clinic_desc" class="glass-textarea" rows="2"></textarea>
+              </div>
+
+              <div class="form-row mt-3">
+                <div class="form-group">
+                  <label for="cfg_clinic_phone" class="form-label">Reception Phone *</label>
+                  <input type="text" id="cfg_clinic_phone" class="glass-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="cfg_clinic_emg" class="form-label">Emergency Desk Phone</label>
+                  <input type="text" id="cfg_clinic_emg" class="glass-input">
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_clinic_email" class="form-label">Official Email</label>
+                <input type="email" id="cfg_clinic_email" class="glass-input">
+              </div>
+            </div>
+
+            <!-- DOCTOR PROFILE -->
+            <div class="glass-card config-card">
+              <div class="config-card-header">
+                <i data-lucide="stethoscope" class="text-cyan"></i>
+                <h3>Lead Doctor Profile</h3>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_doc_name" class="form-label">Doctor Name *</label>
+                <input type="text" id="cfg_doc_name" class="glass-input" required>
+              </div>
+
+              <div class="form-row mt-3">
+                <div class="form-group">
+                  <label for="cfg_doc_qual" class="form-label">Degrees &amp; Qualifications *</label>
+                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MBBS, MD (General Medicine)" required>
+                </div>
+                <div class="form-group">
+                  <label for="cfg_doc_exp" class="form-label">Years of Experience</label>
+                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 12+ Years">
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_doc_role" class="form-label">Role / Clinical Designation</label>
+                <input type="text" id="cfg_doc_role" class="glass-input">
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_doc_bio" class="form-label">Doctor Bio &amp; Care Philosophy</label>
+                <textarea id="cfg_doc_bio" class="glass-textarea" rows="3"></textarea>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_doc_specs" class="form-label">Specializations (Comma Separated)</label>
+                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Diabetes, Hypertension, Preventive Health, Flu">
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_doc_langs" class="form-label">Languages Spoken (Comma Separated)</label>
+                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="English, Hindi">
+              </div>
+            </div>
+
+            <!-- FEES & TIMINGS -->
+            <div class="glass-card config-card">
+              <div class="config-card-header">
+                <i data-lucide="clock" class="text-emerald"></i>
+                <h3>Fees &amp; Clinic Schedule</h3>
+              </div>
+
+              <div class="form-row mt-3">
+                <div class="form-group">
+                  <label for="cfg_fee_general" class="form-label">General Consultation Fee *</label>
+                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. ₹800 / $60" required>
+                </div>
+                <div class="form-group">
+                  <label for="cfg_fee_followup" class="form-label">Follow-up Fee (7 Days)</label>
+                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. ₹400">
+                </div>
+              </div>
+
+              <div class="form-row mt-3">
+                <div class="form-group">
+                  <label for="cfg_fee_tele" class="form-label">Tele-Consultation Fee</label>
+                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. ₹700 / $50">
+                </div>
+                <div class="form-group">
+                  <label for="cfg_fee_senior" class="form-label">Senior Citizen Discount Text</label>
+                  <input type="text" id="cfg_fee_senior" class="glass-input" placeholder="15% off for 60+">
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_timing_weekday" class="form-label">Monday - Friday Hours *</label>
+                <input type="text" id="cfg_timing_weekday" class="glass-input" required>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_timing_sat" class="form-label">Saturday Hours</label>
+                <input type="text" id="cfg_timing_sat" class="glass-input">
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_timing_sun" class="form-label">Sunday Schedule / Status</label>
+                <input type="text" id="cfg_timing_sun" class="glass-input">
+              </div>
+            </div>
+
+            <!-- LOCATION & SECURITY -->
+            <div class="glass-card config-card">
+              <div class="config-card-header">
+                <i data-lucide="map-pin" class="text-indigo"></i>
+                <h3>Location, Parking &amp; Admin Password</h3>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_loc_address" class="form-label">Clinic Street Address *</label>
+                <input type="text" id="cfg_loc_address" class="glass-input" required>
+              </div>
+
+              <div class="form-row mt-3">
+                <div class="form-group">
+                  <label for="cfg_loc_city" class="form-label">City &amp; Postal Code</label>
+                  <input type="text" id="cfg_loc_city" class="glass-input">
+                </div>
+                <div class="form-group">
+                  <label for="cfg_loc_landmark" class="form-label">Prominent Landmark</label>
+                  <input type="text" id="cfg_loc_landmark" class="glass-input">
+                </div>
+              </div>
+
+              <div class="form-group mt-3">
+                <label for="cfg_loc_parking" class="form-label">Parking Instructions</label>
+                <input type="text" id="cfg_loc_parking" class="glass-input">
+              </div>
+
+              <div class="admin-password-block mt-4">
+                <h4 class="text-teal font-sm mb-2"><i data-lucide="key" class="icon-xs"></i> Change Admin Password</h4>
+                <div class="form-group">
+                  <label for="cfg_admin_password" class="form-label">New Password (Leave blank to keep unchanged)</label>
+                  <input type="password" id="cfg_admin_password" class="glass-input" placeholder="Enter new password if updating">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sticky Save Bar -->
+          <div class="sticky-save-bar glass-card mt-4">
+            <div class="save-bar-info">
+              <i data-lucide="database" class="text-teal"></i>
+              <span>Updates persist to <code>data/clinic.json</code> and reflect on the public page instantly.</span>
+            </div>
+            <div class="save-bar-actions">
+              <button type="button" class="btn btn-secondary" onclick="Admin.loadClinicConfig()">Reset Form</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="saveConfigBtn">
+                <i data-lucide="save"></i>
+                <span>Save &amp; Sync Configuration</span>
+              </button>
+            </div>
+          </div>
+          <div id="configAlert" class="booking-alert-msg hidden mt-3"></div>
+        </form>
+      </section>
+
+      <!-- TAB 2: APPOINTMENTS MANAGEMENT -->
+      <section id="appointmentsTab" class="admin-tab-content hidden">
+        <div class="glass-card appointments-card">
+          <div class="apt-toolbar">
+            <div class="apt-toolbar-left">
+              <h3 class="apt-heading">Patient Consultation Bookings</h3>
+              <p class="text-muted font-sm">Synchronized from Pill AI Bot and the Public Booking Form</p>
+            </div>
+            <div class="apt-toolbar-actions">
+              <div class="search-box">
+                <i data-lucide="search" class="icon-xs search-icon"></i>
+                <input type="text" id="aptSearchInput" class="glass-input search-input" placeholder="Search by patient name or phone..." oninput="Admin.filterAppointments()">
+              </div>
+              <select id="aptStatusFilter" class="glass-select" onchange="Admin.filterAppointments()">
+                <option value="ALL">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <button class="btn btn-glass-sm" onclick="Admin.loadAppointments()">
+                <i data-lucide="refresh-cw" class="icon-xs"></i> Refresh
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="Admin.exportAppointmentsCSV()">
+                <i data-lucide="download" class="icon-xs"></i> Export CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="glass-table" id="appointmentsTable">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Patient Name</th>
+                  <th>Contact</th>
+                  <th>Date &amp; Slot</th>
+                  <th>Reason for Visit</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="appointmentsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PILL BOT SIMULATOR -->
+      <section id="simulatorTab" class="admin-tab-content hidden">
+        <div class="glass-card simulator-card">
+          <div class="sim-header">
+            <div class="sim-brand">
+              <div class="bot-avatar-frame">
+                <i data-lucide="bot" class="bot-header-icon"></i>
+              </div>
+              <div>
+                <h3>Pill AI Response Test Console</h3>
+                <p class="text-muted font-sm">Test how your updated clinic parameters and medical guardrails respond in real-time.</p>
+              </div>
+            </div>
+            <button class="btn btn-glass-sm" onclick="Admin.clearSimChat()">
+              <i data-lucide="trash-2" class="icon-xs"></i> Clear Sim
+            </button>
+          </div>
+
+          <div class="sim-chat-box mt-3" id="simChatBox">
+            <div class="chat-bubble bot">
+              <div class="bubble-avatar"><i data-lucide="bot" class="icon-xs"></i></div>
+              <div class="bubble-content">
+                Admin test console ready! Type questions like <em>"What is the fee?"</em>, <em>"I have a bad cough and fever"</em>, or <em>"Book appointment"</em> to verify live clinic data &amp; guardrails.
+              </div>
+            </div>
+          </div>
+
+          <form class="chat-input-bar mt-3" onsubmit="Admin.handleSimSend(event)">
+            <input type="text" id="simChatInput" class="chat-input-field" placeholder="Test a patient query (e.g. fee, timings, symptoms, doctor)...">
+            <button type="submit" class="chat-send-btn">
+              <i data-lucide="send" class="icon-sm"></i>
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/admin.js"></script>
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "pill-medi-bot",
+  "version": "1.0.0",
+  "description": "Medical Clinic Landing Page with Pill AI Support Concierge and Admin Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

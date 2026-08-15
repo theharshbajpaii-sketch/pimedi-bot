@@ -1,0 +1,118 @@
+{
+  "clinic": {
+    "name": "Wellness Family Clinic",
+    "tagline": "Personalized, Compassionate Healthcare for Your Entire Family",
+    "shortDescription": "Modern family clinic offering evidence-based primary care, chronic disease management, and personalized health consultations in a calm, welcoming environment.",
+    "phone": "+91 98765 43210",
+    "emergencyPhone": "+91 98765 43299",
+    "email": "care@wellnessfamilyclinic.demo",
+    "address": "Suite 402, 4th Floor, Lotus Health Plaza, Green Park Avenue",
+    "city": "Metropolis, 110016",
+    "landmark": "Opposite Central Botanical Park, Next to Apex Diagnostics",
+    "parking": "Dedicated valet & underground visitor parking available",
+    "mapUrl": "https://maps.google.com/?q=Lotus+Health+Plaza",
+    "adminPassword": "admin123"
+  },
+  "doctor": {
+    "name": "Dr. Aditi Sharma",
+    "qualifications": "MBBS, MD (General Medicine)",
+    "role": "Senior Consultant General Physician & Family Care Specialist",
+    "experience": "12+ Years Clinical Practice",
+    "regNumber": "MCI-489201",
+    "bio": "Dr. Aditi Sharma is an experienced family physician dedicated to patient-centered primary care, preventive medicine, and chronic disease management. She believes in holistic, evidence-guided medical practice with empathetic listening and clear patient guidance.",
+    "languages": ["English", "Hindi"],
+    "specializations": [
+      "Preventive Health & Annual Screenings",
+      "Diabetes, Thyroid & Hypertension Management",
+      "Infectious Diseases & Seasonal Illnesses",
+      "Pediatric & Adolescent Primary Care",
+      "Geriatric Wellness & Chronic Care",
+      "Lifestyle Medicine & Dietary Guidance"
+    ]
+  },
+  "fees": {
+    "general": 800,
+    "generalFormatted": "₹800 / $60",
+    "followUp": 400,
+    "followUpFormatted": "₹400 (within 7 days)",
+    "teleConsultation": 700,
+    "teleConsultationFormatted": "₹700 / $50",
+    "seniorDiscount": "15% off for Senior Citizens (60+)",
+    "paymentModes": ["Credit/Debit Cards", "UPI / Google Pay", "Cash", "Contactless Tap-to-Pay"]
+  },
+  "timings": {
+    "weekday": "Mon - Fri: 09:00 AM – 01:30 PM & 05:00 PM – 08:30 PM",
+    "saturday": "Saturday: 09:30 AM – 02:30 PM (Morning Session Only)",
+    "sunday": "Sunday: Closed (Emergency Tele-triage Available)",
+    "slotDuration": "15-20 minutes",
+    "walkInPolicy": "Walk-ins welcome based on slot availability; appointments given priority."
+  },
+  "insurances": [
+    "Star Health & Allied Insurance",
+    "HDFC ERGO Health",
+    "ICICI Lombard",
+    "Care Health Insurance",
+    "Niva Bupa Health Insurance",
+    "All Major Corporate Cashless TPAs"
+  ],
+  "services": [
+    {
+      "id": "preventive",
+      "title": "Comprehensive Health Checkups",
+      "description": "Thorough head-to-toe physical examinations, vital signs profiling, blood panel reviews, and customized wellness roadmaps.",
+      "icon": "stethoscope"
+    },
+    {
+      "id": "chronic",
+      "title": "Chronic Disease Management",
+      "description": "Continuous protocol-driven monitoring for Type-2 Diabetes, Hypertension, Dyslipidemia, Asthma, and Thyroid disorders.",
+      "icon": "activity"
+    },
+    {
+      "id": "acute",
+      "title": "Fever, Infections & Acute Care",
+      "description": "Rapid diagnosis and evidence-based relief for seasonal viral flu, respiratory infections, gastrointestinal upset, and allergies.",
+      "icon": "shield-plus"
+    },
+    {
+      "id": "pediatric-geriatric",
+      "title": "Family & Elderly Wellness",
+      "description": "Age-appropriate health assessments, medication reconciliation for seniors, vaccination schedules, and gentle family care.",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "teleconsult",
+      "title": "Digital Follow-ups & Telehealth",
+      "description": "Secure virtual consultations for routine follow-ups, test report interpretations, and prescription renewals.",
+      "icon": "video"
+    },
+    {
+      "id": "vaccines",
+      "title": "Adult Immunizations & Travel Vaccines",
+      "description": "Annual Influenza shots, Pneumococcal vaccines, Hepatitis boosters, and pre-travel health immunizations.",
+      "icon": "syringe"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What are Dr. Aditi Sharma's consultation fees?",
+      "answer": "First-time and general consultation is ₹800 ($60). Follow-up visits within 7 days are ₹400. Senior citizens (60+) receive an automatic 15% discount."
+    },
+    {
+      "question": "What are the clinic working hours?",
+      "answer": "Monday through Friday: 9:00 AM – 1:30 PM & 5:00 PM – 8:30 PM. Saturdays: 9:30 AM – 2:30 PM. The clinic is closed on Sundays."
+    },
+    {
+      "question": "Can I walk in without an appointment?",
+      "answer": "Yes, walk-ins are accepted during open hours. However, pre-booked appointments have priority to ensure zero wait time."
+    },
+    {
+      "question": "Where is the clinic located and is there parking?",
+      "answer": "We are located at Suite 402, 4th Floor, Lotus Health Plaza, Green Park Avenue (Opposite Central Botanical Park). We offer free visitor and valet parking."
+    },
+    {
+      "question": "Do you accept health insurance?",
+      "answer": "Yes, we accept major health insurance providers (Star Health, HDFC ERGO, ICICI Lombard, Care, Niva Bupa) and provide stamped itemized bills for corporate TPA reimbursement."
+    }
+  ]
+}

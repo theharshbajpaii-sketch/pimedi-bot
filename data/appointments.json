@@ -1,0 +1,50 @@
+[
+  {
+    "id": "APT-4475",
+    "patientName": "Karan Mehra",
+    "phone": "+91 98111 22233",
+    "email": "",
+    "date": "2026-08-18",
+    "timeSlot": "11:00 AM",
+    "reason": "Annual Health Check",
+    "source": "Automated Test",
+    "status": "Confirmed",
+    "createdAt": "2026-08-15T11:33:41.577Z"
+  },
+  {
+    "id": "APT-8012",
+    "patientName": "Rohan Mehra",
+    "phone": "+91 98201 54321",
+    "email": "rohan.mehra@example.com",
+    "date": "2026-08-16",
+    "timeSlot": "10:30 AM",
+    "reason": "Routine Annual Health Checkup & Blood Pressure Check",
+    "source": "Pill AI Concierge",
+    "status": "Confirmed",
+    "createdAt": "2026-08-15T10:15:00.000Z"
+  },
+  {
+    "id": "APT-8013",
+    "patientName": "Priya Sen",
+    "phone": "+91 97112 33445",
+    "email": "priya.sen@example.com",
+    "date": "2026-08-16",
+    "timeSlot": "05:45 PM",
+    "reason": "Follow-up for Thyroid medication & lab results review",
+    "source": "Web Booking Form",
+    "status": "Confirmed",
+    "createdAt": "2026-08-15T11:40:00.000Z"
+  },
+  {
+    "id": "APT-8014",
+    "patientName": "Sunita Verma",
+    "phone": "+91 99551 22334",
+    "email": "sunita.verma@example.com",
+    "date": "2026-08-17",
+    "timeSlot": "11:15 AM",
+    "reason": "Joint pain consultation & dietary lifestyle advice",
+    "source": "Pill AI Concierge",
+    "status": "Pending",
+    "createdAt": "2026-08-15T14:20:00.000Z"
+  }
+]

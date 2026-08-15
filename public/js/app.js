@@ -10,6 +10,7 @@ const App = {
     this.initSlotPicker();
     this.initDateConstraint();
     this.initMobileMenu();
+    this.initTimezoneDetection();
   },
 
   // Fetch clinic configuration from backend
@@ -111,18 +112,45 @@ const App = {
   initMobileMenu() {
     const btn = document.getElementById('mobileMenuBtn');
     const nav = document.getElementById('navMenu');
+    const backdrop = document.getElementById('mobileNavBackdrop');
+
     if (btn && nav) {
-      btn.addEventListener('click', () => {
-        nav.classList.toggle('active');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = nav.classList.toggle('active');
+        if (backdrop) backdrop.classList.toggle('active', isOpen);
+        document.body.classList.toggle('mobile-menu-open', isOpen);
       });
+
+      // Close menu when clicking backdrop
+      if (backdrop) {
+        backdrop.addEventListener('click', () => {
+          this.closeMobileMenu();
+        });
+      }
 
       // Close menu when clicking links
       nav.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
-          nav.classList.remove('active');
+          this.closeMobileMenu();
         });
       });
+
+      // Close on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          this.closeMobileMenu();
+        }
+      });
     }
+  },
+
+  closeMobileMenu() {
+    const nav = document.getElementById('navMenu');
+    const backdrop = document.getElementById('mobileNavBackdrop');
+    if (nav) nav.classList.remove('active');
+    if (backdrop) backdrop.classList.remove('active');
+    document.body.classList.remove('mobile-menu-open');
   },
 
   // Handle appointment form submission
@@ -184,6 +212,179 @@ const App = {
       submitBtn.disabled = false;
       submitBtn.innerHTML = `<i data-lucide="check-circle"></i> <span>Confirm Appointment</span>`;
       if (window.lucide) lucide.createIcons();
+    }
+  },
+
+  // Timezone Detection & Live Office Hours Status Comparison
+  async initTimezoneDetection() {
+    const badgeContainer = document.getElementById('clinicLiveStatusBadge');
+    if (!badgeContainer) return;
+
+    const clinicTz = this.clinicData?.timings?.timezone || 'America/New_York';
+
+    let visitorTz = null;
+
+    // 1. Fetch visitor timezone from ipapi.co (with 3s abort timeout)
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
+      const response = await fetch('https://ipapi.co/json/', { signal: controller.signal });
+      clearTimeout(timeoutId);
+      if (response.ok) {
+        const ipData = await response.json();
+        if (ipData && ipData.timezone) {
+          visitorTz = ipData.timezone;
+        }
+      }
+    } catch (err) {
+      // If ipapi is blocked by adblockers, timed out, or network error — fail gracefully
+    }
+
+    // 2. Fallback to client browser timezone if ipapi is unavailable
+    if (!visitorTz) {
+      try {
+        visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch (e) {
+        visitorTz = null;
+      }
+    }
+
+    // If still no timezone, fail gracefully without showing badge
+    if (!visitorTz) return;
+
+    this.renderLiveStatusBadge(badgeContainer, clinicTz, visitorTz);
+  },
+
+  renderLiveStatusBadge(container, clinicTz, visitorTz) {
+    try {
+      const now = new Date();
+
+      // Format current time in clinic timezone
+      const clinicFormatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: clinicTz,
+        weekday: 'short',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: false
+      });
+
+      const parts = clinicFormatter.formatToParts(now);
+      const map = {};
+      parts.forEach(p => map[p.type] = p.value);
+
+      const day = map.weekday; // 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'
+      const hour = parseInt(map.hour, 10);
+      const minute = parseInt(map.minute, 10);
+      const timeNum = hour + (minute / 60);
+
+      let isOpen = false;
+      let diffMinutes = 0;
+      let nextActionLabel = '';
+
+      const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day);
+
+      if (isWeekday) {
+        if (timeNum >= 8.0 && timeNum < 17.0) {
+          isOpen = true;
+          diffMinutes = Math.round((17.0 - timeNum) * 60);
+          nextActionLabel = 'Closes at 5:00 PM EDT';
+        } else if (timeNum < 8.0) {
+          isOpen = false;
+          diffMinutes = Math.round((8.0 - timeNum) * 60);
+          nextActionLabel = 'Opens today at 8:00 AM EDT';
+        } else {
+          isOpen = false;
+          if (day === 'Fri') {
+            diffMinutes = Math.round(((24.0 - timeNum) + 9.0) * 60);
+            nextActionLabel = 'Opens Sat at 9:00 AM EDT';
+          } else {
+            diffMinutes = Math.round(((24.0 - timeNum) + 8.0) * 60);
+            nextActionLabel = 'Opens tomorrow at 8:00 AM EDT';
+          }
+        }
+      } else if (day === 'Sat') {
+        if (timeNum >= 9.0 && timeNum < 13.0) {
+          isOpen = true;
+          diffMinutes = Math.round((13.0 - timeNum) * 60);
+          nextActionLabel = 'Closes at 1:00 PM EDT';
+        } else if (timeNum < 9.0) {
+          isOpen = false;
+          diffMinutes = Math.round((9.0 - timeNum) * 60);
+          nextActionLabel = 'Opens today at 9:00 AM EDT';
+        } else {
+          isOpen = false;
+          diffMinutes = Math.round(((24.0 - timeNum) + 24.0 + 8.0) * 60);
+          nextActionLabel = 'Opens Mon at 8:00 AM EDT';
+        }
+      } else if (day === 'Sun') {
+        isOpen = false;
+        diffMinutes = Math.round(((24.0 - timeNum) + 8.0) * 60);
+        nextActionLabel = 'Opens Mon at 8:00 AM EDT';
+      }
+
+      // Compute target Date in visitor's local timezone
+      const targetDate = new Date(now.getTime() + diffMinutes * 60 * 1000);
+
+      // Check if visitor is in same timezone as clinic
+      const isSameTimezone = (visitorTz === clinicTz || (clinicTz.includes('New_York') && visitorTz.includes('New_York')));
+
+      const visitorFormatter = new Intl.DateTimeFormat('en-US', {
+        timeZone: visitorTz,
+        weekday: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true,
+        timeZoneName: 'short'
+      });
+
+      const visitorLocalTimeStr = visitorFormatter.format(targetDate);
+
+      let html = '';
+      if (isOpen) {
+        html = `
+          <div class="live-status-pill open">
+            <span class="live-pulse-dot"></span>
+            <span class="live-status-text">Open now</span>
+            <span class="live-status-sub">• ${nextActionLabel}</span>
+          </div>
+        `;
+        if (!isSameTimezone) {
+          html += `
+            <div class="live-tz-note">
+              <i data-lucide="globe" class="icon-xs"></i>
+              <span>Your local time: <strong>${visitorLocalTimeStr}</strong></span>
+            </div>
+          `;
+        }
+      } else {
+        html = `
+          <div class="live-status-pill closed">
+            <span class="live-status-dot-closed"></span>
+            <span class="live-status-text">Closed — ${nextActionLabel.toLowerCase()}</span>
+          </div>
+        `;
+        if (!isSameTimezone) {
+          html += `
+            <div class="live-tz-note">
+              <i data-lucide="globe" class="icon-xs"></i>
+              <span>In your local time: <strong>${visitorLocalTimeStr}</strong></span>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = html;
+      container.style.display = 'flex';
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    } catch (e) {
+      console.warn('Could not compute clinic live status badge:', e);
+      container.style.display = 'none';
     }
   }
 };

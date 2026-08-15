@@ -206,39 +206,59 @@ app.patch('/api/appointments/:id', (req, res) => {
 // PILL AI CHATBOT ENGINE & GUARDRAIL API
 // ==========================================
 
-// Medical symptom detection list for strict guardrail
+// Medical symptom detection list for strict guardrail (English & Hindi)
 const SYMPTOM_KEYWORDS = [
+  // English
   'symptom', 'pain', 'fever', 'cough', 'cold', 'headache', 'stomach', 'ache', 'vomit',
   'nausea', 'rash', 'dizzy', 'dizziness', 'chest pain', 'infected', 'infection', 'throat',
   'medicine', 'medication', 'drug', 'antibiotic', 'paracetamol', 'ibuprofen', 'tablet',
   'syrup', 'dosage', 'dose', 'prescribe', 'prescription', 'diagnose', 'diagnosis',
   'blood pressure', 'high bp', 'sugar level', 'diabetes', 'vomiting', 'diarrhea',
   'breath', 'shortness of breath', 'allergy', 'allergic', 'swelling', 'bleed', 'injury',
-  'wound', 'migraine', 'flu', 'covid', 'stomachache', 'back pain', 'joint pain'
+  'wound', 'migraine', 'flu', 'covid', 'stomachache', 'back pain', 'joint pain',
+  // Hindi (Devanagari)
+  'बुखार', 'दर्द', 'सिरदर्द', 'खांसी', 'जुकाम', 'उल्टी', 'दस्त', 'चक्कर', 'सीने में दर्द',
+  'गले में खराश', 'दवा', 'दवाई', 'गोली', 'एंटीबायोटिक', 'इलाज', 'बीमारी', 'बीपी', 'शुगर',
+  'डायबिटीज', 'पेट दर्द', 'जोड़ों का दर्द', 'सांस फूलना', 'एलर्जी', 'चोट', 'जख्म', 'माइग्रेन',
+  'दवाइयां', 'खुराक', 'नुस्खा', 'तबीयत खराब', 'बीमार',
+  // Hindi (Phonetic / Hinglish terms)
+  'bukhar', 'sirdard', 'khasi', 'jukam', 'pet dard', 'dawa', 'dawakhana', 'tabiyat', 'bimar'
 ];
 
 function containsSymptomOrMedicalAdviceRequest(text) {
   const lower = text.toLowerCase();
-  // Check if any keyword appears as whole word or partial match
-  return SYMPTOM_KEYWORDS.some(kw => lower.includes(kw));
+  return SYMPTOM_KEYWORDS.some(kw => lower.includes(kw) || text.includes(kw));
 }
 
 app.post('/api/chat', (req, res) => {
-  const { message, history, context } = req.body;
+  const { message, history, lang = 'en' } = req.body;
   if (!message) {
     return res.status(400).json({ error: 'Message text is required' });
   }
 
+  const isHindi = (lang === 'hi');
   const clinicData = getClinicData();
   const text = message.trim();
   const lower = text.toLowerCase();
 
-  const doctorName = clinicData?.doctor?.name || 'Dr. Aditi Sharma';
-  const clinicName = clinicData?.clinic?.name || 'Wellness Family Clinic';
-  const feeInfo = clinicData?.fees?.generalFormatted || '₹800';
-  const timingsInfo = clinicData?.timings?.weekday || 'Mon-Fri: 9:00 AM - 8:30 PM';
-  const phone = clinicData?.clinic?.phone || '+91 98765 43210';
-  const address = clinicData?.clinic?.address || 'Suite 402, Lotus Health Plaza';
+  const doctorName = clinicData?.doctor?.name || 'Dr. Sarah Mitchell, MD';
+  const clinicName = clinicData?.clinic?.name || 'Maple Grove Family Medicine';
+  const phone = clinicData?.clinic?.phone || '+1 (555) 382-9100';
+  const address = clinicData?.clinic?.address || '482 Maple Grove Drive, Suite 200';
+  const landmark = clinicData?.clinic?.landmark || 'Next to Springfield Community Park';
+  const parking = clinicData?.clinic?.parking || 'Dedicated patient parking lot with ADA ramp';
+  const city = clinicData?.clinic?.city || 'Springfield, OH 45501';
+  const weekday = clinicData?.timings?.weekday || 'Mon – Fri: 8:00 AM – 5:00 PM';
+  const saturday = clinicData?.timings?.saturday || 'Saturday: 9:00 AM – 1:00 PM';
+  const sunday = clinicData?.timings?.sunday || 'Sunday: Closed (On-Call Provider Available)';
+  const genFee = clinicData?.fees?.generalFormatted || '$95';
+  const followFee = clinicData?.fees?.followUpFormatted || '$65 (within 14 days)';
+  const teleFee = clinicData?.fees?.teleConsultationFormatted || '$85';
+  const seniorDisc = clinicData?.fees?.seniorDiscount || '15% Self-Pay & Senior Discount (65+)';
+  const doc = clinicData?.doctor;
+  const qual = doc?.qualifications || 'MD, Board-Certified Family Physician';
+  const exp = doc?.experience || '14+ Years Clinical Practice';
+  const specs = doc?.specializations ? doc.specializations.slice(0, 4).join(', ') : 'Annual Wellness Visits, Diabetes, Hypertension, Preventive Health';
 
   // 1. Direct Booking Request Handling
   if (
@@ -247,8 +267,25 @@ app.post('/api/chat', (req, res) => {
     lower.includes('schedule') ||
     lower.includes('consultation slot') ||
     lower.includes('see doctor') ||
-    lower.includes('want to visit')
+    lower.includes('want to visit') ||
+    text.includes('अपॉइंटमेंट') ||
+    text.includes('बुक') ||
+    text.includes('मिलना है') ||
+    text.includes('दिखाना है') ||
+    text.includes('तारीख')
   ) {
+    if (isHindi) {
+      return res.json({
+        reply: `मुझे **${clinicName}** में **${doctorName}** के साथ आपका अपॉइंटमेंट तय करने में बेहद खुशी होगी! 🗓️\n\nआप यहीं अपनी पसंद की तारीख और समय चुन सकते हैं:`,
+        action: 'show_booking_modal',
+        suggestions: [
+          '📅 तारीख और समय चुनें',
+          '💰 परामर्श शुल्क (फीस)',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता'
+        ]
+      });
+    }
     return res.json({
       reply: `I would be delighted to help you schedule an appointment with **${doctorName}** at **${clinicName}**! 🗓️\n\nYou can pick your preferred date and time slot right here, or click below:`,
       action: 'show_booking_modal',
@@ -263,6 +300,19 @@ app.post('/api/chat', (req, res) => {
 
   // 2. Strict Medical Guardrail Check (Symptoms / Diagnosis / Medication)
   if (containsSymptomOrMedicalAdviceRequest(text)) {
+    if (isHindi) {
+      return res.json({
+        reply: `⚠️ **चिकित्सीय सुरक्षा सूचना**\n\nमैं **पिल (Pill)** हूँ, क्लिनिक का डिजिटल सहायक। प्रशासनिक AI होने के नाते, मैं **चिकित्सीय सलाह, बीमारी का निदान (डायग्नोसिस), या दवाइयाँ बताने के लिए अधिकृत नहीं हूँ**।\n\nआपकी सेहत हमारे लिए सर्वोपरि है। सटीक जांच और सही परामर्श के लिए कृपया **${clinicName}** में **${doctorName}** से व्यक्तिगत रूप से परामर्श लें।\n\nक्या आप अभी डॉक्टर से मिलने का समय (अपॉइंटमेंट) बुक करना चाहते हैं?`,
+        isMedicalGuardrail: true,
+        action: 'offer_booking',
+        suggestions: [
+          `📅 ${doctorName} से परामर्श बुक करें`,
+          '⏰ आज के उपलब्ध स्लॉट देखें',
+          `📞 क्लिनिक को कॉल करें: ${phone}`,
+          '📍 क्लिनिक का पता और दिशा'
+        ]
+      });
+    }
     return res.json({
       reply: `⚠️ **Medical Safety Notice**\n\nI am **Pill**, the clinic's digital assistant. As an administrative AI, I am **strictly programmed not to give medical advice, diagnose illnesses, or suggest medications**.\n\nYour health is our top priority. For accurate diagnosis and personalized medical care, please have **${doctorName}** evaluate you in person at **${clinicName}**.\n\nWould you like me to book a consultation for you right now?`,
       isMedicalGuardrail: true,
@@ -284,13 +334,24 @@ app.post('/api/chat', (req, res) => {
     lower.includes('charge') ||
     lower.includes('rate') ||
     lower.includes('payment') ||
-    lower.includes('how much')
+    lower.includes('how much') ||
+    text.includes('फीस') ||
+    text.includes('शुल्क') ||
+    text.includes('खर्च') ||
+    text.includes('पैसे') ||
+    text.includes('कितना')
   ) {
-    const genFee = clinicData?.fees?.generalFormatted || '₹800 / $60';
-    const followFee = clinicData?.fees?.followUpFormatted || '₹400 (within 7 days)';
-    const teleFee = clinicData?.fees?.teleConsultationFormatted || '₹700';
-    const seniorDisc = clinicData?.fees?.seniorDiscount || '15% off for Senior Citizens (60+)';
-
+    if (isHindi) {
+      return res.json({
+        reply: `**${clinicName}** में परामर्श शुल्क (फीस) का विवरण:\n\n• **पहली बार / सामान्य परामर्श**: ${genFee}\n• **फॉलो-अप परामर्श (7 दिनों के भीतर)**: ${followFee}\n• **टेली-परामर्श (ऑनलाइन)**: ${teleFee}\n• **वरिष्ठ नागरिक (60+ वर्ष)**: ${seniorDisc}\n\n💳 हम UPI (GPay/PhonePe), क्रेडिट/डेबिट कार्ड और नकद भुगतान स्वीकार करते हैं। इंश्योरेंस क्लेम हेतु रसीद प्रदान की जाती है।`,
+        suggestions: [
+          '📅 अपॉइंटमेंट बुक करें',
+          '💳 क्या इंश्योरेंस मान्य है?',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता'
+        ]
+      });
+    }
     return res.json({
       reply: `Here is the current consultation fee structure at **${clinicName}**:\n\n• **First-time / General Visit**: ${genFee}\n• **Follow-up Consultation**: ${followFee}\n• **Tele-Consultation**: ${teleFee}\n• **Senior Citizens (60+)**: ${seniorDisc}\n\n💳 We accept UPI (GPay/PhonePe), Credit/Debit Cards, and Cash. Itemized receipts are provided for insurance claims.`,
       suggestions: [
@@ -311,12 +372,25 @@ app.post('/api/chat', (req, res) => {
     lower.includes('close') ||
     lower.includes('sunday') ||
     lower.includes('saturday') ||
-    lower.includes('when')
+    lower.includes('when') ||
+    text.includes('समय') ||
+    text.includes('टाइम') ||
+    text.includes('कब') ||
+    text.includes('खुलता') ||
+    text.includes('रविवार') ||
+    text.includes('शनिवार')
   ) {
-    const weekday = clinicData?.timings?.weekday || 'Mon - Fri: 09:00 AM – 01:30 PM & 05:00 PM – 08:30 PM';
-    const saturday = clinicData?.timings?.saturday || 'Saturday: 09:30 AM – 02:30 PM';
-    const sunday = clinicData?.timings?.sunday || 'Sunday: Closed (Emergency On-Call)';
-
+    if (isHindi) {
+      return res.json({
+        reply: `**${clinicName}** के खुलने का समय:\n\n• **सोमवार से शुक्रवार**: ${weekday}\n• **शनिवार**: ${saturday}\n• **रविवार**: ${sunday}\n\n✨ *बिना अपॉइंटमेंट के भी आ सकते हैं, लेकिन पहले से बुक किए गए मरीजों को प्राथमिकता दी जाती है।*`,
+        suggestions: [
+          '📅 उपलब्ध स्लॉट बुक करें',
+          '📍 स्थान और पार्किंग',
+          '💰 परामर्श शुल्क',
+          '👩‍⚕️ डॉक्टर की जानकारी'
+        ]
+      });
+    }
     return res.json({
       reply: `**${clinicName}** is open during the following hours:\n\n• **Weekdays**: ${weekday}\n• **Saturdays**: ${saturday}\n• **Sundays**: ${sunday}\n\n✨ *Walk-ins are accommodated, but pre-booked appointments have priority with zero waiting time.*`,
       suggestions: [
@@ -337,12 +411,25 @@ app.post('/api/chat', (req, res) => {
     lower.includes('landmark') ||
     lower.includes('park') ||
     lower.includes('reach') ||
-    lower.includes('map')
+    lower.includes('map') ||
+    text.includes('पता') ||
+    text.includes('कहाँ') ||
+    text.includes('स्थान') ||
+    text.includes('रास्ता') ||
+    text.includes('पार्किंग') ||
+    text.includes('मैप')
   ) {
-    const landmark = clinicData?.clinic?.landmark || 'Opposite Central Botanical Park';
-    const parking = clinicData?.clinic?.parking || 'Free visitor & valet parking available';
-    const city = clinicData?.clinic?.city || 'Metropolis, 110016';
-
+    if (isHindi) {
+      return res.json({
+        reply: `📍 **क्लिनिक का पता और दिशा-निर्देश**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **पहचान स्थल (Landmark)**: ${landmark}\n• **पार्किंग**: ${parking}\n• **रिसेप्शन डेस्क**: ${phone}\n\nक्लिनिक मेट्रो और मुख्य सड़क से बहुत नज़दीक है और 4th फ्लोर तक लिफ्ट की सुविधा है।`,
+        suggestions: [
+          '📅 अपॉइंटमेंट बुक करें',
+          '⏰ क्लिनिक का समय',
+          '💰 परामर्श शुल्क',
+          `📞 फोन करें: ${phone}`
+        ]
+      });
+    }
     return res.json({
       reply: `📍 **Clinic Location & Directions**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **Landmark**: ${landmark}\n• **Parking**: ${parking}\n• **Contact Desk**: ${phone}\n\nWe are conveniently accessible via metro and main road with easy elevator access to the 4th floor.`,
       suggestions: [
@@ -363,15 +450,24 @@ app.post('/api/chat', (req, res) => {
     lower.includes('qualification') ||
     lower.includes('experience') ||
     lower.includes('specialist') ||
-    lower.includes('who is')
+    lower.includes('who is') ||
+    text.includes('डॉक्टर') ||
+    text.includes('अनुभव') ||
+    text.includes('योग्यता')
   ) {
-    const doc = clinicData?.doctor;
-    const qual = doc?.qualifications || 'MBBS, MD (General Medicine)';
-    const exp = doc?.experience || '12+ Years Clinical Practice';
-    const specs = doc?.specializations ? doc.specializations.slice(0, 4).join(', ') : 'Primary Care, Diabetes, Hypertension';
-
+    if (isHindi) {
+      return res.json({
+        reply: `👩‍⚕️ **${doc?.name || doctorName} के बारे में**:\n\n• **योग्यता**: ${qual}\n• **अनुभव**: ${exp}\n• **विशेषज्ञता**: ${specs}\n• **भाषाएं**: अंग्रेजी, स्पैनिश\n\nडॉ. मिशेल अपने सहृदय व्यवहार, संपूर्ण स्वास्थ्य मूल्यांकन और प्रमाण-आधारित उपचार के लिए जानी जाती हैं।`,
+        suggestions: [
+          `📅 ${doc?.name || doctorName} से मिलें`,
+          '💰 परामर्श शुल्क',
+          '🏥 उपलब्ध सेवाएं',
+          '⏰ समय'
+        ]
+      });
+    }
     return res.json({
-      reply: `👩‍⚕️ **About ${doc?.name || doctorName}**\n\n• **Qualifications**: ${qual}\n• **Experience**: ${exp}\n• **Specializations**: ${specs}\n• **Languages**: English, Hindi\n\nDr. Sharma is known for her compassionate approach, thorough diagnostic evaluation, and evidence-guided treatments.`,
+      reply: `👩‍⚕️ **About ${doc?.name || doctorName}**\n\n• **Qualifications**: ${qual}\n• **Experience**: ${exp}\n• **Specializations**: ${specs}\n• **Languages**: English, Spanish\n\nDr. Mitchell is known for her compassionate approach, thorough preventive care, and evidence-guided primary care practice.`,
       suggestions: [
         `📅 Book Visit with ${doc?.name || doctorName}`,
         '💰 Consultation Fees',
@@ -381,72 +477,59 @@ app.post('/api/chat', (req, res) => {
     });
   }
 
-  // 7. Insurance & Cashless TPA
+  // 7. Insurance & Cashless PPO / Medicare
   if (
     lower.includes('insurance') ||
     lower.includes('mediclaim') ||
-    lower.includes('cashless') ||
+    lower.includes('medicare') ||
+    lower.includes('blue cross') ||
+    lower.includes('aetna') ||
+    lower.includes('cigna') ||
+    lower.includes('united') ||
+    lower.includes('copay') ||
+    lower.includes('ppo') ||
     lower.includes('claim') ||
-    lower.includes('tpa') ||
-    lower.includes('star health') ||
-    lower.includes('hdfc')
+    text.includes('बीमा') ||
+    text.includes('इंश्योरेंस') ||
+    text.includes('मेडिकेयर')
   ) {
-    const insList = clinicData?.insurances ? clinicData.insurances.join(', ') : 'Star Health, HDFC ERGO, ICICI Lombard, Care Health';
+    const insList = clinicData?.insurances ? clinicData.insurances.join(', ') : 'Blue Cross Blue Shield, Aetna, UnitedHealthcare, Cigna, Humana, Medicare';
+    if (isHindi) {
+      return res.json({
+        reply: `🛡️ **स्वास्थ्य बीमा (हेल्थ इंश्योरेंस) और कवरेज**:\n\nहम अधिकांश प्रमुख बीमा योजनाओं को स्वीकार करते हैं जिनमें शामिल हैं:\n• ${insList}\n\nहम रीइंबर्समेंट और HSA/FSA के लिए आइटमयुक्त रसीदें भी प्रदान करते हैं।`,
+        suggestions: [
+          '📅 अपॉइंटमेंट बुक करें',
+          '💰 फीस विवरण',
+          '⏰ क्लिनिक समय',
+          '📍 स्थान'
+        ]
+      });
+    }
     return res.json({
-      reply: `🛡️ **Insurance & Reimbursement**:\n\nWe accept all major health insurance policies including:\n• ${insList}\n\nWe provide stamped diagnostic prescriptions, itemized tax invoices, and doctor consultation receipts for smooth reimbursement claims.`,
+      reply: `🛡️ **Insurance & Payment Options**:\n\nWe accept most major commercial health plans and Medicare, including:\n• ${insList}\n\nWe verify co-pays and deductibles prior to your visit and accept HSA/FSA debit cards. Detailed itemized receipts are provided for all visits.`,
       suggestions: [
         '📅 Book an Appointment',
         '💰 Fee Details',
-        '⏰ Clinic Hours',
+        '⏰ Office Hours',
         '📍 Location'
       ]
     });
   }
 
-  // 8. Services Offered
-  if (
-    lower.includes('service') ||
-    lower.includes('treatment') ||
-    lower.includes('checkup') ||
-    lower.includes('test') ||
-    lower.includes('diabetes') ||
-    lower.includes('thyroid') ||
-    lower.includes('vaccine') ||
-    lower.includes('flu')
-  ) {
+  // 8. Default Greeting / Fallback
+  if (isHindi) {
     return res.json({
-      reply: `🏥 **Our Core Clinical Services**:\n\n1. **Comprehensive Health Checkups** & Annual Screenings\n2. **Chronic Disease Management** (Diabetes, High BP, Thyroid)\n3. **Acute Care** for Fevers, Viral Infections & Stomach Upset\n4. **Geriatric & Family Wellness** (Elderly health & joint care)\n5. **Adult Vaccinations** (Flu shots, Hepatitis, Pneumonia)\n6. **Tele-Consultations** for lab report reviews and follow-ups`,
+      reply: `नमस्ते! 👋 मैं **पिल (Pill)** हूँ, **${clinicName}** का AI सहायक।\n\nमैं आपकी इन चीज़ों में मदद कर सकता हूँ:\n• 📅 ${doctorName} के साथ **अपॉइंटमेंट बुक करना**\n• 💰 **परामर्श शुल्क और छूट की जानकारी**\n• ⏰ **क्लिनिक का समय और दिन**\n• 📍 **स्थान, पता और पार्किंग**\n• 🛡️ **स्वीकृत स्वास्थ्य बीमा (इंश्योरेंस)**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`,
       suggestions: [
-        '📅 Book Health Checkup',
-        '💰 Consultation Fees',
-        '👩‍⚕️ Doctor Profile',
-        '⏰ Working Hours'
+        '📅 अपॉइंटमेंट बुक करें',
+        '💰 परामर्श शुल्क',
+        '⏰ क्लिनिक का समय',
+        '📍 पता और दिशा',
+        '👩‍⚕️ डॉक्टर की जानकारी'
       ]
     });
   }
 
-  // 9. Contact / Phone
-  if (
-    lower.includes('contact') ||
-    lower.includes('phone') ||
-    lower.includes('call') ||
-    lower.includes('number') ||
-    lower.includes('email')
-  ) {
-    const email = clinicData?.clinic?.email || 'care@wellnessfamilyclinic.demo';
-    const emerg = clinicData?.clinic?.emergencyPhone || '+91 98765 43299';
-    return res.json({
-      reply: `📞 **Get in Touch with ${clinicName}**:\n\n• **Main Reception**: ${phone}\n• **Emergency Line**: ${emerg}\n• **Email**: ${email}\n• **Address**: ${address}\n\nOur team is available to assist you Monday through Saturday.`,
-      suggestions: [
-        '📅 Book an Appointment',
-        '⏰ Timings',
-        '📍 Directions',
-        '💰 Fees'
-      ]
-    });
-  }
-
-  // 10. Default Friendly Welcome / Fallback
   return res.json({
     reply: `Hello! 👋 I'm **Pill**, your AI concierge for **${clinicName}**.\n\nI can assist you with:\n• 📅 **Booking an appointment** with ${doctorName}\n• 💰 **Consultation fees & payment info**\n• ⏰ **Clinic timings & available days**\n• 📍 **Location, parking & directions**\n• 🛡️ **Accepted health insurances**\n\nHow can I help you today?`,
     suggestions: [
@@ -454,7 +537,7 @@ app.post('/api/chat', (req, res) => {
       '💰 Consultation Fees',
       '⏰ Clinic Timings',
       '📍 Location & Directions',
-      `👩‍⚕️ Doctor Profile`
+      '👩‍⚕️ Doctor Profile'
     ]
   });
 });

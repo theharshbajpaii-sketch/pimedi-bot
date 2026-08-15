@@ -106,7 +106,7 @@
           </div>
           <div>
             <span class="metric-label">Lead Physician</span>
-            <h3 class="metric-value" id="statDoctorName">Dr. Aditi Sharma</h3>
+            <h3 class="metric-value" id="statDoctorName">Dr. Sarah Mitchell, MD</h3>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
           </div>
           <div>
             <span class="metric-label">Consultation Fee</span>
-            <h3 class="metric-value" id="statConsultFee">₹800</h3>
+            <h3 class="metric-value" id="statConsultFee">$95</h3>
           </div>
         </div>
 
@@ -177,11 +177,11 @@
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_clinic_phone" class="form-label">Reception Phone *</label>
-                  <input type="text" id="cfg_clinic_phone" class="glass-input" required>
+                  <input type="text" id="cfg_clinic_phone" class="glass-input" placeholder="+1 (555) 382-9100" required>
                 </div>
                 <div class="form-group">
-                  <label for="cfg_clinic_emg" class="form-label">Emergency Desk Phone</label>
-                  <input type="text" id="cfg_clinic_emg" class="glass-input">
+                  <label for="cfg_clinic_emg" class="form-label">Urgent / Emergency Phone</label>
+                  <input type="text" id="cfg_clinic_emg" class="glass-input" placeholder="+1 (555) 382-9199">
                 </div>
               </div>
 
@@ -195,43 +195,43 @@
             <div class="glass-card config-card">
               <div class="config-card-header">
                 <i data-lucide="stethoscope" class="text-cyan"></i>
-                <h3>Lead Doctor Profile</h3>
+                <h3>Lead Provider Profile</h3>
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_doc_name" class="form-label">Doctor Name *</label>
+                <label for="cfg_doc_name" class="form-label">Provider Name *</label>
                 <input type="text" id="cfg_doc_name" class="glass-input" required>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_doc_qual" class="form-label">Degrees &amp; Qualifications *</label>
-                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MBBS, MD (General Medicine)" required>
+                  <label for="cfg_doc_qual" class="form-label">Degrees &amp; Board Certifications *</label>
+                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MD, Board-Certified Family Physician" required>
                 </div>
                 <div class="form-group">
                   <label for="cfg_doc_exp" class="form-label">Years of Experience</label>
-                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 12+ Years">
+                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 14+ Years">
                 </div>
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_doc_role" class="form-label">Role / Clinical Designation</label>
-                <input type="text" id="cfg_doc_role" class="glass-input">
+                <label for="cfg_doc_role" class="form-label">Clinical Role / Title</label>
+                <input type="text" id="cfg_doc_role" class="glass-input" placeholder="Lead Primary Care Physician (PCP)">
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_doc_bio" class="form-label">Doctor Bio &amp; Care Philosophy</label>
+                <label for="cfg_doc_bio" class="form-label">Provider Bio &amp; Care Philosophy</label>
                 <textarea id="cfg_doc_bio" class="glass-textarea" rows="3"></textarea>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_specs" class="form-label">Specializations (Comma Separated)</label>
-                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Diabetes, Hypertension, Preventive Health, Flu">
+                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Annual Wellness, Diabetes, Hypertension, Preventive Health">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_langs" class="form-label">Languages Spoken (Comma Separated)</label>
-                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="English, Hindi">
+                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="English, Spanish">
               </div>
             </div>
 
@@ -239,44 +239,44 @@
             <div class="glass-card config-card">
               <div class="config-card-header">
                 <i data-lucide="clock" class="text-emerald"></i>
-                <h3>Fees &amp; Clinic Schedule</h3>
+                <h3>Fees &amp; Office Schedule</h3>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_fee_general" class="form-label">General Consultation Fee *</label>
-                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. ₹800 / $60" required>
+                  <label for="cfg_fee_general" class="form-label">New Patient / General Visit Fee *</label>
+                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. $95" required>
                 </div>
                 <div class="form-group">
-                  <label for="cfg_fee_followup" class="form-label">Follow-up Fee (7 Days)</label>
-                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. ₹400">
+                  <label for="cfg_fee_followup" class="form-label">Established Follow-up Fee (14 Days)</label>
+                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. $65">
                 </div>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_fee_tele" class="form-label">Tele-Consultation Fee</label>
-                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. ₹700 / $50">
+                  <label for="cfg_fee_tele" class="form-label">Telehealth Virtual Visit Fee</label>
+                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. $85">
                 </div>
                 <div class="form-group">
-                  <label for="cfg_fee_senior" class="form-label">Senior Citizen Discount Text</label>
-                  <input type="text" id="cfg_fee_senior" class="glass-input" placeholder="15% off for 60+">
+                  <label for="cfg_fee_senior" class="form-label">Senior / Self-Pay Discount Text</label>
+                  <input type="text" id="cfg_fee_senior" class="glass-input" placeholder="15% Self-Pay & Senior Discount (65+)">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_timing_weekday" class="form-label">Monday - Friday Hours *</label>
-                <input type="text" id="cfg_timing_weekday" class="glass-input" required>
+                <input type="text" id="cfg_timing_weekday" class="glass-input" placeholder="Mon – Fri: 8:00 AM – 5:00 PM" required>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_timing_sat" class="form-label">Saturday Hours</label>
-                <input type="text" id="cfg_timing_sat" class="glass-input">
+                <input type="text" id="cfg_timing_sat" class="glass-input" placeholder="Saturday: 9:00 AM – 1:00 PM">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_timing_sun" class="form-label">Sunday Schedule / Status</label>
-                <input type="text" id="cfg_timing_sun" class="glass-input">
+                <input type="text" id="cfg_timing_sun" class="glass-input" placeholder="Sunday: Closed (On-Call Provider Available)">
               </div>
             </div>
 

@@ -763,8 +763,105 @@
   padding: 2.5rem;
 }
 
-.card-top-icon {
+.timings-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.card-top-icon {
+  margin-bottom: 0.25rem;
+}
+
+.clinic-live-status-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.live-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.live-status-pill.open {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #34d399;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+}
+
+.live-status-pill.closed {
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+}
+
+.live-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: liveStatusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.live-status-dot-closed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #94a3b8;
+}
+
+.live-status-text {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.live-status-sub {
+  font-weight: 400;
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.live-tz-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.5);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.live-tz-note strong {
+  color: var(--cyan-400);
+  font-weight: 600;
+}
+
+@keyframes liveStatusPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
 }
 
 .card-heading {
@@ -1981,6 +2078,27 @@
   text-decoration: none;
 }
 
+.privacy-trust-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.privacy-trust-box p {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.privacy-trust-box strong {
+  color: var(--teal-400);
+}
+
 .medical-disclaimer-box {
   display: flex;
   align-items: flex-start;
@@ -2070,97 +2188,787 @@
   display: block;
 }
 
+/* Language Toggle Pill */
+.lang-toggle-group {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-glass-light);
+  border-radius: var(--radius-full);
+  padding: 2px;
+  gap: 2px;
+  margin-right: 0.35rem;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.lang-btn:hover {
+  color: #ffffff;
+}
+
+.lang-btn.active {
+  background: var(--grad-primary);
+  color: #04101e;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+}
+
+/* Mobile Nav Backdrop & Mobile Nav Actions */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 16, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+}
+
+.mobile-nav-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-nav-actions {
+  display: none;
+}
+
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
 /* ==========================================================================
-   RESPONSIVENESS & BREAKPOINTS
+   RESPONSIVENESS & BREAKPOINTS (DESKTOP -> TABLET -> MOBILE -> 360PX)
    ========================================================================== */
 
+/* --- TABLET (<= 1024px) --- */
 @media (max-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 3rem;
   }
+  
   .doctor-profile-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  
   .profile-sidebar {
     padding-right: 0;
     border-right: none;
     border-bottom: 1px solid var(--border-glass);
     padding-bottom: 2rem;
   }
+  
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  
   .booking-grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
+  
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
   }
+  
   .insurance-content {
     flex-direction: column;
     align-items: flex-start;
   }
+  
   .ins-tags-wrapper {
     justify-content: flex-start;
     min-width: 100%;
   }
 }
 
+/* --- MOBILE & PHONES (<= 768px) --- */
 @media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.35rem;
+  /* Container & Section Spacings */
+  .container {
+    padding: 0 1.25rem;
   }
+
+  .section-padding {
+    padding: 4rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .section-description {
+    font-size: 0.95rem;
+  }
+
+  /* Announcement Top Banner */
+  .top-banner {
+    padding: 0.5rem 0;
+  }
+
+  .top-banner-content {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+
+  .banner-right {
+    font-size: 0.78rem;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .banner-link {
+    min-height: 36px;
+  }
+
+  /* Navbar & Mobile Drawer */
+  .glass-navbar {
+    padding: 0.65rem 0;
+  }
+
+  .brand-title {
+    font-size: 1.05rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.68rem;
+  }
+
+  .brand-icon-wrapper {
+    width: 38px;
+    height: 38px;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
-    right: 0;
-    background: rgba(7, 13, 24, 0.95);
-    backdrop-filter: blur(20px);
+    left: 1rem;
+    right: 1rem;
+    background: rgba(10, 18, 34, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass-light);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     flex-direction: column;
     padding: 1.5rem;
-    border-bottom: 1px solid var(--border-glass);
-    gap: 1.2rem;
+    gap: 0.5rem;
+    z-index: 100;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
   }
+
   .nav-links.active {
     display: flex;
+    animation: slideDownMobileNav 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  @keyframes slideDownMobileNav {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    min-height: 44px;
+  }
+
+  .nav-link:hover, .nav-link:active {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .admin-nav-link {
+    justify-content: flex-start;
+  }
+
+  .mobile-nav-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-glass);
+  }
+
+  .mobile-nav-actions .btn {
+    min-height: 44px;
+  }
+
+  .nav-desktop-chat-btn, .nav-desktop-book-btn {
+    display: none;
+  }
+
   .mobile-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-sm);
   }
+
+  /* Hero Section */
+  .hero-section {
+    padding: 2.75rem 0 2.25rem 0;
+  }
+
+  .hero-grid {
+    gap: 2.25rem;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+    line-height: 1.22;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-highlights {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .hero-trust-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    text-align: center;
+    padding-top: 1.25rem;
+  }
+
+  .stat-separator {
+    display: none;
+  }
+
+  .stat-number {
+    font-size: 1.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  /* Doctor Hero Card */
+  .doctor-hero-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .doctor-name {
+    font-size: 1.45rem;
+  }
+
+  .doctor-degrees {
+    font-size: 0.85rem;
+  }
+
+  .card-action-box .btn {
+    min-height: 44px;
+  }
+
+  /* Doctor Full Profile Section */
+  .doctor-full-profile {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .profile-name {
+    font-size: 1.35rem;
+  }
+
+  .specialties-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .spec-pill {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
+    min-height: 44px;
+  }
+
+  .care-philosophy-card {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  /* Services Grid */
   .services-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
+
+  .service-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .service-link {
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+
+  /* Timings & Fees Section */
   .fees-timings-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
+
+  .timings-card, .fees-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .timings-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .clinic-live-status-badge {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .live-status-pill {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .live-tz-note {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .timing-row {
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .timing-day, .timing-time {
+    font-size: 0.86rem;
+  }
+
+  .fee-row {
+    padding: 0.85rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .insurance-strip {
+    padding: 1.6rem 1.25rem;
+  }
+
+  /* Location Section */
   .location-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
+
+  .location-info-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .loc-action-btns {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .loc-action-btns .btn {
+    min-height: 46px;
+  }
+
+  .map-visual-card {
+    padding: 1.25rem;
+    min-height: 300px;
+  }
+
+  .map-controls-overlay {
+    flex-direction: column;
+    gap: 0.35rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  /* Booking Hero & Form */
+  .booking-hero-container {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .booking-pane-title {
+    font-size: 1.75rem;
+  }
+
+  .glass-form {
+    padding: 1.5rem 1.15rem;
+  }
+
   .form-row {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
+
+  .glass-input, .glass-textarea, .glass-select {
+    font-size: 16px; /* Prevents auto-zoom on mobile iOS/Android */
+    min-height: 44px;
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+  }
+
   .slot-chips-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
   }
+
+  .slot-chip {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    padding: 0.6rem 0.4rem;
+  }
+
+  #submitBookingBtn {
+    min-height: 50px;
+  }
+
+  /* ==========================================================================
+     PILL AI CHATBOT WIDGET - MOBILE RESPONSIVE FULL SHEET (<= 768px)
+     ========================================================================== */
+  .pill-chat-wrapper {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .pill-launcher-btn {
+    width: 58px;
+    height: 58px;
+    min-width: 48px;
+    min-height: 48px;
+    box-shadow: 0 8px 30px rgba(14, 165, 233, 0.45);
+  }
+
+  .pill-bot-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .launcher-tooltip {
+    display: none; /* Hide hover tooltip on touch devices to avoid layout clipping */
+  }
+
+  /* Mobile Full Sheet Chat Panel */
   .pill-chat-window {
-    width: calc(100vw - 2rem);
-    right: -1rem;
-    height: 520px;
+    position: fixed;
+    top: 12px;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    height: auto;
+    max-height: none;
+    border-radius: 20px;
+    z-index: 10000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
   }
+
+  .chat-header {
+    padding: 0.75rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .chat-bot-identity {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .bot-avatar-frame {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+  .bot-name-row {
+    gap: 0.25rem;
+  }
+
+  .bot-name {
+    font-size: 0.95rem;
+  }
+
+  .bot-tag {
+    display: none; /* Hide on mobile header to preserve room for lang and control buttons */
+  }
+
+  .bot-status {
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+  }
+
+  .chat-header-actions {
+    gap: 0.25rem;
+    flex-shrink: 0;
+  }
+
+  .lang-toggle-group {
+    padding: 2px;
+    margin-right: 0;
+  }
+
+  .lang-btn {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.5rem;
+    min-height: 30px;
+  }
+
+  .header-icon-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0.35rem;
+  }
+
+  .chat-guardrail-banner {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.68rem;
+  }
+
+  .chat-messages-container {
+    padding: 0.9rem 0.85rem;
+    gap: 0.8rem;
+  }
+
+  .chat-bubble {
+    max-width: 92%;
+    font-size: 0.88rem;
+  }
+
+  .bubble-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .bubble-content {
+    padding: 0.75rem 0.95rem;
+  }
+
+  .chat-suggestions-carousel {
+    padding: 0.45rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .chip-btn {
+    min-height: 36px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.76rem;
+  }
+
+  .chat-input-bar {
+    padding: 0.75rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .chat-input-field {
+    font-size: 16px; /* iOS zoom prevention */
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+  }
+
+  .chat-send-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Booking Success Modal */
+  .glass-modal {
+    width: 92%;
+    max-width: 400px;
+  }
+
+  .modal-card {
+    padding: 1.6rem 1.15rem;
+  }
+
+  .modal-title {
+    font-size: 1.45rem;
+  }
+
+  /* Footer */
+  .glass-footer {
+    padding: 3.5rem 0 1.5rem 0;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
   }
+
+  .footer-links a {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .footer-bottom {
     flex-direction: column;
     gap: 0.5rem;
     text-align: center;
   }
-  .top-banner-content {
-    flex-direction: column;
+}
+
+/* --- SMALL MOBILES & PHONES (<= 480px / 360px) --- */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section-padding {
+    padding: 3rem 0;
+  }
+
+  .hero-section {
+    padding: 2rem 0 1.75rem 0;
+  }
+
+  .hero-title {
+    font-size: 1.85rem;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .hero-pill-badge {
+    font-size: 0.75rem;
+    padding: 0.35rem 0.7rem;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .hero-trust-bar {
     gap: 0.35rem;
   }
+
+  .stat-number {
+    font-size: 1.15rem;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+  }
+
+  .doctor-hero-card {
+    padding: 1.35rem 1rem;
+  }
+
+  .doctor-name {
+    font-size: 1.35rem;
+  }
+
+  .doctor-meta-grid {
+    padding: 0.65rem;
+    gap: 0.5rem;
+  }
+
+  .meta-label {
+    font-size: 0.68rem;
+  }
+
+  .meta-val {
+    font-size: 0.88rem;
+  }
+
+  .doctor-full-profile, .timings-card, .fees-card, .location-info-card, .booking-hero-container, .glass-form {
+    padding: 1.25rem 0.95rem;
+    border-radius: var(--radius-md);
+  }
+
+  .card-heading {
+    font-size: 1.35rem;
+  }
+
+  .booking-pane-title {
+    font-size: 1.45rem;
+  }
+
+  .slot-chips-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pill-chat-wrapper {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .pill-launcher-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .pill-chat-window {
+    top: 8px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    border-radius: 16px;
+  }
 }
+

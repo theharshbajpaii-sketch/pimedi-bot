@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wellness Family Clinic | Dr. Aditi Sharma | Primary Care & Medical AI Concierge</title>
-  <meta name="description" content="Compassionate, evidence-based primary care and family medicine by Dr. Aditi Sharma at Wellness Family Clinic. Instant appointment booking and 24/7 clinic queries with Pill AI Concierge.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Maple Grove Family Medicine | Dr. Sarah Mitchell, MD | Primary Care & AI Concierge</title>
+  <meta name="description" content="Compassionate, comprehensive primary care and family medicine by Dr. Sarah Mitchell, MD at Maple Grove Family Medicine in Springfield, OH. Instant appointment booking and 24/7 clinic queries with Pill AI Concierge.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,8 +35,8 @@
       <div class="banner-right">
         <span class="banner-item"><i data-lucide="clock" class="icon-sm"></i> Avg Wait: &lt; 10 Mins</span>
         <span class="banner-divider">|</span>
-        <a href="tel:+919876543210" class="banner-link" id="bannerPhoneLink">
-          <i data-lucide="phone-call" class="icon-sm"></i> <span data-bind="clinic.phone">+91 98765 43210</span>
+        <a href="tel:+15553829100" class="banner-link" id="bannerPhoneLink">
+          <i data-lucide="phone-call" class="icon-sm"></i> <span data-bind="clinic.phone">+1 (555) 382-9100</span>
         </a>
       </div>
     </div>
@@ -50,8 +50,8 @@
           <i data-lucide="cross" class="brand-icon"></i>
         </div>
         <div class="brand-text-group">
-          <span class="brand-title" data-bind="clinic.name">Wellness Family Clinic</span>
-          <span class="brand-subtitle">Primary & Preventive Healthcare</span>
+          <span class="brand-title" data-bind="clinic.name">Maple Grove Family Medicine</span>
+          <span class="brand-subtitle">Primary &amp; Preventive Healthcare</span>
         </div>
       </a>
 
@@ -59,28 +59,39 @@
         <a href="#about" class="nav-link">About Clinic</a>
         <a href="#doctor" class="nav-link">Doctor Profile</a>
         <a href="#services" class="nav-link">Services</a>
-        <a href="#fees-timings" class="nav-link">Fees & Timings</a>
+        <a href="#fees-timings" class="nav-link">Fees &amp; Timings</a>
         <a href="#location" class="nav-link">Location</a>
         <a href="/admin" class="nav-link admin-nav-link" title="Clinic Owner Portal">
           <i data-lucide="lock" class="icon-xs"></i> Admin
         </a>
+        <div class="mobile-nav-actions">
+          <button type="button" class="btn btn-secondary btn-block" onclick="PillChat.toggle(); App.closeMobileMenu();">
+            <i data-lucide="bot" class="icon-sm"></i>
+            <span>Ask Pill AI</span>
+          </button>
+          <a href="#book" class="btn btn-primary btn-block" onclick="App.closeMobileMenu();">
+            <i data-lucide="calendar" class="icon-sm"></i>
+            <span>Book Appointment</span>
+          </a>
+        </div>
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm" id="navChatBtn" onclick="PillChat.toggle()">
+        <button class="btn btn-secondary btn-sm nav-desktop-chat-btn" id="navChatBtn" onclick="PillChat.toggle()">
           <i data-lucide="bot" class="icon-sm"></i>
           <span>Ask Pill AI</span>
         </button>
-        <a href="#book" class="btn btn-primary btn-sm">
+        <a href="#book" class="btn btn-primary btn-sm nav-desktop-book-btn" id="navBookBtn">
           <i data-lucide="calendar" class="icon-sm"></i>
           <span>Book Appointment</span>
         </a>
         <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
-          <i data-lucide="menu"></i>
+          <i data-lucide="menu" class="icon-md"></i>
         </button>
       </div>
     </div>
   </header>
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
 
   <main>
     <!-- HERO SECTION -->
@@ -89,33 +100,33 @@
         <div class="hero-content">
           <div class="hero-pill-badge">
             <i data-lucide="shield-check" class="icon-sm text-teal"></i>
-            <span>Board-Certified Family Healthcare</span>
+            <span>Board-Certified Family Medicine &amp; Primary Care</span>
           </div>
 
           <h1 class="hero-title">
-            Compassionate, Evidence-Guided Healthcare for <span class="gradient-text">Your Entire Family</span>
+            Compassionate, Comprehensive Primary Care for <span class="gradient-text">Your Entire Family</span>
           </h1>
 
           <p class="hero-subtitle" data-bind="clinic.tagline">
-            Personalized, compassionate primary healthcare for every stage of life. Skip crowded waiting rooms with guaranteed zero-wait pre-booked appointments.
+            Personalized, evidence-based primary care and annual wellness exams in Springfield, OH. Guaranteed zero-wait appointments with direct online booking.
           </p>
 
           <div class="hero-highlights">
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>Experienced Physician Care</span>
+              <span>Board-Certified MD Care</span>
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>Zero-Wait Appointments</span>
+              <span>Zero-Wait Scheduled Slots</span>
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>Digital Health Records</span>
+              <span>Secure Digital Prescriptions</span>
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>Cashless TPA Accepted</span>
+              <span>Major Insurance &amp; Medicare</span>
             </div>
           </div>
 
@@ -132,8 +143,8 @@
 
           <div class="hero-trust-bar">
             <div class="trust-stat">
-              <span class="stat-number">12+</span>
-              <span class="stat-label">Years Clinical Experience</span>
+              <span class="stat-number">14+</span>
+              <span class="stat-label">Years Clinical Practice</span>
             </div>
             <div class="stat-separator"></div>
             <div class="trust-stat">
@@ -142,7 +153,7 @@
             </div>
             <div class="stat-separator"></div>
             <div class="trust-stat">
-              <span class="stat-number">15m</span>
+              <span class="stat-number">20m</span>
               <span class="stat-label">Dedicated Consult Slots</span>
             </div>
           </div>
@@ -155,7 +166,7 @@
             
             <div class="doctor-badge-status">
               <span class="status-indicator"></span>
-              <span>Available for Consultations</span>
+              <span>Accepting New Patients</span>
             </div>
 
             <div class="doctor-avatar-wrapper">
@@ -170,29 +181,29 @@
             </div>
 
             <div class="doctor-hero-info">
-              <h2 class="doctor-name" data-bind="doctor.name">Dr. Aditi Sharma</h2>
-              <p class="doctor-degrees" data-bind="doctor.qualifications">MBBS, MD (General Medicine)</p>
-              <p class="doctor-title" data-bind="doctor.role">Senior Consultant General Physician</p>
-              <p class="doctor-reg">Reg. No: <span data-bind="doctor.regNumber">MCI-489201</span></p>
+              <h2 class="doctor-name" data-bind="doctor.name">Dr. Sarah Mitchell, MD</h2>
+              <p class="doctor-degrees" data-bind="doctor.qualifications">MD, Board-Certified Family Physician</p>
+              <p class="doctor-title" data-bind="doctor.role">Lead Primary Care Physician (PCP)</p>
+              <p class="doctor-reg">License: <span data-bind="doctor.regNumber">State License #OH-489201</span></p>
             </div>
 
             <div class="doctor-meta-grid">
               <div class="meta-box">
                 <span class="meta-label">Experience</span>
-                <span class="meta-val" data-bind="doctor.experience">12+ Years</span>
+                <span class="meta-val" data-bind="doctor.experience">14+ Years</span>
               </div>
               <div class="meta-box">
-                <span class="meta-label">Consultation</span>
-                <span class="meta-val highlight-fee" data-bind="fees.generalFormatted">₹800 / $60</span>
+                <span class="meta-label">Visit Fee</span>
+                <span class="meta-val highlight-fee" data-bind="fees.generalFormatted">$95</span>
               </div>
             </div>
 
             <div class="card-action-box">
               <a href="#book" class="btn btn-primary btn-block">
                 <i data-lucide="clock"></i>
-                <span>Reserve Next Slot</span>
+                <span>Schedule Next Slot</span>
               </a>
-              <button class="btn btn-glass-sm btn-block" onclick="PillChat.openWithPrompt('Tell me more about Dr. Aditi Sharma')">
+              <button class="btn btn-glass-sm btn-block" onclick="PillChat.openWithPrompt('Tell me more about Dr. Sarah Mitchell')">
                 <i data-lucide="message-square"></i>
                 <span>Ask AI About Doctor</span>
               </button>
@@ -210,7 +221,7 @@
             <i data-lucide="user-check" class="icon-sm"></i>
             <span>Lead Physician Profile</span>
           </div>
-          <h2 class="section-title">Meet Your Family Physician</h2>
+          <h2 class="section-title">Meet Your Primary Care Physician</h2>
           <p class="section-description">Dedicated to personalized care, preventive medicine, and listening to your health concerns with warmth and expertise.</p>
         </div>
 
@@ -220,29 +231,29 @@
               <div class="profile-avatar-large">
                 <i data-lucide="heart-handshake" class="avatar-big-icon"></i>
               </div>
-              <h3 class="profile-name" data-bind="doctor.name">Dr. Aditi Sharma</h3>
-              <p class="profile-qual" data-bind="doctor.qualifications">MBBS, MD (General Medicine)</p>
+              <h3 class="profile-name" data-bind="doctor.name">Dr. Sarah Mitchell, MD</h3>
+              <p class="profile-qual" data-bind="doctor.qualifications">MD, Board-Certified Family Physician</p>
               
               <div class="profile-quick-stats">
                 <div class="pstat-item">
                   <i data-lucide="award" class="text-teal"></i>
                   <div>
                     <strong>Experience</strong>
-                    <span data-bind="doctor.experience">12+ Years</span>
+                    <span data-bind="doctor.experience">14+ Years</span>
                   </div>
                 </div>
                 <div class="pstat-item">
                   <i data-lucide="languages" class="text-cyan"></i>
                   <div>
                     <strong>Languages</strong>
-                    <span data-bind="doctor.languages">English, Hindi</span>
+                    <span data-bind="doctor.languages">English, Spanish</span>
                   </div>
                 </div>
                 <div class="pstat-item">
                   <i data-lucide="map-pin" class="text-indigo"></i>
                   <div>
                     <strong>Location</strong>
-                    <span data-bind="clinic.city">Metropolis</span>
+                    <span data-bind="clinic.city">Springfield, OH</span>
                   </div>
                 </div>
               </div>
@@ -256,19 +267,19 @@
               <div class="bio-block">
                 <h4 class="block-heading"><i data-lucide="file-text" class="icon-sm text-teal"></i> Professional Biography</h4>
                 <p class="bio-text" data-bind="doctor.bio">
-                  Dr. Aditi Sharma is an experienced family physician dedicated to patient-centered primary care, preventive medicine, and chronic disease management. She believes in holistic, evidence-guided medical practice with empathetic listening and clear patient guidance.
+                  Dr. Sarah Mitchell is a board-certified family medicine physician dedicated to relationship-centered primary care, preventive screenings, and chronic illness management. She emphasizes holistic health, lifestyle medicine, and clear, empathetic communication.
                 </p>
               </div>
 
               <div class="specialties-block mt-4">
                 <h4 class="block-heading"><i data-lucide="sparkle" class="icon-sm text-cyan"></i> Areas of Clinical Expertise</h4>
                 <div class="specialties-grid" id="specializationsList">
-                  <div class="spec-pill"><i data-lucide="activity"></i> Preventive Health & Screenings</div>
-                  <div class="spec-pill"><i data-lucide="heart-pulse"></i> Diabetes & Thyroid Management</div>
-                  <div class="spec-pill"><i data-lucide="shield-plus"></i> Hypertension & Heart Health</div>
-                  <div class="spec-pill"><i data-lucide="thermometer"></i> Seasonal Flu & Acute Infections</div>
-                  <div class="spec-pill"><i data-lucide="smile"></i> Geriatric & Adolescent Care</div>
-                  <div class="spec-pill"><i data-lucide="apple"></i> Lifestyle & Nutrition Guidance</div>
+                  <div class="spec-pill"><i data-lucide="activity"></i> Annual Wellness &amp; Screenings</div>
+                  <div class="spec-pill"><i data-lucide="heart-pulse"></i> Diabetes &amp; Thyroid Care</div>
+                  <div class="spec-pill"><i data-lucide="shield-plus"></i> Hypertension &amp; Heart Health</div>
+                  <div class="spec-pill"><i data-lucide="thermometer"></i> Acute Illness &amp; Same-Day Care</div>
+                  <div class="spec-pill"><i data-lucide="smile"></i> Family &amp; Senior Wellness</div>
+                  <div class="spec-pill"><i data-lucide="apple"></i> Lifestyle &amp; Nutrition Guidance</div>
                 </div>
               </div>
 
@@ -278,7 +289,7 @@
                 </div>
                 <div class="philosophy-text">
                   <h5>Philosophy of Care</h5>
-                  <p>"True healthcare goes beyond treating symptoms. It starts with building trust, understanding each family's unique context, and empowering patients with clear knowledge for lifelong wellness."</p>
+                  <p>"Primary care is the foundation of lifelong health. By listening deeply, understanding each patient's individual story, and practicing proactive preventive medicine, we empower our patients and their families to thrive."</p>
                 </div>
               </div>
             </div>
@@ -295,18 +306,17 @@
             <i data-lucide="stethoscope" class="icon-sm"></i>
             <span>Comprehensive Care</span>
           </div>
-          <h2 class="section-title">Clinical Services & Specializations</h2>
+          <h2 class="section-title">Clinical Services &amp; Specializations</h2>
           <p class="section-description">Modern diagnostic support and individualized treatment programs tailored to all members of your family.</p>
         </div>
 
         <div class="services-grid" id="servicesGrid">
-          <!-- Dynamically populated / Fallback static -->
           <div class="glass-card service-card">
             <div class="service-icon-box">
               <i data-lucide="stethoscope"></i>
             </div>
-            <h3 class="service-title">Comprehensive Health Checkups</h3>
-            <p class="service-desc">Thorough physical examinations, vital signs profiling, blood panel reviews, and personalized wellness roadmaps.</p>
+            <h3 class="service-title">Annual Wellness &amp; Preventive Exams</h3>
+            <p class="service-desc">Comprehensive physical examinations, routine lab screenings, biometric profiling, and individualized health roadmaps.</p>
             <div class="service-footer">
               <span class="service-tag">Annual / Routine</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
@@ -317,10 +327,10 @@
             <div class="service-icon-box icon-cyan">
               <i data-lucide="activity"></i>
             </div>
-            <h3 class="service-title">Chronic Disease Management</h3>
-            <p class="service-desc">Continuous protocol-driven monitoring for Type-2 Diabetes, Hypertension, Dyslipidemia, Asthma, and Thyroid disorders.</p>
+            <h3 class="service-title">Chronic Condition Management</h3>
+            <p class="service-desc">Protocol-driven ongoing care for Type-2 Diabetes, Hypertension, Hyperlipidemia, Asthma, and Thyroid conditions.</p>
             <div class="service-footer">
-              <span class="service-tag">Long-term Wellness</span>
+              <span class="service-tag">Ongoing Care</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
@@ -329,8 +339,8 @@
             <div class="service-icon-box icon-emerald">
               <i data-lucide="shield-plus"></i>
             </div>
-            <h3 class="service-title">Fever, Infections & Acute Care</h3>
-            <p class="service-desc">Rapid diagnosis and evidence-based relief for seasonal viral flu, respiratory infections, stomach upset, and allergies.</p>
+            <h3 class="service-title">Acute Illness &amp; Same-Day Care</h3>
+            <p class="service-desc">Prompt diagnosis and evidence-guided relief for seasonal flu, strep throat, sinus infections, stomach bugs, and allergies.</p>
             <div class="service-footer">
               <span class="service-tag">Prompt Treatment</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
@@ -341,8 +351,8 @@
             <div class="service-icon-box icon-indigo">
               <i data-lucide="heart-pulse"></i>
             </div>
-            <h3 class="service-title">Family & Elderly Wellness</h3>
-            <p class="service-desc">Age-appropriate health assessments, medication reviews for seniors, arthritis care, and gentle family consultations.</p>
+            <h3 class="service-title">Family &amp; Senior Healthcare</h3>
+            <p class="service-desc">Pediatric well-child visits, senior medication reconciliation, joint care, and coordinated multi-generational wellness.</p>
             <div class="service-footer">
               <span class="service-tag">All Ages</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
@@ -353,10 +363,10 @@
             <div class="service-icon-box icon-teal">
               <i data-lucide="video"></i>
             </div>
-            <h3 class="service-title">Digital Follow-ups & Telehealth</h3>
-            <p class="service-desc">Secure virtual consultations for routine follow-ups, laboratory test report interpretations, and prescription renewals.</p>
+            <h3 class="service-title">Telehealth Virtual Visits</h3>
+            <p class="service-desc">Secure video visits for routine follow-ups, lab review discussions, and prescription renewals from the comfort of home.</p>
             <div class="service-footer">
-              <span class="service-tag">Remote Care</span>
+              <span class="service-tag">Virtual Care</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
@@ -365,10 +375,10 @@
             <div class="service-icon-box icon-purple">
               <i data-lucide="syringe"></i>
             </div>
-            <h3 class="service-title">Adult Immunizations & Vaccines</h3>
-            <p class="service-desc">Annual Influenza shots, Pneumococcal vaccines, Hepatitis boosters, and pre-travel health immunizations.</p>
+            <h3 class="service-title">Adult &amp; Travel Immunizations</h3>
+            <p class="service-desc">Annual Flu vaccinations, Tdap boosters, Pneumococcal immunizations, Shingles vaccines, and pre-travel health guidance.</p>
             <div class="service-footer">
-              <span class="service-tag">Preventive</span>
+              <span class="service-tag">Immunizations</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
@@ -384,37 +394,40 @@
             <i data-lucide="clock" class="icon-sm"></i>
             <span>Transparent Healthcare</span>
           </div>
-          <h2 class="section-title">Clinic Timings & Consultation Fees</h2>
-          <p class="section-description">Clear, upfront pricing with no hidden charges. Flexible morning and evening consultation slots.</p>
+          <h2 class="section-title">Office Hours &amp; Consultation Fees</h2>
+          <p class="section-description">Clear, upfront pricing with no hidden charges. Flexible weekday and Saturday appointment slots.</p>
         </div>
 
         <div class="fees-timings-grid">
           <!-- TIMINGS CARD -->
           <div class="glass-card timings-card">
-            <div class="card-top-icon text-teal">
-              <i data-lucide="calendar-clock" class="icon-lg"></i>
+            <div class="timings-header-row">
+              <div class="card-top-icon text-teal">
+                <i data-lucide="calendar-clock" class="icon-lg"></i>
+              </div>
+              <div id="clinicLiveStatusBadge" class="clinic-live-status-badge" style="display: none;"></div>
             </div>
-            <h3 class="card-heading">Working Hours & Schedule</h3>
-            <p class="card-subheading">Pre-booked appointment holders receive priority zero-wait entry.</p>
+            <h3 class="card-heading">Office Hours &amp; Schedule</h3>
+            <p class="card-subheading">Pre-scheduled appointment holders receive priority zero-wait entry.</p>
 
             <div class="timings-list">
               <div class="timing-row">
                 <span class="timing-day">Monday – Friday</span>
-                <span class="timing-time" data-bind="timings.weekday">09:00 AM – 01:30 PM &amp; 05:00 PM – 08:30 PM</span>
+                <span class="timing-time" data-bind="timings.weekday">Mon – Fri: 8:00 AM – 5:00 PM</span>
               </div>
               <div class="timing-row">
                 <span class="timing-day">Saturday</span>
-                <span class="timing-time" data-bind="timings.saturday">09:30 AM – 02:30 PM (Morning Only)</span>
+                <span class="timing-time" data-bind="timings.saturday">Saturday: 9:00 AM – 1:00 PM (Urgent Care)</span>
               </div>
               <div class="timing-row closed-row">
                 <span class="timing-day">Sunday</span>
-                <span class="timing-time" data-bind="timings.sunday">Closed (Emergency Tele-triage)</span>
+                <span class="timing-time" data-bind="timings.sunday">Closed (On-Call Provider Available)</span>
               </div>
             </div>
 
             <div class="timing-note-box">
               <i data-lucide="info" class="icon-sm text-cyan"></i>
-              <p>Consultations are 15-20 minutes in depth. Walk-ins are accommodated subject to doctor availability.</p>
+              <p>Consultations are 20-30 minutes in length. Walk-ins accommodated based on doctor availability.</p>
             </div>
           </div>
 
@@ -423,45 +436,46 @@
             <div class="card-top-icon text-cyan">
               <i data-lucide="credit-card" class="icon-lg"></i>
             </div>
-            <h3 class="card-heading">Consultation Fee Structure</h3>
-            <p class="card-subheading">Transparent pricing for in-person and digital care.</p>
+            <h3 class="card-heading">Transparent Fee Structure</h3>
+            <p class="card-subheading">Upfront self-pay pricing for in-person and telehealth visits.</p>
 
             <div class="fees-pricing-list">
               <div class="fee-row featured-fee">
                 <div class="fee-info">
-                  <strong>First-Time / General Consultation</strong>
-                  <span>Comprehensive physical evaluation & treatment plan</span>
+                  <strong>New Patient / Comprehensive Exam</strong>
+                  <span>Comprehensive physical evaluation &amp; care plan</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.generalFormatted">₹800 / $60</div>
+                <div class="fee-amount" data-bind="fees.generalFormatted">$95</div>
               </div>
 
               <div class="fee-row">
                 <div class="fee-info">
-                  <strong>Follow-Up Consultation</strong>
-                  <span>Review of test reports within 7 days</span>
+                  <strong>Established Follow-Up Visit</strong>
+                  <span>Review of lab reports &amp; medication check</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.followUpFormatted">₹400</div>
+                <div class="fee-amount" data-bind="fees.followUpFormatted">$65</div>
               </div>
 
               <div class="fee-row">
                 <div class="fee-info">
-                  <strong>Tele-Consultation (Online)</strong>
-                  <span>Video consultation & digital prescription</span>
+                  <strong>Telehealth Virtual Visit</strong>
+                  <span>Video consultation &amp; digital prescription</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.teleConsultationFormatted">₹700 / $50</div>
+                <div class="fee-amount" data-bind="fees.teleConsultationFormatted">$85</div>
               </div>
             </div>
 
             <div class="senior-discount-pill">
               <i data-lucide="heart" class="icon-sm text-rose"></i>
-              <span data-bind="fees.seniorDiscount">15% Discount for Senior Citizens (60+)</span>
+              <span data-bind="fees.seniorDiscount">15% Self-Pay &amp; Senior Discount (65+)</span>
             </div>
 
             <div class="payment-modes mt-3">
-              <span class="payment-label">Accepted Payments:</span>
+              <span class="payment-label">Accepted Payment Modes:</span>
               <div class="payment-tags">
-                <span class="ptag"><i data-lucide="credit-card" class="icon-xs"></i> UPI / GPay</span>
-                <span class="ptag"><i data-lucide="credit-card" class="icon-xs"></i> Credit/Debit</span>
+                <span class="ptag"><i data-lucide="credit-card" class="icon-xs"></i> Visa / MC / Amex</span>
+                <span class="ptag"><i data-lucide="credit-card" class="icon-xs"></i> HSA / FSA Cards</span>
+                <span class="ptag"><i data-lucide="smartphone" class="icon-xs"></i> Apple Pay</span>
                 <span class="ptag"><i data-lucide="banknote" class="icon-xs"></i> Cash</span>
               </div>
             </div>
@@ -475,16 +489,16 @@
               <i data-lucide="shield-check" class="text-teal icon-md"></i>
             </div>
             <div class="ins-text">
-              <h4>Health Insurance & Cashless Reimbursement</h4>
-              <p>We provide stamped diagnostic bills, official medical receipts, and prescription records accepted by all major insurance companies and corporate TPAs.</p>
+              <h4>Health Insurance &amp; Co-Pay Coverage</h4>
+              <p>We accept major commercial PPO insurance plans, Medicare, and HSA/FSA payments. Detailed itemized receipts are provided for all visits.</p>
             </div>
             <div class="ins-tags-wrapper" id="insuranceTags">
-              <span class="ins-badge">Star Health</span>
-              <span class="ins-badge">HDFC ERGO</span>
-              <span class="ins-badge">ICICI Lombard</span>
-              <span class="ins-badge">Care Health</span>
-              <span class="ins-badge">Niva Bupa</span>
-              <span class="ins-badge">All Corporate TPAs</span>
+              <span class="ins-badge">Blue Cross Blue Shield</span>
+              <span class="ins-badge">Aetna</span>
+              <span class="ins-badge">UnitedHealthcare</span>
+              <span class="ins-badge">Cigna</span>
+              <span class="ins-badge">Humana</span>
+              <span class="ins-badge">Medicare</span>
             </div>
           </div>
         </div>
@@ -499,8 +513,8 @@
             <i data-lucide="map-pin" class="icon-sm"></i>
             <span>Find Us Easily</span>
           </div>
-          <h2 class="section-title">Clinic Location & Directions</h2>
-          <p class="section-description">Centrally located with effortless elevator access, ample visitor parking, and close proximity to public transit.</p>
+          <h2 class="section-title">Clinic Location &amp; Directions</h2>
+          <p class="section-description">Conveniently located on Maple Grove Drive with dedicated patient parking and complete ADA accessibility.</p>
         </div>
 
         <div class="location-grid">
@@ -510,8 +524,8 @@
                 <i data-lucide="building-2" class="text-teal"></i>
               </div>
               <div>
-                <h3 class="loc-clinic-name" data-bind="clinic.name">Wellness Family Clinic</h3>
-                <p class="loc-subtitle">Lotus Health Plaza</p>
+                <h3 class="loc-clinic-name" data-bind="clinic.name">Maple Grove Family Medicine</h3>
+                <p class="loc-subtitle">Suite 200, Medical Plaza</p>
               </div>
             </div>
 
@@ -520,8 +534,8 @@
                 <i data-lucide="map-pin" class="loc-item-icon text-cyan"></i>
                 <div>
                   <strong>Address</strong>
-                  <p data-bind="clinic.address">Suite 402, 4th Floor, Lotus Health Plaza, Green Park Avenue</p>
-                  <p data-bind="clinic.city">Metropolis, 110016</p>
+                  <p data-bind="clinic.address">482 Maple Grove Drive, Suite 200</p>
+                  <p data-bind="clinic.city">Springfield, OH 45501</p>
                 </div>
               </div>
 
@@ -529,7 +543,7 @@
                 <i data-lucide="compass" class="loc-item-icon text-teal"></i>
                 <div>
                   <strong>Landmark</strong>
-                  <p data-bind="clinic.landmark">Opposite Central Botanical Park, Next to Apex Diagnostics</p>
+                  <p data-bind="clinic.landmark">Next to Springfield Community Park, Across from Oakridge Center</p>
                 </div>
               </div>
 
@@ -537,7 +551,7 @@
                 <i data-lucide="car" class="loc-item-icon text-indigo"></i>
                 <div>
                   <strong>Parking Facility</strong>
-                  <p data-bind="clinic.parking">Dedicated valet &amp; underground visitor parking available</p>
+                  <p data-bind="clinic.parking">Dedicated patient parking lot with ADA-accessible ramp</p>
                 </div>
               </div>
 
@@ -545,16 +559,16 @@
                 <i data-lucide="phone" class="loc-item-icon text-emerald"></i>
                 <div>
                   <strong>Reception Desk</strong>
-                  <p><a href="tel:+919876543210" class="link-styled" data-bind="clinic.phone">+91 98765 43210</a></p>
+                  <p><a href="tel:+15553829100" class="link-styled" data-bind="clinic.phone">+1 (555) 382-9100</a></p>
                 </div>
               </div>
             </div>
 
             <div class="loc-action-btns">
-              <a href="https://maps.google.com/?q=Lotus+Health+Plaza" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              <a href="https://maps.google.com/?q=482+Maple+Grove+Drive+Springfield+OH" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
                 <i data-lucide="navigation"></i> Open Google Maps
               </a>
-              <a href="tel:+919876543210" class="btn btn-glass btn-block">
+              <a href="tel:+15553829100" class="btn btn-glass btn-block">
                 <i data-lucide="phone-call"></i> Call Front Desk
               </a>
             </div>
@@ -570,17 +584,17 @@
                   <i data-lucide="cross" class="icon-sm"></i>
                 </div>
                 <div class="pin-label">
-                  <strong data-bind="clinic.name">Wellness Family Clinic</strong>
-                  <span>Suite 402, Lotus Health Plaza</span>
+                  <strong data-bind="clinic.name">Maple Grove Family Medicine</strong>
+                  <span>482 Maple Grove Dr, Suite 200</span>
                 </div>
               </div>
 
               <div class="map-controls-overlay">
                 <div class="map-badge">
-                  <i data-lucide="train" class="icon-xs"></i> 250m from Green Park Metro
+                  <i data-lucide="bus" class="icon-xs"></i> Springfield Transit Route 4 (Oakridge Stop)
                 </div>
                 <div class="map-badge">
-                  <i data-lucide="bus" class="icon-xs"></i> City Central Bus Stop (2 min walk)
+                  <i data-lucide="car" class="icon-xs"></i> Easy Access from Maple Grove Blvd
                 </div>
               </div>
             </div>
@@ -599,8 +613,8 @@
                 <i data-lucide="calendar-plus" class="icon-sm"></i>
                 <span>Direct Reservation</span>
               </div>
-              <h2 class="booking-pane-title">Book Your Clinic Appointment</h2>
-              <p class="booking-pane-desc">Choose your preferred date, select a dedicated consultation slot, and receive instant SMS/Email confirmation.</p>
+              <h2 class="booking-pane-title">Schedule Your Clinic Visit</h2>
+              <p class="booking-pane-desc">Select your preferred date and time slot below for a guaranteed zero-wait consultation with Dr. Sarah Mitchell.</p>
 
               <div class="booking-perks">
                 <div class="bperk-item">
@@ -609,11 +623,11 @@
                 </div>
                 <div class="bperk-item">
                   <i data-lucide="shield-check" class="text-cyan"></i>
-                  <span>Private 1-on-1 time with Dr. Aditi Sharma</span>
+                  <span>Dedicated 1-on-1 time with Dr. Sarah Mitchell, MD</span>
                 </div>
                 <div class="bperk-item">
                   <i data-lucide="file-check" class="text-emerald"></i>
-                  <span>Instant digital prescription copy</span>
+                  <span>Electronic prescriptions sent directly to your pharmacy</span>
                 </div>
               </div>
 
@@ -627,7 +641,7 @@
                     <p>Ask "Pill", our AI concierge, to find you a slot!</p>
                   </div>
                 </div>
-                <button class="btn btn-glass-sm btn-block mt-3" onclick="PillChat.openWithPrompt('I need to book an appointment with Dr. Aditi Sharma')">
+                <button class="btn btn-glass-sm btn-block mt-3" onclick="PillChat.openWithPrompt('I need to book an appointment with Dr. Sarah Mitchell')">
                   <i data-lucide="message-square"></i> Book via Pill AI Chat
                 </button>
               </div>
@@ -636,14 +650,14 @@
             <!-- BOOKING FORM -->
             <div class="booking-form-pane">
               <form id="appointmentForm" class="glass-form" onsubmit="App.handleBookingSubmit(event)">
-                <h3 class="form-title">Patient & Slot Details</h3>
+                <h3 class="form-title">Patient &amp; Slot Details</h3>
                 
                 <div class="form-row">
                   <div class="form-group">
                     <label for="patientName" class="form-label">Full Name *</label>
                     <div class="input-wrapper">
                       <i data-lucide="user" class="input-icon"></i>
-                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Rahul Sharma" required>
+                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Emily Carter" required>
                     </div>
                   </div>
 
@@ -651,7 +665,7 @@
                     <label for="phone" class="form-label">Phone Number *</label>
                     <div class="input-wrapper">
                       <i data-lucide="phone" class="input-icon"></i>
-                      <input type="tel" id="phone" name="phone" class="glass-input" placeholder="e.g. +91 98765 43210" required>
+                      <input type="tel" id="phone" name="phone" class="glass-input" placeholder="e.g. +1 (555) 234-5678" required>
                     </div>
                   </div>
                 </div>
@@ -661,7 +675,7 @@
                     <label for="email" class="form-label">Email Address (Optional)</label>
                     <div class="input-wrapper">
                       <i data-lucide="mail" class="input-icon"></i>
-                      <input type="email" id="email" name="email" class="glass-input" placeholder="e.g. name@example.com">
+                      <input type="email" id="email" name="email" class="glass-input" placeholder="e.g. emily.carter@example.com">
                     </div>
                   </div>
 
@@ -677,30 +691,30 @@
                 <div class="form-group">
                   <label class="form-label">Select Preferred Time Slot *</label>
                   <div class="slot-chips-grid" id="slotPicker">
-                    <button type="button" class="slot-chip selected" data-slot="10:00 AM">10:00 AM</button>
-                    <button type="button" class="slot-chip" data-slot="11:00 AM">11:00 AM</button>
-                    <button type="button" class="slot-chip" data-slot="12:00 PM">12:00 PM</button>
-                    <button type="button" class="slot-chip" data-slot="05:30 PM">05:30 PM</button>
-                    <button type="button" class="slot-chip" data-slot="06:30 PM">06:30 PM</button>
-                    <button type="button" class="slot-chip" data-slot="07:30 PM">07:30 PM</button>
+                    <button type="button" class="slot-chip selected" data-slot="09:00 AM">09:00 AM</button>
+                    <button type="button" class="slot-chip" data-slot="10:30 AM">10:30 AM</button>
+                    <button type="button" class="slot-chip" data-slot="11:30 AM">11:30 AM</button>
+                    <button type="button" class="slot-chip" data-slot="01:30 PM">01:30 PM</button>
+                    <button type="button" class="slot-chip" data-slot="02:45 PM">02:45 PM</button>
+                    <button type="button" class="slot-chip" data-slot="04:00 PM">04:00 PM</button>
                   </div>
-                  <input type="hidden" id="timeSlot" name="timeSlot" value="10:00 AM">
+                  <input type="hidden" id="timeSlot" name="timeSlot" value="09:00 AM">
                 </div>
 
                 <div class="form-group">
                   <label for="reason" class="form-label">Reason for Visit / Symptoms Brief</label>
                   <div class="input-wrapper">
                     <i data-lucide="clipboard-list" class="input-icon textarea-icon"></i>
-                    <textarea id="reason" name="reason" class="glass-textarea" rows="2" placeholder="e.g. Routine health checkup, blood pressure review, or seasonal viral symptoms..."></textarea>
+                    <textarea id="reason" name="reason" class="glass-textarea" rows="2" placeholder="e.g. Annual wellness exam, blood pressure checkup, or seasonal viral symptoms..."></textarea>
                   </div>
                 </div>
 
                 <div class="booking-summary-strip">
                   <div>
-                    <span class="summary-label">Consultation Fee</span>
-                    <span class="summary-value" data-bind="fees.generalFormatted">₹800 / $60</span>
+                    <span class="summary-label">Estimated Visit Fee</span>
+                    <span class="summary-value" data-bind="fees.generalFormatted">$95</span>
                   </div>
-                  <span class="summary-tag">Pay at Clinic / Online</span>
+                  <span class="summary-tag">Pay at Clinic / Insurance Co-Pay</span>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-lg btn-block mt-3" id="submitBookingBtn">
@@ -747,10 +761,14 @@
               <span class="bot-name">Pill</span>
               <span class="bot-tag">AI Clinic Concierge</span>
             </div>
-            <span class="bot-status" data-bind="clinic.name">Wellness Family Clinic</span>
+            <span class="bot-status" data-bind="clinic.name">Maple Grove Family Medicine</span>
           </div>
         </div>
         <div class="chat-header-actions">
+          <div class="lang-toggle-group" id="chatLangToggle" title="Switch Language / भाषा बदलें">
+            <button type="button" class="lang-btn active" data-lang="en" onclick="PillChat.setLanguage('en')">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi" onclick="PillChat.setLanguage('hi')">हिं</button>
+          </div>
           <button class="header-icon-btn" onclick="PillChat.resetChat()" title="Restart Conversation">
             <i data-lucide="rotate-ccw" class="icon-xs"></i>
           </button>
@@ -763,7 +781,7 @@
       <!-- Chat Notice Guardrail Bar -->
       <div class="chat-guardrail-banner">
         <i data-lucide="shield-alert" class="icon-xs text-teal"></i>
-        <span>Administrative AI Assistant • Does not offer medical diagnosis</span>
+        <span id="chatGuardrailText">Administrative AI Assistant • Does not offer medical diagnosis</span>
       </div>
 
       <!-- Chat Messages Container -->
@@ -775,7 +793,7 @@
       <div class="chat-suggestions-carousel" id="chatSuggestions">
         <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('📅 Book Appointment')">📅 Book Slot</button>
         <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('💰 Consultation Fees')">💰 Fees</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('⏰ Clinic Timings')">⏰ Timings</button>
+        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('⏰ Office Hours')">⏰ Office Hours</button>
         <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('📍 Location & Directions')">📍 Location</button>
         <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('👩‍⚕️ Doctor Profile')">👩‍⚕️ Doctor Info</button>
         <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('💳 Insurance Accepted?')">💳 Insurance</button>
@@ -783,7 +801,7 @@
 
       <!-- Chat Input Bar -->
       <form class="chat-input-bar" id="chatInputForm" onsubmit="PillChat.handleSend(event)">
-        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask Pill about fees, timings, or booking..." autocomplete="off">
+        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask Pill about fees, office hours, or booking..." autocomplete="off">
         <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send Message">
           <i data-lucide="send" class="icon-sm"></i>
         </button>
@@ -798,7 +816,7 @@
         <i data-lucide="check-circle" class="icon-xl text-teal"></i>
       </div>
       <h3 class="modal-title">Appointment Confirmed!</h3>
-      <p class="modal-subtitle">Your consultation slot has been reserved with <strong data-bind="doctor.name">Dr. Aditi Sharma</strong>.</p>
+      <p class="modal-subtitle">Your consultation slot has been reserved with <strong data-bind="doctor.name">Dr. Sarah Mitchell, MD</strong>.</p>
 
       <div class="modal-ticket-box">
         <div class="ticket-row">
@@ -807,19 +825,19 @@
         </div>
         <div class="ticket-row">
           <span>Patient Name:</span>
-          <strong id="modalPatientName">Rahul Sharma</strong>
+          <strong id="modalPatientName">Emily Carter</strong>
         </div>
         <div class="ticket-row">
           <span>Date &amp; Time:</span>
-          <strong id="modalDateTime">Aug 16, 2026 at 10:00 AM</strong>
+          <strong id="modalDateTime">Aug 18, 2026 at 09:00 AM</strong>
         </div>
         <div class="ticket-row">
           <span>Location:</span>
-          <span data-bind="clinic.address">Suite 402, Lotus Health Plaza</span>
+          <span data-bind="clinic.address">482 Maple Grove Drive, Suite 200</span>
         </div>
       </div>
 
-      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> A confirmation SMS and reminder will be sent to your phone.</p>
+      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> A confirmation SMS and email reminder will be sent to your contact details.</p>
 
       <div class="modal-actions">
         <button class="btn btn-primary btn-block" onclick="document.getElementById('bookingSuccessModal').close()">
@@ -838,14 +856,14 @@
             <div class="brand-icon-wrapper">
               <i data-lucide="cross" class="brand-icon"></i>
             </div>
-            <span class="footer-brand-title" data-bind="clinic.name">Wellness Family Clinic</span>
+            <span class="footer-brand-title" data-bind="clinic.name">Maple Grove Family Medicine</span>
           </div>
           <p class="footer-text" data-bind="clinic.shortDescription">
-            Modern family clinic offering evidence-based primary care, chronic disease management, and personalized health consultations.
+            A modern family practice offering evidence-based primary care, preventive annual wellness exams, and chronic disease management.
           </p>
           <div class="footer-legal-badge">
             <i data-lucide="shield-check" class="icon-xs text-teal"></i>
-            <span>Official MCI Registered General Practice</span>
+            <span>State Licensed Family Medicine Practice #OH-489201</span>
           </div>
         </div>
 
@@ -853,7 +871,7 @@
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="#about">About Clinic</a></li>
-            <li><a href="#doctor">Dr. Aditi Sharma</a></li>
+            <li><a href="#doctor">Dr. Sarah Mitchell, MD</a></li>
             <li><a href="#services">Clinical Services</a></li>
             <li><a href="#fees-timings">Fees &amp; Timings</a></li>
             <li><a href="#location">Directions &amp; Map</a></li>
@@ -863,21 +881,21 @@
 
         <div class="footer-col">
           <h4 class="footer-heading">Emergency &amp; Hours</h4>
-          <p class="footer-schedule"><strong>Mon – Fri:</strong> 09:00 AM – 08:30 PM</p>
-          <p class="footer-schedule"><strong>Saturday:</strong> 09:30 AM – 02:30 PM</p>
-          <p class="footer-schedule"><strong>Sunday:</strong> Closed (Emergency on call)</p>
+          <p class="footer-schedule"><strong>Mon – Fri:</strong> 8:00 AM – 5:00 PM</p>
+          <p class="footer-schedule"><strong>Saturday:</strong> 9:00 AM – 1:00 PM</p>
+          <p class="footer-schedule"><strong>Sunday:</strong> Closed (On-Call Provider Available)</p>
           <div class="emergency-box mt-3">
             <i data-lucide="phone-call" class="icon-sm text-rose"></i>
             <div>
-              <span class="emg-label">Emergency Desk:</span>
-              <a href="tel:+919876543299" class="emg-phone" data-bind="clinic.emergencyPhone">+91 98765 43299</a>
+              <span class="emg-label">Urgent Care Line:</span>
+              <a href="tel:+15553829199" class="emg-phone" data-bind="clinic.emergencyPhone">+1 (555) 382-9199</a>
             </div>
           </div>
         </div>
 
         <div class="footer-col">
           <h4 class="footer-heading">Clinic Owner Portal</h4>
-          <p class="footer-text">Manage doctor profiles, clinic hours, consultation fees, and view booked patient appointments.</p>
+          <p class="footer-text">Manage provider profiles, clinic hours, consultation fees, and view booked patient appointments.</p>
           <a href="/admin" class="btn btn-glass-sm mt-3">
             <i data-lucide="lock" class="icon-xs"></i>
             <span>Open Admin Dashboard</span>
@@ -885,14 +903,20 @@
         </div>
       </div>
 
+      <!-- PATIENT PRIVACY & SECURITY TRUST STATEMENT -->
+      <div class="privacy-trust-box mb-3">
+        <i data-lucide="lock" class="icon-sm text-teal"></i>
+        <p><strong>Patient Privacy &amp; Security:</strong> Patient data is handled with secure encryption. Pill is an administrative support concierge and does not access, collect, or store sensitive electronic health records (EHR) or confidential diagnostic charts.</p>
+      </div>
+
       <!-- MEDICAL DISCLAIMER NOTICE -->
       <div class="medical-disclaimer-box">
         <i data-lucide="alert-triangle" class="icon-sm text-amber"></i>
-        <p><strong>Medical Disclaimer:</strong> "Pill" is an automated administrative and customer support concierge. It does not provide medical diagnoses, treatment advice, or drug recommendations. In case of serious medical emergencies (e.g. acute chest pain, severe breathlessness, trauma), immediately dial 112 / 911 or proceed to the nearest hospital emergency room.</p>
+        <p><strong>Medical Disclaimer:</strong> "Pill" is an automated administrative and customer support concierge. It does not provide medical diagnoses, treatment plans, or drug prescriptions. In case of medical emergencies (e.g. acute chest pain, difficulty breathing, severe injury), immediately dial <strong>911</strong> or proceed to the nearest emergency department.</p>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 <span data-bind="clinic.name">Wellness Family Clinic</span>. All rights reserved. Demo Project.</p>
+        <p>&copy; 2026 <span data-bind="clinic.name">Maple Grove Family Medicine</span>. All rights reserved. Demo Project.</p>
         <p class="bot-credit">Powered by <strong>Pill AI Support Bot</strong></p>
       </div>
     </div>

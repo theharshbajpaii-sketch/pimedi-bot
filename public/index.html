@@ -19,6 +19,67 @@
   <link rel="stylesheet" href="css/glassmorphism.css">
 </head>
 <body>
+  <!-- ==================================================== -->
+  <!-- ENTRY ROLE SELECTION POPUP MODAL (Session-Based)     -->
+  <!-- ==================================================== -->
+  <div id="roleSelectionModal" class="role-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
+    <div class="role-modal-card glass-card">
+      <div class="role-modal-glow"></div>
+      
+      <div class="role-modal-header text-center">
+        <div class="brand-icon-wrapper role-brand-icon mx-auto mb-3">
+          <i data-lucide="cross" class="brand-icon"></i>
+        </div>
+        <div class="role-clinic-tag" data-bind="clinic.name">Maple Grove Family Medicine</div>
+        <h2 class="role-modal-title" id="roleModalTitle">Welcome to Our Practice</h2>
+        <p class="role-modal-desc">Please select your role to continue to the appropriate portal:</p>
+      </div>
+
+      <div class="role-options-grid">
+        <!-- OPTION 1: PATIENT -->
+        <button type="button" class="role-option-card role-patient-card" id="btnRolePatient" onclick="App.selectUserRole('patient')">
+          <div class="role-card-glow patient-glow"></div>
+          <div class="role-icon-box text-teal">
+            <i data-lucide="user" class="icon-lg"></i>
+          </div>
+          <div class="role-text-box">
+            <div class="role-tag-badge">Patients &amp; Visitors</div>
+            <h3 class="role-card-title">I'm a Patient</h3>
+            <p class="role-card-sub">Explore clinic services, doctor profile, fees, schedule zero-wait visits, or chat with Pill AI.</p>
+          </div>
+          <div class="role-action-arrow">
+            <span>Enter Clinic Site</span>
+            <i data-lucide="arrow-right" class="icon-sm"></i>
+          </div>
+        </button>
+
+        <!-- OPTION 2: CLINIC OWNER / DOCTOR -->
+        <button type="button" class="role-option-card role-admin-card" id="btnRoleAdmin" onclick="App.selectUserRole('admin')">
+          <div class="role-card-glow admin-glow"></div>
+          <div class="role-icon-box text-indigo">
+            <i data-lucide="shield-check" class="icon-lg"></i>
+          </div>
+          <div class="role-text-box">
+            <div class="role-tag-badge badge-admin">Doctor &amp; Staff Portal</div>
+            <h3 class="role-card-title">I'm the Clinic Owner / Doctor</h3>
+            <p class="role-card-sub">Access command center to configure clinic hours, consult fees, doctor bios, and manage bookings.</p>
+          </div>
+          <div class="role-action-arrow arrow-admin">
+            <span>Admin Login</span>
+            <i data-lucide="lock" class="icon-sm"></i>
+          </div>
+        </button>
+      </div>
+
+      <div class="role-modal-footer">
+        <span class="role-footer-note">
+          <i data-lucide="info" class="icon-xs text-cyan"></i>
+          <span>You can switch roles at any time via the <strong>Admin</strong> link in the navigation or footer.</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <!-- Ambient Glassmorphism Background Orbs -->
   <div class="ambient-glow orb-1"></div>
   <div class="ambient-glow orb-2"></div>
@@ -917,7 +978,12 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 <span data-bind="clinic.name">Maple Grove Family Medicine</span>. All rights reserved. Demo Project.</p>
-        <p class="bot-credit">Powered by <strong>Pill AI Support Bot</strong></p>
+        <div class="footer-bottom-links">
+          <a href="/admin" class="footer-role-switch-link" title="Switch to Clinic Owner / Doctor Portal">
+            <i data-lucide="lock" class="icon-xs"></i> <span>Clinic Owner / Doctor Login</span>
+          </a>
+          <span class="bot-credit">Powered by <strong>Pill AI Support Bot</strong></span>
+        </div>
       </div>
     </div>
   </footer>

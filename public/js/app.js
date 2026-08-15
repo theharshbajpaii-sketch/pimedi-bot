@@ -6,11 +6,41 @@ const App = {
   clinicData: null,
 
   async init() {
+    this.initRoleSelection();
     await this.fetchClinicData();
     this.initSlotPicker();
     this.initDateConstraint();
     this.initMobileMenu();
     this.initTimezoneDetection();
+  },
+
+  // Role Selection Popup (Patient vs Clinic Owner / Doctor)
+  initRoleSelection() {
+    const roleModal = document.getElementById('roleSelectionModal');
+    if (!roleModal) return;
+
+    const savedRole = sessionStorage.getItem('pill_user_role');
+    if (!savedRole) {
+      roleModal.classList.add('active');
+      document.body.classList.add('role-modal-open');
+    } else {
+      roleModal.classList.remove('active');
+      document.body.classList.remove('role-modal-open');
+    }
+  },
+
+  selectUserRole(role) {
+    sessionStorage.setItem('pill_user_role', role);
+    const roleModal = document.getElementById('roleSelectionModal');
+    
+    if (role === 'admin') {
+      window.location.href = '/admin';
+    } else {
+      if (roleModal) {
+        roleModal.classList.remove('active');
+        document.body.classList.remove('role-modal-open');
+      }
+    }
   },
 
   // Fetch clinic configuration from backend

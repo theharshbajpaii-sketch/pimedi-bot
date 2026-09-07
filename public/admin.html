@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinic Owner Portal | Admin Dashboard & Live Config</title>
+  <title>Clinic Owner Portal | Admin Dashboard &amp; Live Config</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@
           <label for="adminPassword" class="form-label">Admin Security Key / Password</label>
           <div class="input-wrapper">
             <i data-lucide="key" class="input-icon"></i>
-            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter admin password" required autofocus>
+            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter admin password (demo: admin123)" required autofocus>
           </div>
         </div>
 
@@ -105,8 +105,8 @@
             <i data-lucide="user-check" class="icon-md"></i>
           </div>
           <div>
-            <span class="metric-label">Lead Physician</span>
-            <h3 class="metric-value" id="statDoctorName">Dr. Sarah Mitchell, MD</h3>
+            <span class="metric-label">Lead Dermatologist</span>
+            <h3 class="metric-value" id="statDoctorName">Dr. Ananya Rastogi, MD</h3>
           </div>
         </div>
 
@@ -116,7 +116,7 @@
           </div>
           <div>
             <span class="metric-label">Consultation Fee</span>
-            <h3 class="metric-value" id="statConsultFee">$95</h3>
+            <h3 class="metric-value" id="statConsultFee">₹700</h3>
           </div>
         </div>
 
@@ -177,11 +177,11 @@
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_clinic_phone" class="form-label">Reception Phone *</label>
-                  <input type="text" id="cfg_clinic_phone" class="glass-input" placeholder="+1 (555) 382-9100" required>
+                  <input type="text" id="cfg_clinic_phone" class="glass-input" placeholder="+91 522 409 8765" required>
                 </div>
                 <div class="form-group">
-                  <label for="cfg_clinic_emg" class="form-label">Urgent / Emergency Phone</label>
-                  <input type="text" id="cfg_clinic_emg" class="glass-input" placeholder="+1 (555) 382-9199">
+                  <label for="cfg_clinic_emg" class="form-label">Urgent / Helpline Phone</label>
+                  <input type="text" id="cfg_clinic_emg" class="glass-input" placeholder="+91 98390 12345">
                 </div>
               </div>
 
@@ -206,17 +206,17 @@
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_doc_qual" class="form-label">Degrees &amp; Board Certifications *</label>
-                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MD, Board-Certified Family Physician" required>
+                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MBBS, MD (Dermatology, Venereology & Leprosy - DVL)" required>
                 </div>
                 <div class="form-group">
                   <label for="cfg_doc_exp" class="form-label">Years of Experience</label>
-                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 14+ Years">
+                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 12+ Years">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_role" class="form-label">Clinical Role / Title</label>
-                <input type="text" id="cfg_doc_role" class="glass-input" placeholder="Lead Primary Care Physician (PCP)">
+                <input type="text" id="cfg_doc_role" class="glass-input" placeholder="Senior Consultant Dermatologist & Laser Specialist">
               </div>
 
               <div class="form-group mt-3">
@@ -226,12 +226,12 @@
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_specs" class="form-label">Specializations (Comma Separated)</label>
-                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Annual Wellness, Diabetes, Hypertension, Preventive Health">
+                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Acne & Scars, Hair Fall & PRP, Skin Allergies, Lasers">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_langs" class="form-label">Languages Spoken (Comma Separated)</label>
-                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="English, Spanish">
+                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="Hindi, English, Awadhi / Urdu">
               </div>
             </div>
 
@@ -245,38 +245,38 @@
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_fee_general" class="form-label">New Patient / General Visit Fee *</label>
-                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. $95" required>
+                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. ₹700" required>
                 </div>
                 <div class="form-group">
-                  <label for="cfg_fee_followup" class="form-label">Established Follow-up Fee (14 Days)</label>
-                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. $65">
+                  <label for="cfg_fee_followup" class="form-label">Established Follow-up Fee (10 Days)</label>
+                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. ₹400">
                 </div>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_fee_tele" class="form-label">Telehealth Virtual Visit Fee</label>
-                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. $85">
+                  <label for="cfg_fee_tele" class="form-label">Tele-Dermatology Virtual Visit Fee</label>
+                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. ₹600">
                 </div>
                 <div class="form-group">
-                  <label for="cfg_fee_senior" class="form-label">Senior / Self-Pay Discount Text</label>
-                  <input type="text" id="cfg_fee_senior" class="glass-input" placeholder="15% Self-Pay & Senior Discount (65+)">
+                  <label for="cfg_fee_senior" class="form-label">Senior / Student Concession Text</label>
+                  <input type="text" id="cfg_fee_senior" class="glass-input" placeholder="10% Concession for Senior Citizens (60+) & Students">
                 </div>
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_timing_weekday" class="form-label">Monday - Friday Hours *</label>
-                <input type="text" id="cfg_timing_weekday" class="glass-input" placeholder="Mon – Fri: 8:00 AM – 5:00 PM" required>
+                <label for="cfg_timing_weekday" class="form-label">Monday - Saturday Hours *</label>
+                <input type="text" id="cfg_timing_weekday" class="glass-input" placeholder="Mon – Sat: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM" required>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_timing_sat" class="form-label">Saturday Hours</label>
-                <input type="text" id="cfg_timing_sat" class="glass-input" placeholder="Saturday: 9:00 AM – 1:00 PM">
+                <input type="text" id="cfg_timing_sat" class="glass-input" placeholder="Saturday: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_timing_sun" class="form-label">Sunday Schedule / Status</label>
-                <input type="text" id="cfg_timing_sun" class="glass-input" placeholder="Sunday: Closed (On-Call Provider Available)">
+                <input type="text" id="cfg_timing_sun" class="glass-input" placeholder="Sunday: 10:30 AM – 1:30 PM (Prior Appointment Only)">
               </div>
             </div>
 
@@ -289,23 +289,23 @@
 
               <div class="form-group mt-3">
                 <label for="cfg_loc_address" class="form-label">Clinic Street Address *</label>
-                <input type="text" id="cfg_loc_address" class="glass-input" required>
+                <input type="text" id="cfg_loc_address" class="glass-input" placeholder="2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj" required>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_loc_city" class="form-label">City &amp; Postal Code</label>
-                  <input type="text" id="cfg_loc_city" class="glass-input">
+                  <input type="text" id="cfg_loc_city" class="glass-input" placeholder="Lucknow, Uttar Pradesh 226001">
                 </div>
                 <div class="form-group">
                   <label for="cfg_loc_landmark" class="form-label">Prominent Landmark</label>
-                  <input type="text" id="cfg_loc_landmark" class="glass-input">
+                  <input type="text" id="cfg_loc_landmark" class="glass-input" placeholder="Opposite Sahara Ganj Mall, Near Hazratganj Metro Station">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_loc_parking" class="form-label">Parking Instructions</label>
-                <input type="text" id="cfg_loc_parking" class="glass-input">
+                <input type="text" id="cfg_loc_parking" class="glass-input" placeholder="Dedicated basement parking with valet assistance and elevator access">
               </div>
 
               <div class="admin-password-block mt-4">
@@ -398,7 +398,7 @@
               </div>
               <div>
                 <h3>Pill AI Response Test Console</h3>
-                <p class="text-muted font-sm">Test how your updated clinic parameters and medical guardrails respond in real-time.</p>
+                <p class="text-muted font-sm">Test how your updated Lucknow clinic parameters, dermatology FAQs, and medical guardrails respond in real-time.</p>
               </div>
             </div>
             <button class="btn btn-glass-sm" onclick="Admin.clearSimChat()">
@@ -410,13 +410,13 @@
             <div class="chat-bubble bot">
               <div class="bubble-avatar"><i data-lucide="bot" class="icon-xs"></i></div>
               <div class="bubble-content">
-                Admin test console ready! Type questions like <em>"What is the fee?"</em>, <em>"I have a bad cough and fever"</em>, or <em>"Book appointment"</em> to verify live clinic data &amp; guardrails.
+                Admin test console ready! Type questions like <em>"What is the consultation fee?"</em>, <em>"What treatments do you have for acne scars?"</em>, <em>"Do you treat hair fall?"</em>, or <em>"मुँहासे का इलाज"</em> to verify live clinic data.
               </div>
             </div>
           </div>
 
           <form class="chat-input-bar mt-3" onsubmit="Admin.handleSimSend(event)">
-            <input type="text" id="simChatInput" class="chat-input-field" placeholder="Test a patient query (e.g. fee, timings, symptoms, doctor)...">
+            <input type="text" id="simChatInput" class="chat-input-field" placeholder="Test a patient query (e.g. acne, hair fall, fees, timings, Lucknow location)...">
             <button type="submit" class="chat-send-btn">
               <i data-lucide="send" class="icon-sm"></i>
             </button>

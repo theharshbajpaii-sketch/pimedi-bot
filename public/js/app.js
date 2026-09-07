@@ -1,5 +1,6 @@
 /**
  * APP.JS - Public Landing Page Logic & Live Data Binding
+ * Tailored for Aura Skin, Hair & Laser Clinic (Lucknow, India)
  */
 
 const App = {
@@ -8,6 +9,7 @@ const App = {
   async init() {
     this.initRoleSelection();
     await this.fetchClinicData();
+    window.addEventListener('focus', () => this.fetchClinicData());
     this.initSlotPicker();
     this.initDateConstraint();
     this.initMobileMenu();
@@ -201,7 +203,7 @@ const App = {
     };
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span class="spinner-mini"></span> Confirming Slot...`;
+    submitBtn.innerHTML = `<span class="spinner-mini"></span> Reserving Slot...`;
 
     try {
       const res = await fetch('/api/appointments', {
@@ -245,12 +247,12 @@ const App = {
     }
   },
 
-  // Timezone Detection & Live Office Hours Status Comparison
+  // Timezone Detection & Live OPD Hours Status Comparison
   async initTimezoneDetection() {
     const badgeContainer = document.getElementById('clinicLiveStatusBadge');
     if (!badgeContainer) return;
 
-    const clinicTz = this.clinicData?.timings?.timezone || 'America/New_York';
+    const clinicTz = this.clinicData?.timings?.timezone || 'Asia/Kolkata';
 
     let visitorTz = null;
 
@@ -267,7 +269,7 @@ const App = {
         }
       }
     } catch (err) {
-      // If ipapi is blocked by adblockers, timed out, or network error — fail gracefully
+      // Gracefully fall back to client browser timezone
     }
 
     // 2. Fallback to client browser timezone if ipapi is unavailable
@@ -314,52 +316,59 @@ const App = {
       let diffMinutes = 0;
       let nextActionLabel = '';
 
-      const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day);
+      const isMonToSat = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].includes(day);
 
-      if (isWeekday) {
-        if (timeNum >= 8.0 && timeNum < 17.0) {
+      if (isMonToSat) {
+        // Morning shift: 10:00 AM (10.0) to 1:30 PM (13.5)
+        // Evening shift: 5:00 PM (17.0) to 8:30 PM (20.5)
+        if (timeNum >= 10.0 && timeNum < 13.5) {
           isOpen = true;
-          diffMinutes = Math.round((17.0 - timeNum) * 60);
-          nextActionLabel = 'Closes at 5:00 PM EDT';
-        } else if (timeNum < 8.0) {
+          diffMinutes = Math.round((13.5 - timeNum) * 60);
+          nextActionLabel = 'Morning OPD closes at 1:30 PM IST (Evening OPD opens 5:00 PM)';
+        } else if (timeNum >= 17.0 && timeNum < 20.5) {
+          isOpen = true;
+          diffMinutes = Math.round((20.5 - timeNum) * 60);
+          nextActionLabel = 'Evening OPD closes at 8:30 PM IST';
+        } else if (timeNum < 10.0) {
           isOpen = false;
-          diffMinutes = Math.round((8.0 - timeNum) * 60);
-          nextActionLabel = 'Opens today at 8:00 AM EDT';
+          diffMinutes = Math.round((10.0 - timeNum) * 60);
+          nextActionLabel = 'Opens today at 10:00 AM IST';
+        } else if (timeNum >= 13.5 && timeNum < 17.0) {
+          isOpen = false;
+          diffMinutes = Math.round((17.0 - timeNum) * 60);
+          nextActionLabel = 'Evening OPD opens today at 5:00 PM IST';
         } else {
           isOpen = false;
-          if (day === 'Fri') {
-            diffMinutes = Math.round(((24.0 - timeNum) + 9.0) * 60);
-            nextActionLabel = 'Opens Sat at 9:00 AM EDT';
+          if (day === 'Sat') {
+            diffMinutes = Math.round(((24.0 - timeNum) + 10.5) * 60);
+            nextActionLabel = 'Sunday OPD opens at 10:30 AM IST (Prior Booking)';
           } else {
-            diffMinutes = Math.round(((24.0 - timeNum) + 8.0) * 60);
-            nextActionLabel = 'Opens tomorrow at 8:00 AM EDT';
+            diffMinutes = Math.round(((24.0 - timeNum) + 10.0) * 60);
+            nextActionLabel = 'Opens tomorrow at 10:00 AM IST';
           }
         }
-      } else if (day === 'Sat') {
-        if (timeNum >= 9.0 && timeNum < 13.0) {
+      } else if (day === 'Sun') {
+        // Sunday: 10:30 AM (10.5) to 1:30 PM (13.5)
+        if (timeNum >= 10.5 && timeNum < 13.5) {
           isOpen = true;
-          diffMinutes = Math.round((13.0 - timeNum) * 60);
-          nextActionLabel = 'Closes at 1:00 PM EDT';
-        } else if (timeNum < 9.0) {
+          diffMinutes = Math.round((13.5 - timeNum) * 60);
+          nextActionLabel = 'Sunday OPD closes at 1:30 PM IST';
+        } else if (timeNum < 10.5) {
           isOpen = false;
-          diffMinutes = Math.round((9.0 - timeNum) * 60);
-          nextActionLabel = 'Opens today at 9:00 AM EDT';
+          diffMinutes = Math.round((10.5 - timeNum) * 60);
+          nextActionLabel = 'Sunday OPD opens at 10:30 AM IST';
         } else {
           isOpen = false;
-          diffMinutes = Math.round(((24.0 - timeNum) + 24.0 + 8.0) * 60);
-          nextActionLabel = 'Opens Mon at 8:00 AM EDT';
+          diffMinutes = Math.round(((24.0 - timeNum) + 10.0) * 60);
+          nextActionLabel = 'Opens Monday at 10:00 AM IST';
         }
-      } else if (day === 'Sun') {
-        isOpen = false;
-        diffMinutes = Math.round(((24.0 - timeNum) + 8.0) * 60);
-        nextActionLabel = 'Opens Mon at 8:00 AM EDT';
       }
 
       // Compute target Date in visitor's local timezone
       const targetDate = new Date(now.getTime() + diffMinutes * 60 * 1000);
 
       // Check if visitor is in same timezone as clinic
-      const isSameTimezone = (visitorTz === clinicTz || (clinicTz.includes('New_York') && visitorTz.includes('New_York')));
+      const isSameTimezone = (visitorTz === clinicTz || (clinicTz.includes('Kolkata') && visitorTz.includes('Calcutta')));
 
       const visitorFormatter = new Intl.DateTimeFormat('en-US', {
         timeZone: visitorTz,
@@ -377,7 +386,7 @@ const App = {
         html = `
           <div class="live-status-pill open">
             <span class="live-pulse-dot"></span>
-            <span class="live-status-text">Open now</span>
+            <span class="live-status-text">OPD Open now</span>
             <span class="live-status-sub">• ${nextActionLabel}</span>
           </div>
         `;
@@ -393,7 +402,7 @@ const App = {
         html = `
           <div class="live-status-pill closed">
             <span class="live-status-dot-closed"></span>
-            <span class="live-status-text">Closed — ${nextActionLabel.toLowerCase()}</span>
+            <span class="live-status-text">OPD Closed — ${nextActionLabel.toLowerCase()}</span>
           </div>
         `;
         if (!isSameTimezone) {

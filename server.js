@@ -167,7 +167,7 @@ app.post('/api/appointments', (req, res) => {
     email: email ? email.trim() : '',
     date,
     timeSlot,
-    reason: reason ? reason.trim() : 'General Consultation',
+    reason: reason ? reason.trim() : 'Dermatology Consultation',
     source: source || 'Web Form',
     status: 'Confirmed',
     createdAt: new Date().toISOString()
@@ -206,28 +206,22 @@ app.patch('/api/appointments/:id', (req, res) => {
 // PILL AI CHATBOT ENGINE & GUARDRAIL API
 // ==========================================
 
-// Medical symptom detection list for strict guardrail (English & Hindi)
-const SYMPTOM_KEYWORDS = [
-  // English
-  'symptom', 'pain', 'fever', 'cough', 'cold', 'headache', 'stomach', 'ache', 'vomit',
-  'nausea', 'rash', 'dizzy', 'dizziness', 'chest pain', 'infected', 'infection', 'throat',
-  'medicine', 'medication', 'drug', 'antibiotic', 'paracetamol', 'ibuprofen', 'tablet',
-  'syrup', 'dosage', 'dose', 'prescribe', 'prescription', 'diagnose', 'diagnosis',
-  'blood pressure', 'high bp', 'sugar level', 'diabetes', 'vomiting', 'diarrhea',
-  'breath', 'shortness of breath', 'allergy', 'allergic', 'swelling', 'bleed', 'injury',
-  'wound', 'migraine', 'flu', 'covid', 'stomachache', 'back pain', 'joint pain',
-  // Hindi (Devanagari)
-  'बुखार', 'दर्द', 'सिरदर्द', 'खांसी', 'जुकाम', 'उल्टी', 'दस्त', 'चक्कर', 'सीने में दर्द',
-  'गले में खराश', 'दवा', 'दवाई', 'गोली', 'एंटीबायोटिक', 'इलाज', 'बीमारी', 'बीपी', 'शुगर',
-  'डायबिटीज', 'पेट दर्द', 'जोड़ों का दर्द', 'सांस फूलना', 'एलर्जी', 'चोट', 'जख्म', 'माइग्रेन',
-  'दवाइयां', 'खुराक', 'नुस्खा', 'तबीयत खराब', 'बीमार',
-  // Hindi (Phonetic / Hinglish terms)
-  'bukhar', 'sirdard', 'khasi', 'jukam', 'pet dard', 'dawa', 'dawakhana', 'tabiyat', 'bimar'
+// Medical symptom & prescription medication keywords for strict guardrail (English & Hindi)
+const DIRECT_MEDICAL_ADVICE_KEYWORDS = [
+  // Prescriptions, steroidal / oral drug dosage queries
+  'isotretinoin', 'tretinoin', 'accutane', 'minoxidil dose', 'finasteride', 'spironolactone',
+  'betamethasone', 'clobetasol', 'hydrocortisone', 'steroid cream', 'steroid ointment',
+  'antibiotic dosage', 'prescribe cream', 'which cream to apply', 'which medicine to take',
+  'how many mg', 'dose for', 'diagnose me', 'cure my disease', 'can i take',
+  // Specific severe clinical symptom queries asking for diagnosis
+  'pus coming out', 'bleeding mole', 'black mole growing', 'severe chemical burn', 'skin peeling off',
+  // Hindi terms asking for medicine / dosage
+  'दवा की खुराक', 'कौन सी क्रीम लगाऊं', 'कौन सी दवाई खाऊं', 'स्टेरॉयड', 'दवा का नाम', 'नुस्खा बताएं'
 ];
 
-function containsSymptomOrMedicalAdviceRequest(text) {
+function containsDirectPrescriptionOrDiagnosisRequest(text) {
   const lower = text.toLowerCase();
-  return SYMPTOM_KEYWORDS.some(kw => lower.includes(kw) || text.includes(kw));
+  return DIRECT_MEDICAL_ADVICE_KEYWORDS.some(kw => lower.includes(kw) || text.includes(kw));
 }
 
 app.post('/api/chat', (req, res) => {
@@ -241,24 +235,25 @@ app.post('/api/chat', (req, res) => {
   const text = message.trim();
   const lower = text.toLowerCase();
 
-  const doctorName = clinicData?.doctor?.name || 'Dr. Sarah Mitchell, MD';
-  const clinicName = clinicData?.clinic?.name || 'Maple Grove Family Medicine';
-  const phone = clinicData?.clinic?.phone || '+1 (555) 382-9100';
-  const address = clinicData?.clinic?.address || '482 Maple Grove Drive, Suite 200';
-  const landmark = clinicData?.clinic?.landmark || 'Next to Springfield Community Park';
-  const parking = clinicData?.clinic?.parking || 'Dedicated patient parking lot with ADA ramp';
-  const city = clinicData?.clinic?.city || 'Springfield, OH 45501';
-  const weekday = clinicData?.timings?.weekday || 'Mon – Fri: 8:00 AM – 5:00 PM';
-  const saturday = clinicData?.timings?.saturday || 'Saturday: 9:00 AM – 1:00 PM';
-  const sunday = clinicData?.timings?.sunday || 'Sunday: Closed (On-Call Provider Available)';
-  const genFee = clinicData?.fees?.generalFormatted || '$95';
-  const followFee = clinicData?.fees?.followUpFormatted || '$65 (within 14 days)';
-  const teleFee = clinicData?.fees?.teleConsultationFormatted || '$85';
-  const seniorDisc = clinicData?.fees?.seniorDiscount || '15% Self-Pay & Senior Discount (65+)';
+  const doctorName = clinicData?.doctor?.name || 'Dr. Ananya Rastogi, MD (Dermatology)';
+  const clinicName = clinicData?.clinic?.name || 'Aura Skin, Hair & Laser Clinic';
+  const phone = clinicData?.clinic?.phone || '+91 522 409 8765';
+  const emgPhone = clinicData?.clinic?.emergencyPhone || '+91 98390 12345';
+  const address = clinicData?.clinic?.address || '2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj';
+  const landmark = clinicData?.clinic?.landmark || 'Opposite Sahara Ganj Mall, Near Hazratganj Metro Station';
+  const parking = clinicData?.clinic?.parking || 'Dedicated basement parking with valet assistance and elevator access';
+  const city = clinicData?.clinic?.city || 'Lucknow, Uttar Pradesh 226001';
+  const weekday = clinicData?.timings?.weekday || 'Mon – Sat: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM';
+  const saturday = clinicData?.timings?.saturday || 'Saturday: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM';
+  const sunday = clinicData?.timings?.sunday || 'Sunday: 10:30 AM – 1:30 PM (Prior Appointment Only)';
+  const genFee = clinicData?.fees?.generalFormatted || '₹700';
+  const followFee = clinicData?.fees?.followUpFormatted || '₹400 (within 10 days)';
+  const teleFee = clinicData?.fees?.teleConsultationFormatted || '₹600';
+  const seniorDisc = clinicData?.fees?.seniorDiscount || '10% Concession for Senior Citizens (60+) & Students';
   const doc = clinicData?.doctor;
-  const qual = doc?.qualifications || 'MD, Board-Certified Family Physician';
-  const exp = doc?.experience || '14+ Years Clinical Practice';
-  const specs = doc?.specializations ? doc.specializations.slice(0, 4).join(', ') : 'Annual Wellness Visits, Diabetes, Hypertension, Preventive Health';
+  const qual = doc?.qualifications || 'MBBS, MD (Dermatology, Venereology & Leprosy - DVL)';
+  const exp = doc?.experience || '12+ Years Clinical Practice';
+  const specs = doc?.specializations ? doc.specializations.slice(0, 4).join(', ') : 'Acne, Hair Fall & PRP, Skin Allergies, Lasers';
 
   // 1. Direct Booking Request Handling
   if (
@@ -276,10 +271,78 @@ app.post('/api/chat', (req, res) => {
   ) {
     if (isHindi) {
       return res.json({
-        reply: `मुझे **${clinicName}** में **${doctorName}** के साथ आपका अपॉइंटमेंट तय करने में बेहद खुशी होगी! 🗓️\n\nआप यहीं अपनी पसंद की तारीख और समय चुन सकते हैं:`,
+        reply: `मुझे **${clinicName}**, हज़रतगंज (लखनऊ) में **${doctorName}** के साथ आपका परामर्श (अपॉइंटमेंट) तय करने में बेहद खुशी होगी! 🗓️\n\nआप यहीं चैट में या नीचे बटन दबाकर अपनी पसंदीदा तारीख और समय चुन सकते हैं:`,
         action: 'show_booking_modal',
         suggestions: [
           '📅 तारीख और समय चुनें',
+          '💰 परामर्श शुल्क (फीस)',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता (लखनऊ)'
+        ]
+      });
+    }
+    return res.json({
+      reply: `I would be glad to help you schedule a consultation with **${doctorName}** at **${clinicName}**, Hazratganj, Lucknow! 🗓️\n\nYou can select your preferred date and time slot directly in chat or below:`,
+      action: 'show_booking_modal',
+      suggestions: [
+        '📅 Pick Date & Time Slot',
+        '💰 Consultation Fees',
+        '⏰ Clinic Working Hours',
+        '📍 Clinic Address (Lucknow)'
+      ]
+    });
+  }
+
+  // 2. Strict Medical Guardrail Check (Direct Prescription / Drug Dosage Requests)
+  if (containsDirectPrescriptionOrDiagnosisRequest(text)) {
+    if (isHindi) {
+      return res.json({
+        reply: `⚠️ **चिकित्सीय सुरक्षा सूचना (Medical Safety Guardrail)**\n\nमैं **पिल (Pill)** हूँ, क्लिनिक का प्रशासनिक AI सहायक।\n\nसुरक्षा नियमों के तहत, मैं **दवाइयों की खुराक (Dosage), स्टेरॉयड क्रीम का प्रिस्क्रिप्शन, या स्वयं-चिकित्सा (Self-medication) की सलाह देने के लिए अधिकृत नहीं हूँ**। त्वचा और बालों की समस्या के लिए बिना डॉक्टर की सलाह के दवा लेना हानिकारक हो सकता है।\n\nसटीक डायग्नोसिस और सही ट्रीटमेंट प्लान के लिए कृपया **${doctorName}** से **${clinicName}** (हज़रतगंज, लखनऊ) में व्यक्तिगत परामर्श लें।`,
+        isMedicalGuardrail: true,
+        action: 'offer_booking',
+        suggestions: [
+          `📅 ${doctorName} से परामर्श बुक करें`,
+          '💰 परामर्श शुल्क (₹700)',
+          `📞 क्लिनिक हेल्पलाइन: ${emgPhone}`,
+          '📍 क्लिनिक का पता'
+        ]
+      });
+    }
+    return res.json({
+      reply: `⚠️ **Medical Safety Notice (Guardrail Active)**\n\nI am **Pill**, the clinic's administrative AI assistant.\n\nAs an automated concierge, I am **strictly programmed not to prescribe medications, suggest steroid/drug dosages, or give diagnostic medical advice**. Using dermatological medications without proper evaluation can lead to adverse skin reactions.\n\nFor an accurate physical examination and a personalized prescription plan, please schedule a consultation with **${doctorName}** at **${clinicName}** (Hazratganj, Lucknow).`,
+      isMedicalGuardrail: true,
+      action: 'offer_booking',
+      suggestions: [
+        `📅 Book Visit with ${doctorName}`,
+        '💰 Consultation Fees (₹700)',
+        `📞 Call Helpline: ${emgPhone}`,
+        '📍 View Lucknow Clinic Location'
+      ]
+    });
+  }
+
+  // 3. FAQ: Acne, Pimples, Blackheads & Acne Scars
+  if (
+    lower.includes('acne') ||
+    lower.includes('pimple') ||
+    lower.includes('scar') ||
+    lower.includes('blackhead') ||
+    lower.includes('whitehead') ||
+    lower.includes('cystic') ||
+    lower.includes('breakout') ||
+    text.includes('मुँहासे') ||
+    text.includes('मुहासे') ||
+    text.includes('पिंपल') ||
+    text.includes('पिम्पल') ||
+    text.includes('फुंसी') ||
+    text.includes('दाग') ||
+    text.includes('गड्ढे')
+  ) {
+    if (isHindi) {
+      return res.json({
+        reply: `✨ **मुँहासे (Acne) और पिंपल के दाग-धब्बों का उपचार**:\n\n**${clinicName}** में हम मुँहासों के हर चरण (Grade I–IV) के लिए वैज्ञानिक व सुरक्षित उपचार प्रदान करते हैं:\n• **सक्रिय मुँहासे (Active Acne)**: सैलिसिलिक / ग्लाइकोलिक केमिकल पील्स और कस्टमाइज्ड टॉपिकल रेजिमेन\n• **मुँहासों के गड्ढे व निशान (Acne Scars)**: फ्रैक्शनल लेज़र (Fractional CO2 Resurfacing), सबसिशन और माइक्रोनीडलिंग\n• **कॉमेडोन व ब्लैकहेड्स**: सुरक्षित क्लिनिकल एक्सट्रैक्शन और ऑयल-कंट्रोल स्किनकेयर प्लान\n\nडॉ. अनन्या रस्तोगी त्वचा के प्रकार का विश्लेषण करके स्थायी समाधान प्रदान करती हैं।`,
+        suggestions: [
+          '📅 मुँहासे के लिए अपॉइंटमेंट बुक करें',
           '💰 परामर्श शुल्क (फीस)',
           '⏰ क्लिनिक का समय',
           '📍 क्लिनिक का पता'
@@ -287,46 +350,194 @@ app.post('/api/chat', (req, res) => {
       });
     }
     return res.json({
-      reply: `I would be delighted to help you schedule an appointment with **${doctorName}** at **${clinicName}**! 🗓️\n\nYou can pick your preferred date and time slot right here, or click below:`,
-      action: 'show_booking_modal',
+      reply: `✨ **Acne, Pimple & Acne Scar Treatments**:\n\nAt **${clinicName}**, we provide personalized, evidence-based treatments tailored to your acne severity (Grades I–IV):\n• **Active Acne & Breakouts**: Customized Salicylic / Glycolic chemical peels, oil-regulation protocols, and barrier repair.\n• **Acne Scars & Texture Revision**: Fractional laser skin resurfacing, subcision, and microneedling to smooth pitted scars.\n• **Comedones & Hyperpigmentation**: Professional extractions and targeted brightening agents for post-acne dark spots.\n\n**${doctorName}** will evaluate your skin type and design a comprehensive treatment roadmap.`,
       suggestions: [
-        '📅 Pick Date & Time Slot',
-        '💰 Consultation Fees',
+        '📅 Book Acne Consultation',
+        '💰 Consultation Fees (₹700)',
+        '⏰ Clinic OPD Timings',
+        '📍 Clinic Address in Lucknow'
+      ]
+    });
+  }
+
+  // 4. FAQ: Hair Fall, Hair Loss, Dandruff & PRP / GFC Therapy
+  if (
+    !lower.includes('laser') &&
+    !lower.includes('removal') &&
+    !lower.includes('reduction') &&
+    !text.includes('लेज़र') &&
+    !text.includes('लेजर') &&
+    (
+      lower.includes('hairfall') ||
+      lower.includes('hair fall') ||
+      lower.includes('hair loss') ||
+      lower.includes('bald') ||
+      lower.includes('alopecia') ||
+      lower.includes('dandruff') ||
+      lower.includes('prp') ||
+      lower.includes('gfc') ||
+      lower.includes('thinning') ||
+      lower.includes('scalp') ||
+      (lower.includes('hair') && !lower.includes('removal') && !lower.includes('reduction')) ||
+      text.includes('बाल') ||
+      text.includes('झड़ना') ||
+      text.includes('गिरना') ||
+      text.includes('डैंड्रफ') ||
+      text.includes('रूसी') ||
+      text.includes('गंजापन') ||
+      text.includes('पीआरपी') ||
+      text.includes('हेयर फॉल')
+    )
+  ) {
+    if (isHindi) {
+      return res.json({
+        reply: `💇 **बाल झड़ने (Hair Fall) और डैंड्रफ का क्लिनिकल इलाज**:\n\n**${clinicName}** में बालों के पुनर्विकास और मजबूती के लिए आधुनिक उपचार उपलब्ध हैं:\n• **डिजिटल स्कैल्प डर्मोस्कोपी**: बालों की जड़ों, रोमछिद्रों और स्कैल्प स्वास्थ्य की सूक्ष्म जांच\n• **PRP / GFC थेरेपी**: ऑटोलॉगस प्लेटलेट-रिच प्लाज्मा और ग्रोथ फैक्टर कॉन्संट्रेट से बालों का प्राकृतिक पुनर्विकास\n• **एंटी-डैंड्रफ व सेबोरेहिक केयर**: जिद्दी रूसी और स्कैल्प खुजली का मेडिकल समाधान\n• **मेडिकल हेयर रीग्रोथ**: एंड्रोजेनेटिक एलोपेसिया और मौसमी हेयर फॉल के लिए विशेष प्रोटोकॉल`,
+        suggestions: [
+          '📅 हेयर फॉल चेकअप बुक करें',
+          '💰 परामर्श शुल्क (फीस)',
+          '⏰ क्लिनिक का समय',
+          '👩‍⚕️ डॉ. अनन्या रस्तोगी का प्रोफाइल'
+        ]
+      });
+    }
+    return res.json({
+      reply: `💇 **Hair Fall, Dandruff & Advanced PRP / GFC Restoration**:\n\nAt **${clinicName}**, we provide root-cause trichology solutions for healthy hair regrowth:\n• **Digital Scalp Dermoscopy**: High-resolution scalp & follicle analysis to detect thinning early.\n• **PRP & GFC Therapies**: Advanced autologous Platelet-Rich Plasma and Growth Factor Concentrate for stimulating dormant hair roots.\n• **Clinical Anti-Dandruff Regimens**: Targeted medical shampoos and therapeutic scalp peels for stubborn flaking and seborrhea.\n• **Medical Regrowth Protocols**: FDA-approved therapies for telogen effluvium, postpartum hair fall, and androgenetic alopecia.`,
+      suggestions: [
+        '📅 Book Hair Fall Consultation',
+        '💰 Consultation Fees (₹700)',
+        '⏰ Clinic Working Hours',
+        '👩‍⚕️ Doctor Profile'
+      ]
+    });
+  }
+
+  // 5. FAQ: Skin Allergies, Rashes, Itching, Eczema, Psoriasis & Urticaria
+  if (
+    lower.includes('allergy') ||
+    lower.includes('allergic') ||
+    lower.includes('rash') ||
+    lower.includes('itch') ||
+    lower.includes('itching') ||
+    lower.includes('eczema') ||
+    lower.includes('hives') ||
+    lower.includes('urticaria') ||
+    lower.includes('psoriasis') ||
+    lower.includes('fungal') ||
+    lower.includes('ringworm') ||
+    lower.includes('redness') ||
+    text.includes('एलर्जी') ||
+    text.includes('खुजली') ||
+    text.includes('रैश') ||
+    text.includes('दाने') ||
+    text.includes('चकत्ते') ||
+    text.includes('एक्जिमा') ||
+    text.includes('पित्ती') ||
+    text.includes('सोरायसिस') ||
+    text.includes('फंगल') ||
+    text.includes('दाद')
+  ) {
+    if (isHindi) {
+      return res.json({
+        reply: `🛡️ **त्वचा की एलर्जी, खुजली और रैश परामर्श**:\n\n**${clinicName}** में एलर्जी और इन्फ्लेमेटरी त्वचा रोगों का सटीक डायग्नोसिस व उपचार किया जाता है:\n• **पित्ती / अर्टिकेरिया (Urticaria)**: अचानक होने वाले लाल चकत्तों और तीव्र खुजली का त्वरित प्रबंधन\n• **एक्जिमा और डर्मेटाइटिस**: ड्राई स्किन, कटने-फटने और एलर्जी के लिए स्किन बैरियर रिपेयर थेरेपी\n• **सोरायसिस और फंगल इन्फेक्शन**: दाद, कैंडिडा और सोरायसिस के लिए उन्नत एंटीफंगल व इम्यूनोमॉड्यूलेटर प्रोटोकॉल\n• **एलर्जेन पहचान परामर्श**: कॉस्मेटिक्स, धूल व मौसमी कारकों से त्वचा की सुरक्षा हेतु गाइडेंस`,
+        suggestions: [
+          '📅 एलर्जी परामर्श बुक करें',
+          '💰 परामर्श शुल्क (फीस)',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता (लखनऊ)'
+        ]
+      });
+    }
+    return res.json({
+      reply: `🛡️ **Skin Allergy, Rash & Eczema Consultation**:\n\nAt **${clinicName}**, we specialize in identifying triggers and providing long-term relief for chronic and acute skin reactions:\n• **Urticaria (Hives) & Acute Flare-ups**: Prompt non-sedating relief for swelling, redness, and sudden wheals.\n• **Eczema & Contact Dermatitis**: Ceramide-based lipid barrier repair and gentle anti-inflammatory management.\n• **Fungal Infections & Psoriasis**: Targeted medical therapy for ringworm, candidiasis, scaling, and plaque psoriasis.\n• **Hypoallergenic Skincare Guidance**: Identifying irritants in soaps, detergents, cosmetics, and seasonal environmental triggers.`,
+      suggestions: [
+        '📅 Book Skin Allergy Visit',
+        '💰 Consultation Fees (₹700)',
         '⏰ Clinic Working Hours',
         '📍 Clinic Address'
       ]
     });
   }
 
-  // 2. Strict Medical Guardrail Check (Symptoms / Diagnosis / Medication)
-  if (containsSymptomOrMedicalAdviceRequest(text)) {
+  // 6. FAQ: Laser Treatments, Laser Hair Reduction, Toning, Carbon Peel & Pigmentation
+  if (
+    lower.includes('laser') ||
+    lower.includes('hair removal') ||
+    lower.includes('hair reduction') ||
+    lower.includes('carbon peel') ||
+    lower.includes('hollywood peel') ||
+    lower.includes('tattoo') ||
+    lower.includes('pigment') ||
+    lower.includes('melasma') ||
+    lower.includes('dark spot') ||
+    lower.includes('freckle') ||
+    text.includes('लेज़र') ||
+    text.includes('लेजर') ||
+    text.includes('अनचाहे बाल') ||
+    text.includes('हेयर रिडक्शन') ||
+    text.includes('टैटू') ||
+    text.includes('कार्बन') ||
+    text.includes('झाइयां') ||
+    text.includes('पिग्मेंटेशन')
+  ) {
     if (isHindi) {
       return res.json({
-        reply: `⚠️ **चिकित्सीय सुरक्षा सूचना**\n\nमैं **पिल (Pill)** हूँ, क्लिनिक का डिजिटल सहायक। प्रशासनिक AI होने के नाते, मैं **चिकित्सीय सलाह, बीमारी का निदान (डायग्नोसिस), या दवाइयाँ बताने के लिए अधिकृत नहीं हूँ**।\n\nआपकी सेहत हमारे लिए सर्वोपरि है। सटीक जांच और सही परामर्श के लिए कृपया **${clinicName}** में **${doctorName}** से व्यक्तिगत रूप से परामर्श लें।\n\nक्या आप अभी डॉक्टर से मिलने का समय (अपॉइंटमेंट) बुक करना चाहते हैं?`,
-        isMedicalGuardrail: true,
-        action: 'offer_booking',
+        reply: `✨ **US-FDA अप्रूव्ड लेज़र ट्रीटमेंट एवं स्किन टोनिंग**:\n\n**${clinicName}** में भारतीय त्वचा के लिए विशेष रूप से कैलिब्रेटेड उन्नत लेज़र तकनीक उपलब्ध है:\n• **लेज़र हेयर रिडक्शन**: अनचाहे चेहरे व शरीर के बालों से मुक्ति हेतु दर्द-रहित ट्रिपल वेवलेंथ डायोड लेज़र\n• **Q-स्विच्ड लेज़र (Nd:YAG)**: जिद्दी झाइयां (Melasma), डार्क स्पॉट्स और पिग्मेंटेशन हटाने के लिए\n• **हॉलीवुड कार्बन लेज़र पील**: पोर्स को टाइट करने, ऑयल कंट्रोल और इंस्टेंट ग्लो के लिए\n• **टैटू व बर्थमार्क रिमूवल**: बिना निशान छोड़े लेज़र द्वारा सुरक्षित टैटू हटाना`,
         suggestions: [
-          `📅 ${doctorName} से परामर्श बुक करें`,
-          '⏰ आज के उपलब्ध स्लॉट देखें',
-          `📞 क्लिनिक को कॉल करें: ${phone}`,
-          '📍 क्लिनिक का पता और दिशा'
+          '📅 लेज़र परामर्श बुक करें',
+          '💰 परामर्श शुल्क (फीस)',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता (लखनऊ)'
         ]
       });
     }
     return res.json({
-      reply: `⚠️ **Medical Safety Notice**\n\nI am **Pill**, the clinic's digital assistant. As an administrative AI, I am **strictly programmed not to give medical advice, diagnose illnesses, or suggest medications**.\n\nYour health is our top priority. For accurate diagnosis and personalized medical care, please have **${doctorName}** evaluate you in person at **${clinicName}**.\n\nWould you like me to book a consultation for you right now?`,
-      isMedicalGuardrail: true,
-      action: 'offer_booking',
+      reply: `✨ **US-FDA Approved Medical Laser Procedures**:\n\nAt **${clinicName}**, we utilize cutting-edge, cooling-assisted laser systems calibrated safely for Indian skin tones (Fitzpatrick III–V):\n• **Laser Hair Reduction**: Painless, long-lasting reduction of unwanted facial and body hair with triple-wavelength diode technology.\n• **Q-Switched Nd:YAG Laser**: Deep pigmentation removal for melasma, freckles, tanning, and birthmarks.\n• **Hollywood Carbon Laser Peel**: Instant pore refinement, sebum reduction, and luminous skin glow.\n• **Tattoo Removal**: Safe multi-session laser fading with minimal downtime.`,
       suggestions: [
-        `📅 Book Visit with ${doctorName}`,
-        '⏰ Check Today\'s Available Slots',
-        `📞 Call Clinic: ${phone}`,
-        '📍 View Location & Directions'
+        '📅 Book Laser Consultation',
+        '💰 Consultation Fees (₹700)',
+        '⏰ Clinic Working Hours',
+        '📍 Clinic Address in Lucknow'
       ]
     });
   }
 
-  // 3. Consultation Fees & Payment FAQs
+  // 7. FAQ: Follow-up Visit Policy & Consultation Fees
+  if (
+    lower.includes('follow up') ||
+    lower.includes('follow-up') ||
+    lower.includes('followup') ||
+    lower.includes('repeat visit') ||
+    lower.includes('validity') ||
+    text.includes('फॉलो-अप') ||
+    text.includes('फॉलोअप') ||
+    text.includes('दोबारा') ||
+    text.includes('पर्चा') ||
+    text.includes('वैधता') ||
+    text.includes('पुराना')
+  ) {
+    if (isHindi) {
+      return res.json({
+        reply: `📋 **फॉलो-अप विज़िट नीति (Follow-up Policy)**:\n\n**${clinicName}** में फॉलो-अप नियम निम्नलिखित हैं:\n• **प्रथम / नया परामर्श शुल्क**: ${genFee} (संपूर्ण त्वचा व बाल परीक्षण सहित)\n• **फॉलो-अप शुल्क**: **${followFee}** (प्रथम परामर्श के **10 दिनों के भीतर**)\n• **10 दिनों के बाद**: नियमित सामान्य परामर्श शुल्क लागू होगा\n• **टेली-परामर्श (ऑनलाइन)**: ${teleFee}\n\n*नोट: फॉलो-अप के लिए भी ऑनलाइन स्लॉट बुक करना अनिवार्य है ताकि आपको क्लिनिक में इंतज़ार न करना पड़े।*`,
+        suggestions: [
+          '📅 फॉलो-अप स्लॉट बुक करें',
+          '💰 सभी फीस का विवरण',
+          '⏰ क्लिनिक का समय',
+          '📍 क्लिनिक का पता'
+        ]
+      });
+    }
+    return res.json({
+      reply: `📋 **Follow-up Visit Policy & Consultation Rates**:\n\nHere are the details for follow-up visits at **${clinicName}**:\n• **New Consultation / Comprehensive Visit**: ${genFee} (Includes full dermatological examination).\n• **Follow-Up Visit**: **${followFee}** (Applicable within **10 days** of your previous consultation).\n• **After 10 Days**: Standard consultation rate (${genFee}) applies.\n• **Tele-Dermatology (Virtual Visit)**: ${teleFee}.\n\n*Tip: Please book your follow-up slot online in advance for guaranteed zero-wait priority.*`,
+      suggestions: [
+        '📅 Book Follow-Up Slot',
+        '💰 Full Fee Structure',
+        '⏰ Clinic Working Hours',
+        '📍 Clinic Address in Lucknow'
+      ]
+    });
+  }
+
+  // 8. General Consultation Fees & Payment FAQs
   if (
     lower.includes('fee') ||
     lower.includes('cost') ||
@@ -343,27 +554,27 @@ app.post('/api/chat', (req, res) => {
   ) {
     if (isHindi) {
       return res.json({
-        reply: `**${clinicName}** में परामर्श शुल्क (फीस) का विवरण:\n\n• **पहली बार / सामान्य परामर्श**: ${genFee}\n• **फॉलो-अप परामर्श (7 दिनों के भीतर)**: ${followFee}\n• **टेली-परामर्श (ऑनलाइन)**: ${teleFee}\n• **वरिष्ठ नागरिक (60+ वर्ष)**: ${seniorDisc}\n\n💳 हम UPI (GPay/PhonePe), क्रेडिट/डेबिट कार्ड और नकद भुगतान स्वीकार करते हैं। इंश्योरेंस क्लेम हेतु रसीद प्रदान की जाती है।`,
+        reply: `**${clinicName}** (हज़रतगंज, लखनऊ) में परामर्श शुल्क का विवरण:\n\n• **प्रथम / सामान्य परामर्श**: ${genFee}\n• **फॉलो-अप परामर्श (10 दिनों के भीतर)**: ${followFee}\n• **ऑनलाइन वीडियो परामर्श (टेली-कंसल्टेशन)**: ${teleFee}\n• **वरिष्ठ नागरिक (60+ वर्ष) व छात्र**: ${seniorDisc}\n\n💳 हम UPI (Google Pay / PhonePe / Paytm), क्रेडिट व डेबिट कार्ड, नेट बैंकिंग और नकद भुगतान स्वीकार करते हैं। बीमा प्रतिपूर्ति (Insurance Reimbursement) हेतु विस्तृत जीएसटी रसीद दी जाती है।`,
         suggestions: [
           '📅 अपॉइंटमेंट बुक करें',
-          '💳 क्या इंश्योरेंस मान्य है?',
+          '📋 फॉलो-अप नीति क्या है?',
           '⏰ क्लिनिक का समय',
           '📍 क्लिनिक का पता'
         ]
       });
     }
     return res.json({
-      reply: `Here is the current consultation fee structure at **${clinicName}**:\n\n• **First-time / General Visit**: ${genFee}\n• **Follow-up Consultation**: ${followFee}\n• **Tele-Consultation**: ${teleFee}\n• **Senior Citizens (60+)**: ${seniorDisc}\n\n💳 We accept UPI (GPay/PhonePe), Credit/Debit Cards, and Cash. Itemized receipts are provided for insurance claims.`,
+      reply: `Here is the current consultation fee structure at **${clinicName}**, Lucknow:\n\n• **First-time / General Visit**: ${genFee}\n• **Follow-up Consultation (within 10 days)**: ${followFee}\n• **Tele-Dermatology Virtual Visit**: ${teleFee}\n• **Senior Citizens (60+) & Students**: ${seniorDisc}\n\n💳 We accept UPI (Google Pay, PhonePe, Paytm), Credit/Debit Cards, Net Banking, and Cash. Itemized GST invoices are provided for TPA and health insurance reimbursement claims.`,
       suggestions: [
         '📅 Book Consultation',
-        '💳 Insurance Accepted?',
+        '📋 Follow-up Visit Policy',
         '⏰ Clinic Working Hours',
         '📍 Clinic Directions'
       ]
     });
   }
 
-  // 4. Timings & Working Hours FAQs
+  // 9. Timings & Working Hours FAQs
   if (
     lower.includes('time') ||
     lower.includes('timing') ||
@@ -382,27 +593,27 @@ app.post('/api/chat', (req, res) => {
   ) {
     if (isHindi) {
       return res.json({
-        reply: `**${clinicName}** के खुलने का समय:\n\n• **सोमवार से शुक्रवार**: ${weekday}\n• **शनिवार**: ${saturday}\n• **रविवार**: ${sunday}\n\n✨ *बिना अपॉइंटमेंट के भी आ सकते हैं, लेकिन पहले से बुक किए गए मरीजों को प्राथमिकता दी जाती है।*`,
+        reply: `⏰ **${clinicName}** के परामर्श का समय:\n\n• **सोमवार से शनिवार**: ${weekday}\n• **रविवार**: ${sunday}\n\n✨ *क्लिनिक में ज़ीरो-वेटिंग सुनिश्चित करने के लिए पहले से ऑनलाइन अपॉइंटमेंट स्लॉट बुक करने की सलाह दी जाती है।*`,
         suggestions: [
           '📅 उपलब्ध स्लॉट बुक करें',
-          '📍 स्थान और पार्किंग',
-          '💰 परामर्श शुल्क',
-          '👩‍⚕️ डॉक्टर की जानकारी'
+          '📍 स्थान और पार्किंग (हज़रतगंज)',
+          '💰 परामर्श शुल्क (₹700)',
+          '👩‍⚕️ डॉ. अनन्या रस्तोगी का प्रोफाइल'
         ]
       });
     }
     return res.json({
-      reply: `**${clinicName}** is open during the following hours:\n\n• **Weekdays**: ${weekday}\n• **Saturdays**: ${saturday}\n• **Sundays**: ${sunday}\n\n✨ *Walk-ins are accommodated, but pre-booked appointments have priority with zero waiting time.*`,
+      reply: `⏰ **${clinicName}** is open during the following OPD hours:\n\n• **Monday – Saturday**: ${weekday}\n• **Sunday**: ${sunday}\n\n✨ *Walk-ins are accommodated, but pre-booked online appointments receive zero-wait priority.*`,
       suggestions: [
-        '📅 Book Next Available Slot',
-        '📍 Clinic Location & Parking',
-        '💰 Consultation Fees',
+        '📅 Book Available Slot',
+        '📍 Location & Valet Parking',
+        '💰 Consultation Fees (₹700)',
         '👩‍⚕️ Doctor Profile'
       ]
     });
   }
 
-  // 5. Location, Address, Parking & Directions
+  // 10. Location, Address, Parking & Directions (Lucknow)
   if (
     lower.includes('location') ||
     lower.includes('address') ||
@@ -412,91 +623,97 @@ app.post('/api/chat', (req, res) => {
     lower.includes('park') ||
     lower.includes('reach') ||
     lower.includes('map') ||
+    lower.includes('lucknow') ||
+    lower.includes('hazratganj') ||
     text.includes('पता') ||
     text.includes('कहाँ') ||
     text.includes('स्थान') ||
     text.includes('रास्ता') ||
     text.includes('पार्किंग') ||
-    text.includes('मैप')
+    text.includes('मैप') ||
+    text.includes('हजरतगंज') ||
+    text.includes('लखनऊ')
   ) {
     if (isHindi) {
       return res.json({
-        reply: `📍 **क्लिनिक का पता और दिशा-निर्देश**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **पहचान स्थल (Landmark)**: ${landmark}\n• **पार्किंग**: ${parking}\n• **रिसेप्शन डेस्क**: ${phone}\n\nक्लिनिक मेट्रो और मुख्य सड़क से बहुत नज़दीक है और 4th फ्लोर तक लिफ्ट की सुविधा है।`,
+        reply: `📍 **क्लिनिक का पता और दिशा-निर्देश (हज़रतगंज, लखनऊ)**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **पहचान स्थल (Landmark)**: ${landmark}\n• **पार्किंग व्यवस्था**: ${parking}\n• **रिसेप्शन डेस्क**: ${phone}\n• **हेल्पलाइन**: ${emgPhone}\n\nक्लिनिक हज़रतगंज मेट्रो स्टेशन से केवल 5 मिनट की दूरी पर स्थित है और बिल्डिंग में लिफ्ट की पूरी सुविधा है।`,
         suggestions: [
           '📅 अपॉइंटमेंट बुक करें',
           '⏰ क्लिनिक का समय',
           '💰 परामर्श शुल्क',
-          `📞 फोन करें: ${phone}`
+          `📞 कॉल करें: ${phone}`
         ]
       });
     }
     return res.json({
-      reply: `📍 **Clinic Location & Directions**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **Landmark**: ${landmark}\n• **Parking**: ${parking}\n• **Contact Desk**: ${phone}\n\nWe are conveniently accessible via metro and main road with easy elevator access to the 4th floor.`,
+      reply: `📍 **Clinic Location & Directions**:\n\n**${clinicName}**\n${address}, ${city}\n\n• **Landmark**: ${landmark}\n• **Parking**: ${parking}\n• **Reception Desk**: ${phone}\n• **Helpline**: ${emgPhone}\n\nWe are conveniently located just 5 minutes from Hazratganj Metro Station with dedicated basement parking and elevator access.`,
       suggestions: [
         '📅 Book Appointment',
-        '⏰ Working Hours',
+        '⏰ Clinic Hours',
         '💰 Consultation Fee',
-        `📞 Call: ${phone}`
+        `📞 Call Desk: ${phone}`
       ]
     });
   }
 
-  // 6. Doctor Profile & Specializations
+  // 11. Doctor Profile & Qualifications
   if (
     lower.includes('doctor') ||
-    lower.includes('physician') ||
-    lower.includes('aditi') ||
-    lower.includes('sharma') ||
+    lower.includes('dermatologist') ||
+    lower.includes('ananya') ||
+    lower.includes('rastogi') ||
     lower.includes('qualification') ||
     lower.includes('experience') ||
     lower.includes('specialist') ||
     lower.includes('who is') ||
     text.includes('डॉक्टर') ||
+    text.includes('डर्मेटोलॉजिस्ट') ||
+    text.includes('अनन्या') ||
+    text.includes('रस्तोगी') ||
     text.includes('अनुभव') ||
     text.includes('योग्यता')
   ) {
     if (isHindi) {
       return res.json({
-        reply: `👩‍⚕️ **${doc?.name || doctorName} के बारे में**:\n\n• **योग्यता**: ${qual}\n• **अनुभव**: ${exp}\n• **विशेषज्ञता**: ${specs}\n• **भाषाएं**: अंग्रेजी, स्पैनिश\n\nडॉ. मिशेल अपने सहृदय व्यवहार, संपूर्ण स्वास्थ्य मूल्यांकन और प्रमाण-आधारित उपचार के लिए जानी जाती हैं।`,
+        reply: `👩‍⚕️ **${doc?.name || doctorName} के बारे में**:\n\n• **योग्यता**: ${qual}\n• **अनुभव**: ${exp}\n• **मेडिकल काउंसिल रजिस्ट्रेशन**: ${doc?.regNumber || 'उत्तर प्रदेश मेडिकल काउंसिल पंजीकरण'}\n• **विशेषज्ञता**: ${specs}\n• **भाषाएं**: ${(doc?.languages || ['हिंदी', 'अंग्रेजी']).join(', ')}\n\n${doc?.bio || 'हम आधुनिक वैज्ञानिक तकनीकों और सहृदय व्यक्तिगत परामर्श पर ध्यान देते हैं।'}`,
         suggestions: [
-          `📅 ${doc?.name || doctorName} से मिलें`,
-          '💰 परामर्श शुल्क',
-          '🏥 उपलब्ध सेवाएं',
-          '⏰ समय'
+          `📅 डॉ. अनन्या से परामर्श बुक करें`,
+          '💰 परामर्श शुल्क (₹700)',
+          '✨ उपलब्ध सेवाएं',
+          '⏰ क्लिनिक का समय'
         ]
       });
     }
     return res.json({
-      reply: `👩‍⚕️ **About ${doc?.name || doctorName}**\n\n• **Qualifications**: ${qual}\n• **Experience**: ${exp}\n• **Specializations**: ${specs}\n• **Languages**: English, Spanish\n\nDr. Mitchell is known for her compassionate approach, thorough preventive care, and evidence-guided primary care practice.`,
+      reply: `👩‍⚕️ **About ${doc?.name || doctorName}**\n\n• **Qualifications**: ${qual}\n• **Experience**: ${exp}\n• **Registration**: ${doc?.regNumber || 'Uttar Pradesh Medical Council registration'}\n• **Specializations**: ${specs}\n• **Languages**: ${(doc?.languages || ['Hindi', 'English']).join(', ')}\n\n${doc?.bio || 'We focus on evidence-based skin care and empathetic, personalized consultations.'}`,
       suggestions: [
-        `📅 Book Visit with ${doc?.name || doctorName}`,
+        `📅 Book Visit with Dr. Ananya`,
         '💰 Consultation Fees',
-        '🏥 Clinical Services',
-        '⏰ Timings'
+        '✨ Clinical Treatments',
+        '⏰ OPD Timings'
       ]
     });
   }
 
-  // 7. Insurance & Cashless PPO / Medicare
+  // 12. Insurance & Reimbursement Support
   if (
     lower.includes('insurance') ||
     lower.includes('mediclaim') ||
-    lower.includes('medicare') ||
-    lower.includes('blue cross') ||
-    lower.includes('aetna') ||
-    lower.includes('cigna') ||
-    lower.includes('united') ||
-    lower.includes('copay') ||
-    lower.includes('ppo') ||
+    lower.includes('tpa') ||
+    lower.includes('star health') ||
+    lower.includes('hdfc') ||
+    lower.includes('icici') ||
     lower.includes('claim') ||
+    lower.includes('reimbursement') ||
     text.includes('बीमा') ||
     text.includes('इंश्योरेंस') ||
-    text.includes('मेडिकेयर')
+    text.includes('मेडिक्लेम') ||
+    text.includes('क्लेम')
   ) {
-    const insList = clinicData?.insurances ? clinicData.insurances.join(', ') : 'Blue Cross Blue Shield, Aetna, UnitedHealthcare, Cigna, Humana, Medicare';
+    const insList = clinicData?.insurances ? clinicData.insurances.join(', ') : 'Star Health, HDFC ERGO, ICICI Lombard, Care Health, Medi Assist TPA';
     if (isHindi) {
       return res.json({
-        reply: `🛡️ **स्वास्थ्य बीमा (हेल्थ इंश्योरेंस) और कवरेज**:\n\nहम अधिकांश प्रमुख बीमा योजनाओं को स्वीकार करते हैं जिनमें शामिल हैं:\n• ${insList}\n\nहम रीइंबर्समेंट और HSA/FSA के लिए आइटमयुक्त रसीदें भी प्रदान करते हैं।`,
+        reply: `🛡️ **स्वास्थ्य बीमा (Health Insurance & TPA Support)**:\n\nओपीडी और डर्मेटोलॉजिकल प्रक्रियाओं के लिए हम सभी प्रमुख बीमा कंपनियों के लिए विस्तृत इनवॉइस प्रदान करते हैं:\n• ${insList}\n\nहम मेडिकल रीइंबर्समेंट के लिए आइटमयुक्त बिल और डॉक्टर का प्रिस्क्रिप्शन प्रमाण पत्र जारी करते हैं।`,
         suggestions: [
           '📅 अपॉइंटमेंट बुक करें',
           '💰 फीस विवरण',
@@ -506,38 +723,38 @@ app.post('/api/chat', (req, res) => {
       });
     }
     return res.json({
-      reply: `🛡️ **Insurance & Payment Options**:\n\nWe accept most major commercial health plans and Medicare, including:\n• ${insList}\n\nWe verify co-pays and deductibles prior to your visit and accept HSA/FSA debit cards. Detailed itemized receipts are provided for all visits.`,
+      reply: `🛡️ **Insurance & Reimbursement Documentation**:\n\nWe provide complete diagnostic reports and itemized GST medical invoices for OPD insurance reimbursements, supporting plans such as:\n• ${insList}\n\nOur front desk assists you with claim forms and physician prescription summaries for smooth reimbursement processing.`,
       suggestions: [
         '📅 Book an Appointment',
         '💰 Fee Details',
         '⏰ Office Hours',
-        '📍 Location'
+        '📍 Location in Lucknow'
       ]
     });
   }
 
-  // 8. Default Greeting / Fallback
+  // 13. Default Greeting / Fallback
   if (isHindi) {
     return res.json({
-      reply: `नमस्ते! 👋 मैं **पिल (Pill)** हूँ, **${clinicName}** का AI सहायक।\n\nमैं आपकी इन चीज़ों में मदद कर सकता हूँ:\n• 📅 ${doctorName} के साथ **अपॉइंटमेंट बुक करना**\n• 💰 **परामर्श शुल्क और छूट की जानकारी**\n• ⏰ **क्लिनिक का समय और दिन**\n• 📍 **स्थान, पता और पार्किंग**\n• 🛡️ **स्वीकृत स्वास्थ्य बीमा (इंश्योरेंस)**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`,
+      reply: `नमस्ते! 👋 मैं **पिल (Pill)** हूँ, **${clinicName}** (हज़रतगंज, लखनऊ) का AI सहायक।\n\nमैं आपकी इन विषयों में मदद कर सकता हूँ:\n• 📅 **${doctorName}** के साथ **अपॉइंटमेंट बुक करना**\n• ✨ **मुँहासे, पिंपल, बाल झड़ना (PRP) व एलर्जी का इलाज**\n• ⚡ **लेज़र हेयर रिडक्शन व स्किन टोनिंग की जानकारी**\n• 💰 **परामर्श शुल्क (₹700) व फॉलो-अप नीति (₹400)**\n• ⏰ **क्लिनिक का समय और पता (हज़रतगंज, लखनऊ)**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`,
       suggestions: [
         '📅 अपॉइंटमेंट बुक करें',
-        '💰 परामर्श शुल्क',
-        '⏰ क्लिनिक का समय',
-        '📍 पता और दिशा',
-        '👩‍⚕️ डॉक्टर की जानकारी'
+        '✨ मुँहासे का इलाज',
+        '💇 बाल झड़ने / PRP की जानकारी',
+        '💰 परामर्श शुल्क (फीस)',
+        '📍 क्लिनिक का पता (लखनऊ)'
       ]
     });
   }
 
   return res.json({
-    reply: `Hello! 👋 I'm **Pill**, your AI concierge for **${clinicName}**.\n\nI can assist you with:\n• 📅 **Booking an appointment** with ${doctorName}\n• 💰 **Consultation fees & payment info**\n• ⏰ **Clinic timings & available days**\n• 📍 **Location, parking & directions**\n• 🛡️ **Accepted health insurances**\n\nHow can I help you today?`,
+    reply: `Hello! 👋 I'm **Pill**, your AI concierge for **${clinicName}** in Hazratganj, Lucknow.\n\nI can assist you with:\n• 📅 **Booking an appointment** with ${doctorName}\n• ✨ **Acne, scar reduction, hair fall (PRP) & skin allergies**\n• ⚡ **US-FDA Laser treatments & chemical peels**\n• 💰 **Consultation fees (₹700) & follow-up policy (₹400)**\n• ⏰ **OPD timings, location & valet parking**\n\nHow can I help you today?`,
     suggestions: [
       '📅 Book Appointment',
+      '✨ Acne Treatments',
+      '💇 Hair Fall & PRP Info',
       '💰 Consultation Fees',
-      '⏰ Clinic Timings',
-      '📍 Location & Directions',
-      '👩‍⚕️ Doctor Profile'
+      '📍 Clinic Location (Lucknow)'
     ]
   });
 });
@@ -555,7 +772,7 @@ app.get('*', (req, res) => {
 // Start Server
 app.listen(PORT, () => {
   console.log(`====================================================`);
-  console.log(`🏥 Medical Clinic & Pill Bot running at: http://localhost:${PORT}`);
+  console.log(`🏥 Aura Skin Clinic & Pill Bot running at: http://localhost:${PORT}`);
   console.log(`🔐 Admin Panel available at: http://localhost:${PORT}/admin`);
   console.log(`====================================================`);
 });

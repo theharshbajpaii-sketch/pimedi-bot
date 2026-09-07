@@ -120,9 +120,9 @@ const Admin = {
     document.getElementById('cfg_doc_langs').value = data.doctor?.languages ? data.doctor.languages.join(', ') : '';
 
     // Fees & Timings
-    document.getElementById('cfg_fee_general').value = data.fees?.generalFormatted || '₹800';
+    document.getElementById('cfg_fee_general').value = data.fees?.generalFormatted || '₹700';
     document.getElementById('cfg_fee_followup').value = data.fees?.followUpFormatted || '₹400';
-    document.getElementById('cfg_fee_tele').value = data.fees?.teleConsultationFormatted || '₹700';
+    document.getElementById('cfg_fee_tele').value = data.fees?.teleConsultationFormatted || '₹600';
     document.getElementById('cfg_fee_senior').value = data.fees?.seniorDiscount || '';
     document.getElementById('cfg_timing_weekday').value = data.timings?.weekday || '';
     document.getElementById('cfg_timing_sat').value = data.timings?.saturday || '';

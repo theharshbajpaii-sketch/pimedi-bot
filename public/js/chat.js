@@ -1,5 +1,6 @@
 /**
  * CHAT.JS - "Pill" AI Clinic Concierge Chatbot Client Logic (Bilingual: English & Hindi)
+ * Customized for Aura Skin, Hair & Laser Clinic (Dr. Ananya Rastogi, Lucknow)
  */
 
 const PillChat = {
@@ -15,13 +16,16 @@ const PillChat = {
     this.updateLangToggleUI();
     this.fetchClinicInfo();
     this.renderInitialGreeting();
+    window.addEventListener('focus', () => this.fetchClinicInfo(true));
   },
 
-  async fetchClinicInfo() {
+  async fetchClinicInfo(refreshGreeting = false) {
     try {
-      const res = await fetch('/api/clinic');
+      const res = await fetch(`/api/clinic?_=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         this.clinicInfo = await res.json();
+        this.updateLangToggleUI();
+        if (refreshGreeting && this.history.length === 0) this.renderInitialGreeting();
       }
     } catch (e) {
       console.warn('Failed to load clinic info for Pill bot:', e);
@@ -41,8 +45,8 @@ const PillChat = {
     } else {
       // Append a helpful system message informing of language change
       const notice = lang === 'hi' 
-        ? '🇮🇳 भाषा बदलकर **हिंदी** कर दी गई है। अब आप हिंदी में पूछ सकते हैं।' 
-        : '🌐 Language switched to **English**. You can now chat in English.';
+        ? '🇮🇳 भाषा बदलकर **हिंदी** कर दी गई है। अब आप त्वचा, बाल, मुँहासे, फीस और समय के बारे में हिंदी में पूछ सकते हैं।' 
+        : '🌐 Language switched to **English**. You can now ask about skin, hair, acne, fees, and booking in English.';
       this.appendBotMessage(notice, false, this.getDefaultSuggestions());
     }
   },
@@ -60,11 +64,12 @@ const PillChat = {
     // Update Input Placeholder & Guardrail Banner
     const input = document.getElementById('chatInput');
     const guardrail = document.getElementById('chatGuardrailText');
+    const fee = this.clinicInfo?.fees?.generalFormatted || '₹700';
     if (this.currentLang === 'hi') {
-      if (input) input.placeholder = 'डॉक्टर, फीस, समय या अपॉइंटमेंट के बारे में पूछें...';
+      if (input) input.placeholder = `मुँहासे, बाल झड़ना, लेज़र, फीस (${fee}) या बुकिंग के बारे में पूछें...`;
       if (guardrail) guardrail.textContent = 'प्रशासनिक AI सहायक • चिकित्सीय सलाह या दवाइयाँ नहीं देता';
     } else {
-      if (input) input.placeholder = 'Ask Pill about fees, timings, or booking...';
+      if (input) input.placeholder = `Ask Pill about acne, hair fall, lasers, fees (${fee}), or booking...`;
       if (guardrail) guardrail.textContent = 'Administrative AI Assistant • Does not offer medical diagnosis';
     }
   },
@@ -73,18 +78,20 @@ const PillChat = {
     if (this.currentLang === 'hi') {
       return [
         '📅 अपॉइंटमेंट बुक करें',
-        '💰 परामर्श शुल्क (फीस)',
-        '⏰ क्लिनिक का समय',
-        '📍 क्लिनिक का पता',
-        '👩‍⚕️ डॉक्टर की जानकारी'
+        '✨ मुँहासे का इलाज',
+        '💇 बाल झड़ना / PRP',
+        '💰 परामर्श शुल्क (₹700)',
+        '⚡ लेज़र ट्रीटमेंट',
+        '📍 क्लिनिक का पता (लखनऊ)'
       ];
     }
     return [
       '📅 Book Appointment',
-      '💰 Consultation Fees',
-      '⏰ Clinic Timings',
-      '📍 Location & Directions',
-      '👩‍⚕️ Doctor Profile'
+      '✨ Acne Treatments',
+      '💇 Hair Fall & PRP Info',
+      '💰 Consultation Fees (₹700)',
+      '⚡ US-FDA Laser Info',
+      '📍 Clinic Location (Lucknow)'
     ];
   },
 
@@ -121,14 +128,18 @@ const PillChat = {
   },
 
   renderInitialGreeting() {
-    const docName = this.clinicInfo?.doctor?.name || 'Dr. Sarah Mitchell, MD';
-    const clinicName = this.clinicInfo?.clinic?.name || 'Maple Grove Family Medicine';
+    const docName = this.clinicInfo?.doctor?.name || 'Dr. Ananya Rastogi, MD (Dermatology)';
+    const clinicName = this.clinicInfo?.clinic?.name || 'Aura Skin, Hair & Laser Clinic';
+    const fee = this.clinicInfo?.fees?.generalFormatted || '₹700';
+    const followFee = this.clinicInfo?.fees?.followUpFormatted || '₹400 (within 10 days)';
+    const timings = this.clinicInfo?.timings?.weekday || 'Mon – Sat: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM';
+    const city = this.clinicInfo?.clinic?.city || 'Lucknow, Uttar Pradesh';
     
     if (this.currentLang === 'hi') {
-      const greeting = `नमस्ते! 👋 मैं **पिल (Pill)** हूँ, **${clinicName}** का AI सहायक।\n\nमैं आपकी इन चीज़ों में मदद कर सकता हूँ:\n• 📅 ${docName} के साथ **अपॉइंटमेंट बुक करना**\n• 💰 **परामर्श शुल्क और छूट की जानकारी**\n• ⏰ **क्लिनिक का समय और दिन**\n• 📍 **स्थान, पता और पार्किंग**\n• 🛡️ **स्वीकृत स्वास्थ्य बीमा (इंश्योरेंस)**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`;
+      const greeting = `नमस्ते! 👋 मैं **पिल (Pill)** हूँ, **${clinicName}** (${city}) का AI सहायक।\n\nमैं आपकी इन विषयों में मदद कर सकता हूँ:\n• 📅 **${docName}** के साथ **अपॉइंटमेंट बुक करना**\n• ✨ **मुँहासे, पिंपल, बाल झड़ना (PRP) व एलर्जी का इलाज**\n• ⚡ **लेज़र हेयर रिडक्शन व स्किन टोनिंग की जानकारी**\n• 💰 **परामर्श शुल्क (${fee}) व फॉलो-अप नीति (${followFee})**\n• ⏰ **क्लिनिक का समय और पता (${city})**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`;
       this.appendBotMessage(greeting, false, this.getDefaultSuggestions());
     } else {
-      const greeting = `Hello! 👋 I'm **Pill**, your AI concierge for **${clinicName}**.\n\nI can help you with:\n• 📅 **Booking an appointment** with ${docName}\n• 💰 **Consultation fees & discounts**\n• ⏰ **Office operating hours**\n• 📍 **Location, directions & parking**\n• 🛡️ **Health insurance coverage**\n\nHow may I assist you today?`;
+      const greeting = `Hello! 👋 I'm **Pill**, your AI concierge for **${clinicName}** in ${city}.\n\nI can assist you with:\n• 📅 **Booking a consultation** with ${docName}\n• ✨ **Acne, scar reduction, hair fall (PRP) & allergies**\n• ⚡ **US-FDA Laser treatments & chemical peels**\n• 💰 **Consultation fees (${fee}) & follow-up policy (${followFee})**\n• ⏰ **OPD timings: ${timings}**\n\nHow may I assist you today?`;
       this.appendBotMessage(greeting, false, this.getDefaultSuggestions());
     }
   },
@@ -207,8 +218,8 @@ const PillChat = {
     } catch (err) {
       this.hideTyping();
       const netMsg = this.currentLang === 'hi' 
-        ? 'इंटरनेट कनेक्शन में त्रुटि। कृपया सीधे हमारे रिसेप्शन पर कॉल करें।' 
-        : 'Network connection error. Please verify your internet or call our reception directly.';
+        ? 'इंटरनेट कनेक्शन में त्रुटि। कृपया सीधे हमारे रिसेप्शन (+91 522 409 8765) पर कॉल करें।' 
+        : 'Network connection error. Please verify your internet or call our reception (+91 522 409 8765) directly.';
       this.appendBotMessage(netMsg);
     }
   },
@@ -224,23 +235,23 @@ const PillChat = {
         timeSlot: '',
         patientName: '',
         phone: '',
-        reason: 'Consultation'
+        reason: 'Dermatology Consultation'
       }
     };
 
-    const docName = this.clinicInfo?.doctor?.name || 'Dr. Sarah Mitchell, MD';
+    const docName = this.clinicInfo?.doctor?.name || 'Dr. Ananya Rastogi, MD (Dermatology)';
     const today = new Date().toISOString().split('T')[0];
     const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
 
     if (this.currentLang === 'hi') {
-      const msg = `आइए **${docName}** के साथ आपका अपॉइंटमेंट तय करें! 🗓️\n\n**चरण 1 (4 में से)**: आप किस दिन आना पसंद करेंगे?\n• **"आज"**, **"कल"**, या तारीख (उदा. **YYYY-MM-DD**) बताएं।`;
+      const msg = `आइए **${docName}** के साथ आपका परामर्श (अपॉइंटमेंट) तय करें! 🗓️\n\n**चरण 1 (4 में से)**: आप किस दिन आना पसंद करेंगे?\n• **"आज"**, **"कल"**, या तारीख (उदा. **${today}**) बताएं।`;
       this.appendBotMessage(msg, false, [
         `📅 आज (${today})`,
         `📅 कल (${tomorrow})`,
         '❌ बुकिंग रद्द करें'
       ]);
     } else {
-      const msg = `Let's get your appointment scheduled with **${docName}**! 🗓️\n\n**Step 1 of 4**: Which day would you prefer to visit?\n• Reply **"Today"**, **"Tomorrow"**, or provide a specific date (e.g. **YYYY-MM-DD**).`;
+      const msg = `Let's get your dermatology consultation scheduled with **${docName}**! 🗓️\n\n**Step 1 of 4**: Which day would you prefer to visit?\n• Reply **"Today"**, **"Tomorrow"**, or provide a specific date (e.g. **${today}**).`;
       this.appendBotMessage(msg, false, [
         `📅 Today (${today})`,
         `📅 Tomorrow (${tomorrow})`,
@@ -257,8 +268,8 @@ const PillChat = {
     if (lower.includes('cancel') || text.includes('रद्द') || text.includes('बंद')) {
       this.bookingState = null;
       const cancelMsg = isHi 
-        ? 'बुकिंग रद्द कर दी गई। मैं क्लिनिक के बारे में आपकी और क्या मदद कर सकता हूँ?' 
-        : 'Booking cancelled. How else can I assist you with the clinic?';
+        ? 'बुकिंग रद्द कर दी गई। मैं क्लिनिक के बारे में आपकी और क्या सहायता कर सकता हूँ?' 
+        : 'Booking cancelled. How else can I assist you regarding the clinic?';
       this.appendBotMessage(cancelMsg, false, this.getDefaultSuggestions());
       return;
     }
@@ -282,12 +293,12 @@ const PillChat = {
         : `Great, scheduled for **${state.data.date}**.\n\n**Step 2 of 4**: Please select your preferred consultation time slot:`;
 
       this.appendBotMessage(msg, false, [
-        '⏰ 09:00 AM',
-        '⏰ 10:30 AM',
+        '⏰ 10:00 AM',
         '⏰ 11:30 AM',
-        '⏰ 01:30 PM',
-        '⏰ 02:45 PM',
-        '⏰ 04:00 PM'
+        '⏰ 12:45 PM',
+        '⏰ 05:00 PM',
+        '⏰ 06:15 PM',
+        '⏰ 07:30 PM'
       ]);
       return;
     }
@@ -295,12 +306,12 @@ const PillChat = {
     // Step 2: Parse Time Slot
     if (state.step === 2) {
       const cleanSlot = text.replace(/[⏰📅]/g, '').trim();
-      state.data.timeSlot = cleanSlot || '09:00 AM';
+      state.data.timeSlot = cleanSlot || '10:00 AM';
 
       state.step = 3;
       const msg = isHi
-        ? `समय चुना गया: **${state.data.timeSlot}**।\n\n**चरण 3 (4 में से)**: कृपया **मरीज का पूरा नाम** और **फोन नंबर** बताएं (उदा. *Emily Carter, +1 555 234 5678*):`
-        : `Slot selected: **${state.data.timeSlot}**.\n\n**Step 3 of 4**: Please provide the **Patient's Full Name** and **Phone Number** (e.g. *Emily Carter, (555) 234-5678*):`;
+        ? `समय चुना गया: **${state.data.timeSlot}**।\n\n**चरण 3 (4 में से)**: कृपया **मरीज का पूरा नाम** और **फोन नंबर** बताएं (उदा. *Rohit Verma, +91 98390 12345*):`
+        : `Slot selected: **${state.data.timeSlot}**.\n\n**Step 3 of 4**: Please provide the **Patient's Full Name** and **Phone Number** (e.g. *Rohit Verma, +91 98390 12345*):`;
 
       this.appendBotMessage(msg, false, [
         isHi ? '❌ बुकिंग रद्द करें' : '❌ Cancel Booking'
@@ -312,7 +323,7 @@ const PillChat = {
     if (state.step === 3) {
       const parts = text.split(/,|\band\b|-|और/);
       let name = text;
-      let phone = '+1 (555) 000-0000';
+      let phone = '+91 98390 00000';
 
       const phoneMatch = text.match(/(\+?\d[\d\s-()]{7,15}\d)/);
       if (phoneMatch) {
@@ -325,13 +336,14 @@ const PillChat = {
 
       state.step = 4;
       const msg = isHi
-        ? `धन्यवाद, **${state.data.patientName}** जी!\n\n**चरण 4 (4 में से)**: परामर्श का मुख्य कारण क्या है? (उदा. *नियमित स्वास्थ्य जांच, बीपी चेक, मौसमी लक्षण*)`
-        : `Thank you, **${state.data.patientName}**!\n\n**Step 4 of 4**: What is the primary reason for your visit? (e.g. *Annual wellness exam, Blood pressure review, Seasonal viral symptoms*)`;
+        ? `धन्यवाद, **${state.data.patientName}** जी!\n\n**चरण 4 (4 में से)**: परामर्श का मुख्य विषय क्या है?`
+        : `Thank you, **${state.data.patientName}**!\n\n**Step 4 of 4**: What is the primary concern for your visit?`;
 
       this.appendBotMessage(msg, false, [
-        isHi ? 'नियमित स्वास्थ्य जांच' : 'Annual Wellness Exam',
-        isHi ? 'ब्लड प्रेशर / शुगर चेक' : 'Blood Pressure / Sugar Review',
-        isHi ? 'वायरल / मौसमी लक्षण' : 'Acute Illness / Symptoms'
+        isHi ? '✨ मुँहासे / पिंपल का इलाज' : '✨ Acne & Scars Consultation',
+        isHi ? '💇 बाल झड़ना / PRP परामर्श' : '💇 Hair Fall & PRP Consultation',
+        isHi ? '🛡️ त्वचा की एलर्जी / रैश' : '🛡️ Skin Allergy & Eczema Care',
+        isHi ? '⚡ लेज़र हेयर रिडक्शन' : '⚡ Laser Hair Reduction'
       ]);
       return;
     }
@@ -356,11 +368,11 @@ const PillChat = {
         if (res.ok && data.success) {
           const apt = data.appointment;
           const confirmTitle = isHi ? 'अपॉइंटमेंट सफलतापूर्वक बुक हुआ!' : 'Appointment Confirmed!';
-          const feeText = this.clinicInfo?.fees?.generalFormatted || '$95';
-          const payClinicText = isHi ? '(क्लिनिक पर भुगतान / को-पे)' : '(Pay at clinic / Co-pay)';
+          const feeText = this.clinicInfo?.fees?.generalFormatted || '₹700';
+          const payClinicText = isHi ? '(क्लिनिक पर UPI / कार्ड / नकद भुगतान)' : '(Pay at clinic via UPI/Card/Cash)';
           const smsText = isHi 
-            ? `पुष्टिकरण SMS ${apt.phone} पर भेज दिया गया है` 
-            : `Confirmation text & email sent to ${apt.phone}`;
+            ? `पुष्टिकरण SMS & WhatsApp संदेश ${apt.phone} पर भेज दिया गया है` 
+            : `Confirmation text & WhatsApp reminder sent to ${apt.phone}`;
 
           const confirmCard = `
             <div class="chat-confirmation-card">
@@ -372,8 +384,8 @@ const PillChat = {
                 <div><span>${isHi ? 'बुकिंग ID:' : 'Booking ID:'}</span> <strong class="text-cyan">${apt.id}</strong></div>
                 <div><span>${isHi ? 'मरीज का नाम:' : 'Patient:'}</span> <strong>${apt.patientName}</strong></div>
                 <div><span>${isHi ? 'तारीख व समय:' : 'Date & Time:'}</span> <strong>${apt.date} at ${apt.timeSlot}</strong></div>
-                <div><span>${isHi ? 'डॉक्टर:' : 'Provider:'}</span> <strong>${this.clinicInfo?.doctor?.name || 'Dr. Sarah Mitchell, MD'}</strong></div>
-                <div><span>${isHi ? 'अनुमानित शुल्क:' : 'Visit Fee:'}</span> <strong>${feeText}</strong> ${payClinicText}</div>
+                <div><span>${isHi ? 'डॉक्टर:' : 'Provider:'}</span> <strong>${this.clinicInfo?.doctor?.name || 'Dr. Ananya Rastogi, MD (Dermatology)'}</strong></div>
+                <div><span>${isHi ? 'परामर्श शुल्क:' : 'Consultation Fee:'}</span> <strong>${feeText}</strong> ${payClinicText}</div>
               </div>
               <div class="confirm-foot">
                 <small>${smsText}</small>
@@ -382,14 +394,14 @@ const PillChat = {
           `;
 
           const followUpChips = isHi ? [
-            '📍 क्लिनिक का पता और दिशा',
+            '📍 क्लिनिक का पता (हज़रतगंज)',
             '⏰ क्लिनिक का समय',
-            '💰 फीस का विवरण',
+            '💰 फीस व फॉलो-अप नीति',
             '📅 दूसरा स्लॉट बुक करें'
           ] : [
-            '📍 Clinic Directions',
-            '⏰ Clinic Timings',
-            '💰 Fee Breakdown',
+            '📍 Clinic Directions (Hazratganj)',
+            '⏰ OPD Timings',
+            '💰 Follow-up Policy (₹400)',
             '📅 Book Another Slot'
           ];
 
@@ -441,7 +453,7 @@ const PillChat = {
     
     let actionBtnHtml = '';
     const isHi = (this.currentLang === 'hi');
-    const bookBtnLabel = isHi ? '📅 डॉक्टर के साथ अपॉइंटमेंट बुक करें' : '📅 Book In-Person Appointment';
+    const bookBtnLabel = isHi ? '📅 डॉक्टर के साथ अपॉइंटमेंट बुक करें' : '📅 Book In-Person Consultation';
     const slotBtnLabel = isHi ? '📅 चैट में तारीख व समय चुनें' : '📅 Select Date & Slot in Chat';
 
     if (isGuardrail || action === 'offer_booking') {

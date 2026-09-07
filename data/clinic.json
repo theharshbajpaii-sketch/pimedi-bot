@@ -1,120 +1,129 @@
 {
   "clinic": {
-    "name": "Maple Grove Family Medicine",
-    "tagline": "Compassionate, Comprehensive Primary Care for Your Entire Family",
-    "shortDescription": "A modern family practice offering evidence-based primary care, preventive annual wellness exams, and chronic disease management in a welcoming setting.",
-    "phone": "+1 (555) 382-9100",
-    "emergencyPhone": "+1 (555) 382-9199",
-    "email": "care@maplegrovemedicine.demo",
-    "address": "482 Maple Grove Drive, Suite 200",
-    "city": "Springfield, OH 45501",
-    "landmark": "Next to Springfield Community Park, Across from Oakridge Center",
-    "parking": "Dedicated patient parking lot with ADA-accessible ramp",
-    "mapUrl": "https://maps.google.com/?q=482+Maple+Grove+Drive+Springfield+OH",
+    "name": "Aura Skin, Hair & Laser Clinic",
+    "tagline": "Advanced Clinical Dermatology & Aesthetic Laser Care in Lucknow",
+    "shortDescription": "A premier dermatology center in Lucknow offering evidence-based clinical skin care, advanced acne and allergy treatments, hair restoration, and US-FDA approved laser therapies.",
+    "phone": "+91 522 409 8765",
+    "emergencyPhone": "+91 98390 12345",
+    "email": "care@auraskinlucknow.com",
+    "address": "2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj",
+    "city": "Lucknow, Uttar Pradesh 226001",
+    "landmark": "Opposite Sahara Ganj Mall, Near Hazratganj Metro Station",
+    "parking": "Dedicated basement parking with valet assistance and elevator access",
+    "mapUrl": "https://maps.google.com/?q=Sapru+Marg+Hazratganj+Lucknow+Uttar+Pradesh",
     "adminPassword": "admin123"
   },
   "doctor": {
-    "name": "Dr. Sarah Mitchell, MD",
-    "qualifications": "MD, Board-Certified Family Physician",
-    "role": "Lead Primary Care Physician (PCP) & Family Medicine Specialist",
-    "experience": "14+ Years Clinical Practice",
-    "regNumber": "State License #OH-489201",
-    "bio": "Dr. Sarah Mitchell is a board-certified family medicine physician dedicated to relationship-centered primary care, preventive screenings, and chronic illness management. She emphasizes holistic health, lifestyle medicine, and clear, empathetic communication.",
-    "languages": ["English", "Spanish"],
+    "name": "Dr. Ananya Rastogi, MD (Dermatology)",
+    "qualifications": "MBBS, MD (Dermatology, Venereology & Leprosy - DVL)",
+    "role": "Senior Consultant Dermatologist, Trichologist & Laser Specialist",
+    "experience": "12+ Years Clinical Practice",
+    "regNumber": "UPMC Reg. #UP-64821",
+    "bio": "Dr. Ananya Rastogi is a highly respected consultant dermatologist in Lucknow with over 12 years of specialized clinical experience. She specializes in targeted acne management, advanced hair restoration (PRP/GFC), chronic skin allergies, eczema, and US-FDA approved laser treatments. She is known for empathetic, patient-focused consultations and personalized skin health regimens.",
+    "languages": [
+      "Hindi",
+      "English",
+      "Awadhi / Urdu"
+    ],
     "specializations": [
-      "Annual Wellness Visits & Preventive Care",
-      "Hypertension, Diabetes & Cholesterol Management",
-      "Acute Illnesses & Seasonal Infections",
-      "Pediatric & Adolescent Primary Care",
-      "Women's Health & Geriatric Wellness",
-      "Lifestyle Medicine & Dietary Guidance"
+      "Acne & Acne Scar Resurfacing",
+      "Hair Fall, Dandruff & PRP/GFC Restoration",
+      "Skin Allergies, Eczema & Psoriasis",
+      "US-FDA Laser Hair Reduction & Pigmentation",
+      "Medical Chemical Peels & Melasma Care",
+      "Anti-Aging & Skin Barrier Rejuvenation"
     ]
   },
   "fees": {
-    "general": 95,
-    "generalFormatted": "$95",
-    "followUp": 65,
-    "followUpFormatted": "$65 (within 14 days)",
-    "teleConsultation": 85,
-    "teleConsultationFormatted": "$85",
-    "seniorDiscount": "15% Self-Pay & Senior Discount (65+)",
-    "paymentModes": ["Credit/Debit Cards (Visa, MC, Amex)", "HSA / FSA Cards", "Apple Pay & Google Pay", "Cash"]
+    "general": 700,
+    "generalFormatted": "₹700",
+    "followUp": 400,
+    "followUpFormatted": "₹400 (within 10 days)",
+    "teleConsultation": 600,
+    "teleConsultationFormatted": "₹600",
+    "seniorDiscount": "10% Concession for Senior Citizens (60+) & Students",
+    "paymentModes": [
+      "UPI (Google Pay, PhonePe, Paytm)",
+      "Credit & Debit Cards",
+      "Cash",
+      "Net Banking"
+    ]
   },
   "timings": {
-    "weekday": "Mon – Fri: 8:00 AM – 5:00 PM",
-    "saturday": "Saturday: 9:00 AM – 1:00 PM (Urgent Care & Walk-ins)",
-    "sunday": "Sunday: Closed (On-Call Provider Available)",
-    "slotDuration": "20-30 minutes",
-    "walkInPolicy": "Walk-ins accommodated based on schedule; scheduled appointments receive zero-wait priority.",
-    "timezone": "America/New_York",
-    "timezoneName": "US Eastern Time"
+    "weekday": "Mon – Sat: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM",
+    "saturday": "Saturday: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM",
+    "sunday": "Sunday: 10:30 AM – 1:30 PM (Prior Appointment Only)",
+    "slotDuration": "15-20 minutes",
+    "walkInPolicy": "Walk-ins accommodated based on slot availability; scheduled appointments receive zero-wait priority.",
+    "timezone": "Asia/Kolkata",
+    "timezoneName": "India Standard Time (IST)"
   },
   "insurances": [
-    "Blue Cross Blue Shield",
-    "Aetna",
-    "UnitedHealthcare",
-    "Cigna",
-    "Humana",
-    "Medicare & Major Commercial PPOs"
+    "Star Health & Allied Insurance",
+    "HDFC ERGO Health",
+    "ICICI Lombard Health",
+    "Care Health Insurance",
+    "Medi Assist & Major TPA Reimbursements",
+    "UPI & Digital Invoices Provided"
   ],
   "services": [
     {
-      "id": "preventive",
-      "title": "Annual Wellness & Preventive Exams",
-      "description": "Comprehensive physical examinations, routine lab screenings, biometric profiling, and individualized health roadmaps.",
-      "icon": "stethoscope"
+      "id": "acne-treatment",
+      "title": "Acne & Acne Scar Therapies",
+      "description": "Protocol-driven treatments for active cystic acne, comedones, customized salicylic/glycolic chemical peels, and fractional laser scar revision.",
+      "icon": "sparkles"
     },
     {
-      "id": "chronic",
-      "title": "Chronic Condition Management",
-      "description": "Protocol-driven ongoing care for Type-2 Diabetes, Hypertension, Hyperlipidemia, Asthma, and Thyroid conditions.",
-      "icon": "activity"
-    },
-    {
-      "id": "acute",
-      "title": "Acute Illness & Same-Day Care",
-      "description": "Prompt diagnosis and evidence-guided relief for seasonal flu, strep throat, sinus infections, stomach bugs, and allergies.",
+      "id": "skin-allergies",
+      "title": "Skin Allergy, Rashes & Eczema",
+      "description": "Comprehensive diagnostic evaluation and soothing therapeutic relief for urticaria (hives), contact dermatitis, psoriasis, and fungal infections.",
       "icon": "shield-plus"
     },
     {
-      "id": "pediatric-geriatric",
-      "title": "Family & Senior Healthcare",
-      "description": "Pediatric well-child visits, senior medication reconciliation, joint care, and coordinated multi-generational wellness.",
+      "id": "hair-restoration",
+      "title": "Hair Fall & PRP / GFC Restoration",
+      "description": "Digital scalp dermoscopy, medical hair regrowth plans, anti-dandruff solutions, and advanced autologous Platelet-Rich Plasma (PRP) therapy.",
       "icon": "heart-pulse"
     },
     {
-      "id": "teleconsult",
-      "title": "Telehealth Virtual Visits",
-      "description": "Secure video visits for routine follow-ups, lab review discussions, and prescription renewals from home.",
-      "icon": "video"
+      "id": "laser-treatments",
+      "title": "US-FDA Approved Laser Procedures",
+      "description": "Painless triple-wavelength laser hair reduction, Q-switched laser for deep pigmentation and melasma, and Hollywood carbon laser peels.",
+      "icon": "activity"
     },
     {
-      "id": "vaccines",
-      "title": "Adult & Travel Immunizations",
-      "description": "Annual Flu vaccinations, Tdap boosters, Pneumococcal immunizations, Shingles vaccines, and pre-travel health guidance.",
-      "icon": "syringe"
+      "id": "chemical-peels",
+      "title": "Medical Peels & Glow Treatments",
+      "description": "Dermatologist-grade exfoliating peels for hyperpigmentation, uneven skin tone, dark circles, and sun tan removal.",
+      "icon": "sun"
+    },
+    {
+      "id": "tele-dermatology",
+      "title": "Online Video Consultations",
+      "description": "Secure HD video consultations and digital prescriptions for follow-ups, routine skin checkups, and prescription renewals from home.",
+      "icon": "video"
     }
   ],
   "faqs": [
     {
-      "question": "What are Dr. Sarah Mitchell's consultation fees?",
-      "answer": "New patient and comprehensive visits are $95. Established follow-up visits within 14 days are $65. Virtual telehealth visits are $85. We offer a 15% discount for self-pay and seniors (65+)."
+      "question": "What treatments are available for acne, pimples, and acne scars?",
+      "answer": "We offer evidence-based acne solutions customized to your skin type, including salicylic/glycolic chemical peels, topical and oral retinoid protocols, comedone extractions, and fractional CO2 laser/subcision for stubborn acne scars."
     },
     {
-      "question": "What are the clinic office hours?",
-      "answer": "Monday through Friday: 8:00 AM – 5:00 PM. Saturdays: 9:00 AM – 1:00 PM. The clinic is closed on Sundays with an on-call physician available for urgent concerns."
+      "question": "How do you diagnose and treat skin allergies and recurring rashes?",
+      "answer": "Dr. Ananya Rastogi conducts in-depth skin allergy evaluations for urticaria (hives), contact dermatitis, and eczema. We provide allergen guidance, barrier repair formulations, and non-drowsy antihistamine protocols."
     },
     {
-      "question": "Can I walk in without an appointment?",
-      "answer": "Yes, walk-ins are welcomed during open office hours. However, pre-scheduled appointments receive priority with zero waiting time."
+      "question": "What treatments are provided for excessive hair fall and thinning?",
+      "answer": "Our hair clinic offers high-resolution digital dermoscopy, peptide mesotherapy, medical hair regrowth therapies, and advanced autologous PRP (Platelet-Rich Plasma) / GFC (Growth Factor Concentrate) restoration."
     },
     {
-      "question": "Where is the clinic located and is there parking?",
-      "answer": "We are located at 482 Maple Grove Drive, Suite 200, Springfield, OH 45501 (Next to Springfield Community Park). Free dedicated patient parking and ADA ramp access are available."
+      "question": "What laser treatments do you offer and are they safe for Indian skin?",
+      "answer": "Yes, our US-FDA approved lasers are calibrated specifically for Indian skin types (Fitzpatrick III-V). Services include painless laser hair reduction, Q-Switched Nd:YAG laser for pigmentation/melasma, carbon laser peels, and tattoo removal."
     },
     {
-      "question": "Do you accept health insurance?",
-      "answer": "Yes, we accept major commercial insurance plans (Blue Cross Blue Shield, Aetna, UnitedHealthcare, Cigna, Humana) as well as Medicare and HSA/FSA payments."
+      "question": "What is the consultation fee and follow-up visit policy?",
+      "answer": "The initial consultation fee is ₹700 (including thorough skin and hair examination). Established follow-up visits within 10 days are ₹400. Online tele-consultations are ₹600. Scheduled visits receive zero-wait priority."
     }
   ]
 }

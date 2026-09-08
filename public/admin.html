@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clinic Owner Portal | Admin Dashboard &amp; Live Config</title>
+  <title>Dentist &amp; Admin Portal | Dental Clinic Command Center</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,16 +31,23 @@
         <div class="brand-icon-wrapper mx-auto mb-3">
           <i data-lucide="lock" class="brand-icon"></i>
         </div>
-        <h1 class="login-title">Clinic Owner Portal</h1>
-        <p class="login-subtitle">Enter admin password to manage clinic settings &amp; appointments</p>
+        <h1 class="login-title">Dentist &amp; Admin Portal</h1>
+        <p class="login-subtitle">Sign in securely to manage your dental clinic settings and appointments</p>
       </div>
 
       <form id="adminLoginForm" onsubmit="Admin.handleLogin(event)" class="mt-4">
         <div class="form-group">
-          <label for="adminPassword" class="form-label">Admin Security Key / Password</label>
+          <label for="adminEmail" class="form-label">Account Email</label>
+          <div class="input-wrapper">
+            <i data-lucide="mail" class="input-icon"></i>
+            <input type="email" id="adminEmail" class="glass-input" placeholder="owner@yourclinic.com" autocomplete="email" required autofocus>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword" class="form-label">Password</label>
           <div class="input-wrapper">
             <i data-lucide="key" class="input-icon"></i>
-            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter admin password (demo: admin123)" required autofocus>
+            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter your password (demo: admin123)" autocomplete="current-password" required>
           </div>
         </div>
 
@@ -53,7 +60,7 @@
       </form>
 
       <div class="login-footer mt-4">
-        <a href="/" class="link-styled"><i data-lucide="arrow-left" class="icon-xs"></i> Back to Public Landing Page</a>
+        <a href="/" class="link-styled"><i data-lucide="arrow-left" class="icon-xs"></i> Back to Public Dental Landing Page</a>
       </div>
     </div>
   </div>
@@ -68,8 +75,8 @@
             <i data-lucide="shield-check" class="brand-icon"></i>
           </div>
           <div>
-            <h2 class="admin-brand-title">Clinic Command Center</h2>
-            <span class="admin-sync-tag"><span class="sync-dot"></span> Real-Time Persistence Active</span>
+            <h2 class="admin-brand-title">Dental Clinic Command Center</h2>
+            <span class="admin-sync-tag"><span class="sync-dot"></span> <span id="adminIdentity">Secure dental session</span></span>
           </div>
         </div>
 
@@ -88,6 +95,19 @@
 
     <!-- Admin Main Container -->
     <main class="container admin-container mt-4">
+      <!-- Onboarding Guidance Banner -->
+      <div class="glass-card onboarding-banner-card mb-4">
+        <div class="onboarding-banner-content">
+          <div class="onboarding-badge-pill">
+            <i data-lucide="sparkles" class="icon-xs"></i> SaaS Customization Demo
+          </div>
+          <h3>Your clinic information will be configured during onboarding.</h3>
+          <p>
+            All fields below — including Clinic Name, Doctor Credentials, Dental Services, Consultation Fees, Working Hours, and MediBot AI parameters — are completely editable and immediately synchronize with the live website.
+          </p>
+        </div>
+      </div>
+
       <!-- Quick Metric Tiles -->
       <div class="metrics-grid mb-4">
         <div class="glass-card metric-tile">
@@ -105,8 +125,8 @@
             <i data-lucide="user-check" class="icon-md"></i>
           </div>
           <div>
-            <span class="metric-label">Lead Dermatologist</span>
-            <h3 class="metric-value" id="statDoctorName">Dr. Ananya Rastogi, MD</h3>
+            <span class="metric-label">Lead Dental Specialist</span>
+            <h3 class="metric-value" id="statDoctorName">Dr. Your Name</h3>
           </div>
         </div>
 
@@ -116,7 +136,7 @@
           </div>
           <div>
             <span class="metric-label">Consultation Fee</span>
-            <h3 class="metric-value" id="statConsultFee">₹700</h3>
+            <h3 class="metric-value" id="statConsultFee">Set Your Price</h3>
           </div>
         </div>
 
@@ -125,7 +145,7 @@
             <i data-lucide="bot" class="icon-md"></i>
           </div>
           <div>
-            <span class="metric-label">Pill AI Assistant</span>
+            <span class="metric-label">MediBot AI Assistant</span>
             <h3 class="metric-value text-teal">Active</h3>
           </div>
         </div>
@@ -135,7 +155,7 @@
       <div class="dashboard-tabs-bar glass-card">
         <button class="tab-btn active" onclick="Admin.switchTab('settingsTab', this)">
           <i data-lucide="sliders" class="icon-sm"></i>
-          <span>Clinic &amp; Doctor Config</span>
+          <span>Clinic &amp; Dentist Config</span>
         </button>
         <button class="tab-btn" onclick="Admin.switchTab('appointmentsTab', this)">
           <i data-lucide="calendar" class="icon-sm"></i>
@@ -143,11 +163,11 @@
         </button>
         <button class="tab-btn" onclick="Admin.switchTab('simulatorTab', this)">
           <i data-lucide="bot" class="icon-sm"></i>
-          <span>Pill Bot Live Test Console</span>
+          <span>MediBot Live Test Console</span>
         </button>
       </div>
 
-      <!-- TAB 1: CLINIC & DOCTOR CONFIGURATION -->
+      <!-- TAB 1: CLINIC & DENTIST CONFIGURATION -->
       <section id="settingsTab" class="admin-tab-content">
         <form id="clinicConfigForm" onsubmit="Admin.saveClinicConfig(event)">
           <div class="config-grid">
@@ -161,77 +181,77 @@
 
               <div class="form-group mt-3">
                 <label for="cfg_clinic_name" class="form-label">Clinic Name *</label>
-                <input type="text" id="cfg_clinic_name" class="glass-input" required>
+                <input type="text" id="cfg_clinic_name" class="glass-input" placeholder="e.g. Your Dental Clinic" required>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_clinic_tagline" class="form-label">Hero Headline Tagline</label>
-                <input type="text" id="cfg_clinic_tagline" class="glass-input">
+                <input type="text" id="cfg_clinic_tagline" class="glass-input" placeholder="e.g. Modern Dental Care & Implant Center">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_clinic_desc" class="form-label">Short Clinic Description</label>
-                <textarea id="cfg_clinic_desc" class="glass-textarea" rows="2"></textarea>
+                <textarea id="cfg_clinic_desc" class="glass-textarea" rows="2" placeholder="e.g. A premier modern dental practice offering painless root canals..."></textarea>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_clinic_phone" class="form-label">Reception Phone *</label>
-                  <input type="text" id="cfg_clinic_phone" class="glass-input" placeholder="+91 522 409 8765" required>
+                  <input type="text" id="cfg_clinic_phone" class="glass-input" placeholder="+91 XXXXX XXXXX" required>
                 </div>
                 <div class="form-group">
                   <label for="cfg_clinic_emg" class="form-label">Urgent / Helpline Phone</label>
-                  <input type="text" id="cfg_clinic_emg" class="glass-input" placeholder="+91 98390 12345">
+                  <input type="text" id="cfg_clinic_emg" class="glass-input" placeholder="+91 XXXXX XXXXX">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_clinic_email" class="form-label">Official Email</label>
-                <input type="email" id="cfg_clinic_email" class="glass-input">
+                <input type="email" id="cfg_clinic_email" class="glass-input" placeholder="yourclinic@example.com">
               </div>
             </div>
 
-            <!-- DOCTOR PROFILE -->
+            <!-- DOCTOR / DENTIST PROFILE -->
             <div class="glass-card config-card">
               <div class="config-card-header">
                 <i data-lucide="stethoscope" class="text-cyan"></i>
-                <h3>Lead Provider Profile</h3>
+                <h3>Lead Dental Specialist Profile</h3>
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_doc_name" class="form-label">Provider Name *</label>
-                <input type="text" id="cfg_doc_name" class="glass-input" required>
+                <label for="cfg_doc_name" class="form-label">Dentist Name *</label>
+                <input type="text" id="cfg_doc_name" class="glass-input" placeholder="e.g. Dr. Your Name" required>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_doc_qual" class="form-label">Degrees &amp; Board Certifications *</label>
-                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. MBBS, MD (Dermatology, Venereology & Leprosy - DVL)" required>
+                  <input type="text" id="cfg_doc_qual" class="glass-input" placeholder="e.g. BDS, MDS (Oral Surgery / Implantology)" required>
                 </div>
                 <div class="form-group">
                   <label for="cfg_doc_exp" class="form-label">Years of Experience</label>
-                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 12+ Years">
+                  <input type="text" id="cfg_doc_exp" class="glass-input" placeholder="e.g. 10+ Years">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_role" class="form-label">Clinical Role / Title</label>
-                <input type="text" id="cfg_doc_role" class="glass-input" placeholder="Senior Consultant Dermatologist & Laser Specialist">
+                <input type="text" id="cfg_doc_role" class="glass-input" placeholder="e.g. Senior Dental Surgeon & Implantologist">
               </div>
 
               <div class="form-group mt-3">
-                <label for="cfg_doc_bio" class="form-label">Provider Bio &amp; Care Philosophy</label>
-                <textarea id="cfg_doc_bio" class="glass-textarea" rows="3"></textarea>
+                <label for="cfg_doc_bio" class="form-label">Dentist Bio &amp; Care Philosophy</label>
+                <textarea id="cfg_doc_bio" class="glass-textarea" rows="3" placeholder="Brief professional biography..."></textarea>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_specs" class="form-label">Specializations (Comma Separated)</label>
-                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Acne & Scars, Hair Fall & PRP, Skin Allergies, Lasers">
+                <input type="text" id="cfg_doc_specs" class="glass-input" placeholder="Root Canal Treatment, Dental Implants, Teeth Cleaning, Braces & Aligners">
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_doc_langs" class="form-label">Languages Spoken (Comma Separated)</label>
-                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="Hindi, English, Awadhi / Urdu">
+                <input type="text" id="cfg_doc_langs" class="glass-input" placeholder="Hindi, English">
               </div>
             </div>
 
@@ -244,19 +264,19 @@
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_fee_general" class="form-label">New Patient / General Visit Fee *</label>
-                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. ₹700" required>
+                  <label for="cfg_fee_general" class="form-label">General Dental Consultation Fee *</label>
+                  <input type="text" id="cfg_fee_general" class="glass-input" placeholder="e.g. Consultation — Set Your Price" required>
                 </div>
                 <div class="form-group">
                   <label for="cfg_fee_followup" class="form-label">Established Follow-up Fee (10 Days)</label>
-                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. ₹400">
+                  <input type="text" id="cfg_fee_followup" class="glass-input" placeholder="e.g. Follow-Up — Set Your Price">
                 </div>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
-                  <label for="cfg_fee_tele" class="form-label">Tele-Dermatology Virtual Visit Fee</label>
-                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. ₹600">
+                  <label for="cfg_fee_tele" class="form-label">Online Video Consultation Fee</label>
+                  <input type="text" id="cfg_fee_tele" class="glass-input" placeholder="e.g. Online Consult — Set Your Price">
                 </div>
                 <div class="form-group">
                   <label for="cfg_fee_senior" class="form-label">Senior / Student Concession Text</label>
@@ -280,40 +300,32 @@
               </div>
             </div>
 
-            <!-- LOCATION & SECURITY -->
+            <!-- LOCATION & PARKING -->
             <div class="glass-card config-card">
               <div class="config-card-header">
                 <i data-lucide="map-pin" class="text-indigo"></i>
-                <h3>Location, Parking &amp; Admin Password</h3>
+                <h3>Location, Parking &amp; Accessibility</h3>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_loc_address" class="form-label">Clinic Street Address *</label>
-                <input type="text" id="cfg_loc_address" class="glass-input" placeholder="2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj" required>
+                <input type="text" id="cfg_loc_address" class="glass-input" placeholder="123 Healthcare Avenue, Suite 400" required>
               </div>
 
               <div class="form-row mt-3">
                 <div class="form-group">
                   <label for="cfg_loc_city" class="form-label">City &amp; Postal Code</label>
-                  <input type="text" id="cfg_loc_city" class="glass-input" placeholder="Lucknow, Uttar Pradesh 226001">
+                  <input type="text" id="cfg_loc_city" class="glass-input" placeholder="Your City, India">
                 </div>
                 <div class="form-group">
                   <label for="cfg_loc_landmark" class="form-label">Prominent Landmark</label>
-                  <input type="text" id="cfg_loc_landmark" class="glass-input" placeholder="Opposite Sahara Ganj Mall, Near Hazratganj Metro Station">
+                  <input type="text" id="cfg_loc_landmark" class="glass-input" placeholder="Near Central Metro Station">
                 </div>
               </div>
 
               <div class="form-group mt-3">
                 <label for="cfg_loc_parking" class="form-label">Parking Instructions</label>
-                <input type="text" id="cfg_loc_parking" class="glass-input" placeholder="Dedicated basement parking with valet assistance and elevator access">
-              </div>
-
-              <div class="admin-password-block mt-4">
-                <h4 class="text-teal font-sm mb-2"><i data-lucide="key" class="icon-xs"></i> Change Admin Password</h4>
-                <div class="form-group">
-                  <label for="cfg_admin_password" class="form-label">New Password (Leave blank to keep unchanged)</label>
-                  <input type="password" id="cfg_admin_password" class="glass-input" placeholder="Enter new password if updating">
-                </div>
+                <input type="text" id="cfg_loc_parking" class="glass-input" placeholder="Dedicated on-site patient parking with elevator access">
               </div>
             </div>
 
@@ -323,7 +335,7 @@
           <div class="sticky-save-bar glass-card mt-4">
             <div class="save-bar-info">
               <i data-lucide="database" class="text-teal"></i>
-              <span>Updates persist to <code>data/clinic.json</code> and reflect on the public page instantly.</span>
+              <span>Updates persist securely and reflect on the public dental clinic page instantly.</span>
             </div>
             <div class="save-bar-actions">
               <button type="button" class="btn btn-secondary" onclick="Admin.loadClinicConfig()">Reset Form</button>
@@ -343,7 +355,7 @@
           <div class="apt-toolbar">
             <div class="apt-toolbar-left">
               <h3 class="apt-heading">Patient Consultation Bookings</h3>
-              <p class="text-muted font-sm">Synchronized from Pill AI Bot and the Public Booking Form</p>
+              <p class="text-muted font-sm">Synchronized from MediBot AI and the Public Booking Form</p>
             </div>
             <div class="apt-toolbar-actions">
               <div class="search-box">
@@ -388,7 +400,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: PILL BOT SIMULATOR -->
+      <!-- TAB 3: MEDIBOT SIMULATOR -->
       <section id="simulatorTab" class="admin-tab-content hidden">
         <div class="glass-card simulator-card">
           <div class="sim-header">
@@ -397,8 +409,8 @@
                 <i data-lucide="bot" class="bot-header-icon"></i>
               </div>
               <div>
-                <h3>Pill AI Response Test Console</h3>
-                <p class="text-muted font-sm">Test how your updated Lucknow clinic parameters, dermatology FAQs, and medical guardrails respond in real-time.</p>
+                <h3>MediBot AI Response Test Console</h3>
+                <p class="text-muted font-sm">Test how your dental parameters, dental FAQs, and safety guardrails respond in real-time.</p>
               </div>
             </div>
             <button class="btn btn-glass-sm" onclick="Admin.clearSimChat()">
@@ -410,13 +422,13 @@
             <div class="chat-bubble bot">
               <div class="bubble-avatar"><i data-lucide="bot" class="icon-xs"></i></div>
               <div class="bubble-content">
-                Admin test console ready! Type questions like <em>"What is the consultation fee?"</em>, <em>"What treatments do you have for acne scars?"</em>, <em>"Do you treat hair fall?"</em>, or <em>"मुँहासे का इलाज"</em> to verify live clinic data.
+                Admin test console ready! Type questions like <em>"What is the consultation fee?"</em>, <em>"Do you do root canals?"</em>, <em>"How much is teeth cleaning?"</em>, or <em>"दांत दर्द का इलाज"</em> to verify live dental clinic responses.
               </div>
             </div>
           </div>
 
           <form class="chat-input-bar mt-3" onsubmit="Admin.handleSimSend(event)">
-            <input type="text" id="simChatInput" class="chat-input-field" placeholder="Test a patient query (e.g. acne, hair fall, fees, timings, Lucknow location)...">
+            <input type="text" id="simChatInput" class="chat-input-field" placeholder="Test a patient query (e.g. tooth pain, cleaning, root canal, implants, braces, fees)...">
             <button type="submit" class="chat-send-btn">
               <i data-lucide="send" class="icon-sm"></i>
             </button>

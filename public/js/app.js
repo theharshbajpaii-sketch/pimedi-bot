@@ -1,12 +1,14 @@
 /**
  * APP.JS - Public Landing Page Logic & Live Data Binding
- * Tailored for Aura Skin, Hair & Laser Clinic (Lucknow, India)
+ * Tailored for Dental Clinic SaaS Product Demo
  */
 
 const App = {
   clinicData: null,
+  clinicSlug: null,
 
   async init() {
+    this.clinicSlug = this.resolveClinicSlug();
     this.initRoleSelection();
     await this.fetchClinicData();
     window.addEventListener('focus', () => this.fetchClinicData());
@@ -14,6 +16,12 @@ const App = {
     this.initDateConstraint();
     this.initMobileMenu();
     this.initTimezoneDetection();
+  },
+
+  resolveClinicSlug() {
+    const querySlug = new URLSearchParams(window.location.search).get('clinic');
+    const pathMatch = window.location.pathname.match(/^\/clinic\/([a-z0-9-]+)\/?$/i);
+    return querySlug || pathMatch?.[1]?.toLowerCase() || null;
   },
 
   // Role Selection Popup (Patient vs Clinic Owner / Doctor)
@@ -48,7 +56,8 @@ const App = {
   // Fetch clinic configuration from backend
   async fetchClinicData() {
     try {
-      const response = await fetch('/api/clinic');
+      const query = this.clinicSlug ? `?clinicSlug=${encodeURIComponent(this.clinicSlug)}` : '';
+      const response = await fetch(`/api/clinic${query}`, { cache: 'no-store' });
       if (!response.ok) throw new Error('Failed to fetch clinic info');
       this.clinicData = await response.json();
       this.bindDataToDOM(this.clinicData);
@@ -199,7 +208,8 @@ const App = {
       date: form.date.value,
       timeSlot: form.timeSlot.value,
       reason: form.reason.value,
-      source: 'Landing Page Form'
+      source: 'Landing Page Form',
+      clinicSlug: this.clinicSlug || undefined
     };
 
     submitBtn.disabled = true;

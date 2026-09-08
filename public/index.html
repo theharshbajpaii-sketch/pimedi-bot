@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Aura Skin, Hair & Laser Clinic | Dr. Ananya Rastogi, MD (Dermatology) | Lucknow</title>
-  <meta name="description" content="Advanced clinical dermatology, acne scar therapies, hair fall PRP, and US-FDA laser treatments by Dr. Ananya Rastogi, MD (DVL) at Aura Skin Clinic in Hazratganj, Lucknow. Instant zero-wait booking with Pill AI Concierge.">
+  <title>Your Dental Clinic | Dr. Your Name (Dentist &amp; Implantologist) | Modern Dental SaaS Demo</title>
+  <meta name="description" content="Modern dental clinic SaaS demo featuring painless root canal treatment, dental implants, teeth cleaning & whitening, braces, and MediBot AI dental assistant.">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,25 +30,25 @@
         <div class="brand-icon-wrapper role-brand-icon mx-auto mb-3">
           <i data-lucide="sparkles" class="brand-icon"></i>
         </div>
-        <div class="role-clinic-tag" data-bind="clinic.name">Aura Skin, Hair & Laser Clinic</div>
-        <h2 class="role-modal-title" id="roleModalTitle">Welcome to Aura Dermatology</h2>
-        <p class="role-modal-desc">Please select your role to continue to the appropriate portal:</p>
+        <div class="role-clinic-tag" data-bind="clinic.name">Your Dental Clinic</div>
+        <h2 class="role-modal-title" id="roleModalTitle">Welcome to Dental SaaS Demo</h2>
+        <p class="role-modal-desc">Please select your portal mode to explore the system:</p>
       </div>
 
       <div class="role-options-grid">
-        <!-- OPTION 1: PATIENT -->
+        <!-- OPTION 1: PATIENT DEMO -->
         <button type="button" class="role-option-card role-patient-card" id="btnRolePatient" onclick="App.selectUserRole('patient')">
           <div class="role-card-glow patient-glow"></div>
           <div class="role-icon-box text-teal">
             <i data-lucide="user" class="icon-lg"></i>
           </div>
           <div class="role-text-box">
-            <div class="role-tag-badge">Patients &amp; Visitors</div>
-            <h3 class="role-card-title">I'm a Patient</h3>
-            <p class="role-card-sub">Explore skin &amp; hair treatments, Dr. Ananya's profile, fees, schedule zero-wait consultations, or chat with Pill AI.</p>
+            <div class="role-tag-badge">Patient Experience Demo</div>
+            <h3 class="role-card-title">Patient View</h3>
+            <p class="role-card-sub">Explore dental treatments, interactive appointment booking, transparent fee showcase, and chat with MediBot AI.</p>
           </div>
           <div class="role-action-arrow">
-            <span>Enter Clinic Site</span>
+            <span>Enter Patient Portal</span>
             <i data-lucide="arrow-right" class="icon-sm"></i>
           </div>
         </button>
@@ -60,9 +60,9 @@
             <i data-lucide="shield-check" class="icon-lg"></i>
           </div>
           <div class="role-text-box">
-            <div class="role-tag-badge badge-admin">Doctor &amp; Staff Portal</div>
-            <h3 class="role-card-title">I'm the Clinic Owner / Doctor</h3>
-            <p class="role-card-sub">Access command center to configure clinic hours, consult fees, doctor profile, and manage booked appointments.</p>
+            <div class="role-tag-badge badge-admin">Doctor &amp; Staff Command Center</div>
+            <h3 class="role-card-title">Dentist / Admin Portal</h3>
+            <p class="role-card-sub">Access command center to configure clinic hours, consult fees, dentist profile, and manage booked appointments.</p>
           </div>
           <div class="role-action-arrow arrow-admin">
             <span>Admin Login</span>
@@ -74,7 +74,7 @@
       <div class="role-modal-footer">
         <span class="role-footer-note">
           <i data-lucide="info" class="icon-xs text-cyan"></i>
-          <span>You can switch roles at any time via the <strong>Admin</strong> link in the navigation or footer.</span>
+          <span>Switch roles at any time via the <strong>Admin</strong> link in the top navigation or footer.</span>
         </span>
       </div>
     </div>
@@ -86,18 +86,31 @@
   <div class="ambient-glow orb-3"></div>
   <div class="ambient-glow orb-4"></div>
 
+  <!-- Product Demo Banner (Onboarding Indicator) -->
+  <div class="demo-onboarding-banner" role="region" aria-label="Demo notice">
+    <div class="container demo-banner-content">
+      <span class="demo-banner-pill"><i data-lucide="sparkles" class="icon-xs"></i> Product Demo Mode</span>
+      <span class="demo-banner-text">
+        <strong>Generic Dental Clinic SaaS:</strong> Your clinic name, doctor credentials, services, fees, and timings will be configured during onboarding.
+      </span>
+      <a href="/admin" class="demo-banner-link">
+        <span>Customize in Admin</span> <i data-lucide="arrow-right" class="icon-xs"></i>
+      </a>
+    </div>
+  </div>
+
   <!-- Announcement / Helpline Banner -->
   <aside class="top-banner" aria-label="Announcement">
     <div class="container top-banner-content">
       <div class="badge-pulse">
         <span class="pulse-dot"></span>
-        <span class="status-text">Accepting Dermatology Appointments in Lucknow</span>
+        <span class="status-text">Accepting Dental Appointments • Modern Oral Healthcare</span>
       </div>
       <div class="banner-right">
         <span class="banner-item"><i data-lucide="clock" class="icon-sm"></i> OPD: 10:00 AM – 8:30 PM</span>
         <span class="banner-divider">|</span>
-        <a href="tel:+915224098765" class="banner-link" id="bannerPhoneLink">
-          <i data-lucide="phone-call" class="icon-sm"></i> <span data-bind="clinic.phone">+91 522 409 8765</span>
+        <a href="tel:+91XXXXXXXXXX" class="banner-link" id="bannerPhoneLink">
+          <i data-lucide="phone-call" class="icon-sm"></i> <span data-bind="clinic.phone">+91 XXXXX XXXXX</span>
         </a>
       </div>
     </div>
@@ -111,24 +124,24 @@
           <i data-lucide="sparkles" class="brand-icon"></i>
         </div>
         <div class="brand-text-group">
-          <span class="brand-title" data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</span>
-          <span class="brand-subtitle">Clinical Dermatology &amp; Laser Care • Lucknow</span>
+          <span class="brand-title" data-bind="clinic.name">Your Dental Clinic</span>
+          <span class="brand-subtitle">Modern Dental Care &amp; Implant Center</span>
         </div>
       </a>
 
       <nav class="nav-links" id="navMenu">
         <a href="#about" class="nav-link">About Clinic</a>
-        <a href="#doctor" class="nav-link">Doctor Profile</a>
-        <a href="#services" class="nav-link">Dermatology Services</a>
+        <a href="#doctor" class="nav-link">Dentist Profile</a>
+        <a href="#services" class="nav-link">Dental Services</a>
         <a href="#fees-timings" class="nav-link">Fees &amp; Timings</a>
         <a href="#location" class="nav-link">Location</a>
         <a href="/admin" class="nav-link admin-nav-link" title="Clinic Owner Portal">
           <i data-lucide="lock" class="icon-xs"></i> Admin
         </a>
         <div class="mobile-nav-actions">
-          <button type="button" class="btn btn-secondary btn-block" onclick="PillChat.toggle(); App.closeMobileMenu();">
+          <button type="button" class="btn btn-secondary btn-block" onclick="MediBotChat.toggle(); App.closeMobileMenu();">
             <i data-lucide="bot" class="icon-sm"></i>
-            <span>Ask Pill AI</span>
+            <span>Ask MediBot AI</span>
           </button>
           <a href="#book" class="btn btn-primary btn-block" onclick="App.closeMobileMenu();">
             <i data-lucide="calendar" class="icon-sm"></i>
@@ -138,9 +151,9 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="btn btn-secondary btn-sm nav-desktop-chat-btn" id="navChatBtn" onclick="PillChat.toggle()">
+        <button class="btn btn-secondary btn-sm nav-desktop-chat-btn" id="navChatBtn" onclick="MediBotChat.toggle()">
           <i data-lucide="bot" class="icon-sm"></i>
-          <span>Ask Pill AI</span>
+          <span>Ask MediBot AI</span>
         </button>
         <a href="#book" class="btn btn-primary btn-sm nav-desktop-book-btn" id="navBookBtn">
           <i data-lucide="calendar" class="icon-sm"></i>
@@ -161,21 +174,21 @@
         <div class="hero-content">
           <div class="hero-pill-badge">
             <i data-lucide="shield-check" class="icon-sm text-teal"></i>
-            <span>MD Dermatology &amp; US-FDA Approved Laser Center</span>
+            <span>Modern Oral Care, Implantology &amp; AI-Assisted Clinic</span>
           </div>
 
           <h1 class="hero-title">
-            Advanced Clinical Dermatology &amp; Laser Care for <span class="gradient-text">Radiant, Healthy Skin</span>
+            Gentle, Advanced Dental Care for a <span class="gradient-text">Healthy, Confident Smile</span>
           </h1>
 
           <p class="hero-subtitle" data-bind="clinic.tagline">
-            Personalized acne solutions, clinical hair restoration (PRP/GFC), allergy diagnosis, and US-FDA laser therapies in Hazratganj, Lucknow. Guaranteed zero-wait appointments with direct online booking.
+            Painless root canals, precision dental implants, professional teeth whitening, clear aligners, and comprehensive family dental care. Guaranteed zero-wait appointments with direct online booking.
           </p>
 
           <div class="hero-highlights">
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>Consultant MD Dermatologist</span>
+              <span>Experienced Dental Specialists</span>
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
@@ -183,11 +196,11 @@
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>US-FDA Approved Lasers</span>
+              <span>Painless Rotary Endodontics &amp; Implants</span>
             </div>
             <div class="highlight-item">
               <i data-lucide="check-circle-2" class="icon-sm text-cyan"></i>
-              <span>UPI &amp; Health Insurance Receipts</span>
+              <span>Digital Invoicing &amp; Insurance Support</span>
             </div>
           </div>
 
@@ -196,26 +209,26 @@
               <i data-lucide="calendar-plus"></i>
               <span>Book Appointment Now</span>
             </a>
-            <button class="btn btn-glass btn-lg" onclick="PillChat.openWithPrompt('I want to book an appointment with the dermatologist')">
+            <button class="btn btn-glass btn-lg" onclick="MediBotChat.openWithPrompt('I want to schedule a dental consultation')">
               <i data-lucide="sparkles" class="text-teal"></i>
-              <span>Chat with Pill AI</span>
+              <span>Chat with MediBot AI</span>
             </button>
           </div>
 
           <div class="hero-trust-bar">
             <div class="trust-stat">
-              <span class="stat-number">12+</span>
-              <span class="stat-label">Years Clinical Practice</span>
+              <span class="stat-number">10+</span>
+              <span class="stat-label">Years Experience</span>
             </div>
             <div class="stat-separator"></div>
             <div class="trust-stat">
               <span class="stat-number">4.9★</span>
-              <span class="stat-label">1200+ Patient Reviews</span>
+              <span class="stat-label">Patient Satisfaction</span>
             </div>
             <div class="stat-separator"></div>
             <div class="trust-stat">
               <span class="stat-number">20m</span>
-              <span class="stat-label">Dedicated Consult Slots</span>
+              <span class="stat-label">Dedicated Slots</span>
             </div>
           </div>
         </div>
@@ -242,20 +255,21 @@
             </div>
 
             <div class="doctor-hero-info">
-              <h2 class="doctor-name" data-bind="doctor.name">Dr. Ananya Rastogi, MD (Dermatology)</h2>
-              <p class="doctor-degrees" data-bind="doctor.qualifications">MBBS, MD (Dermatology, Venereology &amp; Leprosy - DVL)</p>
-              <p class="doctor-title" data-bind="doctor.role">Senior Consultant Dermatologist &amp; Laser Specialist</p>
-              <p class="doctor-reg">License: <span data-bind="doctor.regNumber">UPMC Reg. #UP-64821</span></p>
+              <div class="onboarding-field-tag">Doctor Profile Placeholder</div>
+              <h2 class="doctor-name" data-bind="doctor.name">Dr. Your Name</h2>
+              <p class="doctor-degrees" data-bind="doctor.qualifications">BDS, MDS (Oral &amp; Maxillofacial Surgery / Implantology)</p>
+              <p class="doctor-title" data-bind="doctor.role">Senior Dental Surgeon &amp; Implantologist</p>
+              <p class="doctor-reg">License: <span data-bind="doctor.regNumber">Dental Council Reg. #XXXXX</span></p>
             </div>
 
             <div class="doctor-meta-grid">
               <div class="meta-box">
                 <span class="meta-label">Experience</span>
-                <span class="meta-val" data-bind="doctor.experience">12+ Years</span>
+                <span class="meta-val" data-bind="doctor.experience">10+ Years</span>
               </div>
               <div class="meta-box">
-                <span class="meta-label">Consult Fee</span>
-                <span class="meta-val highlight-fee" data-bind="fees.generalFormatted">₹700</span>
+                <span class="meta-label">Consultation</span>
+                <span class="meta-val highlight-fee" data-bind="fees.generalFormatted">Set Your Price</span>
               </div>
             </div>
 
@@ -264,9 +278,9 @@
                 <i data-lucide="clock"></i>
                 <span>Schedule Next Slot</span>
               </a>
-              <button class="btn btn-glass-sm btn-block" onclick="PillChat.openWithPrompt('Tell me about Dr. Ananya Rastogi and acne treatments')">
+              <button class="btn btn-glass-sm btn-block" onclick="MediBotChat.openWithPrompt('Tell me about dental treatments and tooth cleaning')">
                 <i data-lucide="message-square"></i>
-                <span>Ask AI About Doctor</span>
+                <span>Ask MediBot About Treatments</span>
               </button>
             </div>
           </div>
@@ -280,10 +294,10 @@
         <div class="section-header text-center">
           <div class="section-badge">
             <i data-lucide="user-check" class="icon-sm"></i>
-            <span>Lead Dermatologist Profile</span>
+            <span>Lead Dentist Profile</span>
           </div>
-          <h2 class="section-title">Meet Your Consultant Dermatologist</h2>
-          <p class="section-description">Dedicated to personalized skin &amp; hair therapeutics, evidence-based aesthetic procedures, and listening with empathy.</p>
+          <h2 class="section-title">Meet Your Dental Specialist</h2>
+          <p class="section-description">Dedicated to gentle dentistry, evidence-based restorative procedures, and creating stress-free patient experiences.</p>
         </div>
 
         <div class="glass-card doctor-full-profile">
@@ -292,29 +306,30 @@
               <div class="profile-avatar-large">
                 <i data-lucide="sparkles" class="avatar-big-icon text-teal"></i>
               </div>
-              <h3 class="profile-name" data-bind="doctor.name">Dr. Ananya Rastogi, MD (Dermatology)</h3>
-              <p class="profile-qual" data-bind="doctor.qualifications">MBBS, MD (Dermatology, Venereology &amp; Leprosy - DVL)</p>
+              <div class="onboarding-field-tag mb-2">Customizable in Onboarding</div>
+              <h3 class="profile-name" data-bind="doctor.name">Dr. Your Name</h3>
+              <p class="profile-qual" data-bind="doctor.qualifications">BDS, MDS (Oral &amp; Maxillofacial Surgery / Implantology)</p>
               
               <div class="profile-quick-stats">
                 <div class="pstat-item">
                   <i data-lucide="award" class="text-teal"></i>
                   <div>
                     <strong>Experience</strong>
-                    <span data-bind="doctor.experience">12+ Years Clinical Practice</span>
+                    <span data-bind="doctor.experience">10+ Years Clinical Practice</span>
                   </div>
                 </div>
                 <div class="pstat-item">
                   <i data-lucide="languages" class="text-cyan"></i>
                   <div>
                     <strong>Languages</strong>
-                    <span data-bind="doctor.languages">Hindi, English, Awadhi / Urdu</span>
+                    <span data-bind="doctor.languages">Hindi, English</span>
                   </div>
                 </div>
                 <div class="pstat-item">
                   <i data-lucide="map-pin" class="text-indigo"></i>
                   <div>
                     <strong>Location</strong>
-                    <span data-bind="clinic.city">Hazratganj, Lucknow</span>
+                    <span data-bind="clinic.city">Your City, India</span>
                   </div>
                 </div>
               </div>
@@ -328,19 +343,19 @@
               <div class="bio-block">
                 <h4 class="block-heading"><i data-lucide="file-text" class="icon-sm text-teal"></i> Professional Biography</h4>
                 <p class="bio-text" data-bind="doctor.bio">
-                  Dr. Ananya Rastogi is a highly respected consultant dermatologist in Lucknow with over 12 years of specialized clinical experience. She specializes in targeted acne management, advanced hair restoration (PRP/GFC), chronic skin allergies, eczema, and US-FDA approved laser treatments. She is known for empathetic, patient-focused consultations and personalized skin health regimens.
+                  Dr. Your Name is an experienced dental surgeon and implantologist dedicated to gentle, precision-driven oral care. Specializing in painless root canal treatments, aesthetic smile design, dental implants, and pediatric dental care, our practice combines state-of-the-art dental technology with a compassionate, patient-first approach.
                 </p>
               </div>
 
               <div class="specialties-block mt-4">
-                <h4 class="block-heading"><i data-lucide="sparkle" class="icon-sm text-cyan"></i> Clinical Specializations &amp; Procedures</h4>
+                <h4 class="block-heading"><i data-lucide="sparkle" class="icon-sm text-cyan"></i> Clinical Specializations &amp; Treatments</h4>
                 <div class="specialties-grid" id="specializationsList">
-                  <div class="spec-pill"><i data-lucide="sparkles"></i> Acne &amp; Acne Scar Resurfacing</div>
-                  <div class="spec-pill"><i data-lucide="heart-pulse"></i> Hair Fall &amp; PRP/GFC Restoration</div>
-                  <div class="spec-pill"><i data-lucide="shield-plus"></i> Skin Allergies, Eczema &amp; Psoriasis</div>
-                  <div class="spec-pill"><i data-lucide="activity"></i> US-FDA Laser Hair Reduction</div>
-                  <div class="spec-pill"><i data-lucide="sun"></i> Medical Peels &amp; Melasma Care</div>
-                  <div class="spec-pill"><i data-lucide="smile"></i> Anti-Aging &amp; Skin Rejuvenation</div>
+                  <div class="spec-pill"><i data-lucide="activity"></i> Root Canal Treatment &amp; Restorations</div>
+                  <div class="spec-pill"><i data-lucide="anchor"></i> Dental Implants &amp; Zirconia Crowns</div>
+                  <div class="spec-pill"><i data-lucide="sparkles"></i> Teeth Cleaning &amp; Laser Whitening</div>
+                  <div class="spec-pill"><i data-lucide="smile"></i> Braces &amp; Invisible Aligners</div>
+                  <div class="spec-pill"><i data-lucide="minus-circle"></i> Painless Wisdom Tooth Extractions</div>
+                  <div class="spec-pill"><i data-lucide="heart-pulse"></i> Gum Disease Therapy &amp; Pediatric Care</div>
                 </div>
               </div>
 
@@ -349,8 +364,8 @@
                   <i data-lucide="quote" class="icon-md text-teal"></i>
                 </div>
                 <div class="philosophy-text">
-                  <h5>Philosophy of Care</h5>
-                  <p>"Healthy skin and hair are the reflection of holistic well-being. By combining rigorous medical dermatology with gentle aesthetic precision and patient education, we help every individual regain comfort and confidence in their skin."</p>
+                  <h5>Philosophy of Dental Care</h5>
+                  <p>"A healthy smile builds confidence and overall well-being. By pairing cutting-edge painless techniques with personalized patient education, we ensure every dental visit is comfortable, transparent, and rewarding."</p>
                 </div>
               </div>
             </div>
@@ -359,87 +374,171 @@
       </div>
     </section>
 
-    <!-- CLINICAL SERVICES SECTION -->
+    <!-- CLINICAL SERVICES SECTION (12 Dental Services) -->
     <section class="section-padding" id="services">
       <div class="container">
         <div class="section-header text-center">
           <div class="section-badge">
             <i data-lucide="stethoscope" class="icon-sm"></i>
-            <span>Comprehensive Dermatology</span>
+            <span>Comprehensive Dentistry</span>
           </div>
-          <h2 class="section-title">Clinical Services &amp; Laser Procedures</h2>
-          <p class="section-description">Evidence-guided clinical dermatology, trichology, and US-FDA approved medical aesthetics tailored for Indian skin types.</p>
+          <h2 class="section-title">Clinical Dental Services</h2>
+          <p class="section-description">Complete preventive, restorative, cosmetic, and surgical oral healthcare services tailored for patients of all ages.</p>
         </div>
 
         <div class="services-grid" id="servicesGrid">
+          <!-- 1. Dental Consultation -->
           <div class="glass-card service-card">
             <div class="service-icon-box">
-              <i data-lucide="sparkles"></i>
+              <i data-lucide="stethoscope"></i>
             </div>
-            <h3 class="service-title">Acne &amp; Acne Scar Therapies</h3>
-            <p class="service-desc">Protocol-driven treatments for active cystic acne, comedones, customized salicylic/glycolic chemical peels, and fractional laser scar revision.</p>
+            <h3 class="service-title">Dental Consultation</h3>
+            <p class="service-desc">Comprehensive oral examination, digital intraoral imaging, cavity screening, and personalized dental treatment planning.</p>
             <div class="service-footer">
-              <span class="service-tag">Acne &amp; Scars</span>
+              <span class="service-tag">Oral Exam</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
 
+          <!-- 2. Teeth Cleaning -->
           <div class="glass-card service-card">
             <div class="service-icon-box icon-cyan">
-              <i data-lucide="shield-plus"></i>
+              <i data-lucide="sparkles"></i>
             </div>
-            <h3 class="service-title">Skin Allergy, Rashes &amp; Eczema</h3>
-            <p class="service-desc">Comprehensive diagnostic evaluation and soothing therapeutic relief for urticaria (hives), contact dermatitis, psoriasis, and fungal infections.</p>
+            <h3 class="service-title">Teeth Cleaning</h3>
+            <p class="service-desc">Ultrasonic scaling and prophylactic polishing to remove plaque, calculus (tartar), and stubborn stains for fresh breath and healthy gums.</p>
             <div class="service-footer">
-              <span class="service-tag">Allergy Care</span>
+              <span class="service-tag">Scaling &amp; Polish</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
 
+          <!-- 3. Dental Filling -->
           <div class="glass-card service-card">
             <div class="service-icon-box icon-emerald">
-              <i data-lucide="heart-pulse"></i>
+              <i data-lucide="shield-plus"></i>
             </div>
-            <h3 class="service-title">Hair Fall &amp; PRP / GFC Restoration</h3>
-            <p class="service-desc">Digital scalp dermoscopy, medical hair regrowth plans, anti-dandruff solutions, and advanced autologous Platelet-Rich Plasma (PRP) therapy.</p>
+            <h3 class="service-title">Dental Filling</h3>
+            <p class="service-desc">Tooth-colored composite resin and ceramic restorations to repair decayed, chipped, or worn teeth with seamless natural aesthetics.</p>
             <div class="service-footer">
-              <span class="service-tag">Hair &amp; Scalp</span>
+              <span class="service-tag">Cavity Repair</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
 
+          <!-- 4. Root Canal Treatment -->
           <div class="glass-card service-card">
             <div class="service-icon-box icon-indigo">
               <i data-lucide="activity"></i>
             </div>
-            <h3 class="service-title">US-FDA Approved Laser Procedures</h3>
-            <p class="service-desc">Painless triple-wavelength laser hair reduction, Q-switched laser for deep pigmentation and melasma, and Hollywood carbon laser peels.</p>
+            <h3 class="service-title">Root Canal Treatment</h3>
+            <p class="service-desc">Modern, pain-free rotary endodontic treatment to save infected or severely damaged teeth and relieve acute toothache.</p>
             <div class="service-footer">
-              <span class="service-tag">Medical Lasers</span>
+              <span class="service-tag">Pain-Free RCT</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
 
+          <!-- 5. Tooth Extraction -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-teal">
+              <i data-lucide="minus-circle"></i>
+            </div>
+            <h3 class="service-title">Tooth Extraction</h3>
+            <p class="service-desc">Gentle, minimally invasive tooth removals under local anesthesia with comprehensive post-extraction socket preservation.</p>
+            <div class="service-footer">
+              <span class="service-tag">Gentle Surgery</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 6. Dental Crowns -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-purple">
+              <i data-lucide="award"></i>
+            </div>
+            <h3 class="service-title">Dental Crowns</h3>
+            <p class="service-desc">High-strength ceramic and zirconia crowns and bridges to restore structural integrity, biting strength, and lifelike tooth appearance.</p>
+            <div class="service-footer">
+              <span class="service-tag">Zirconia Caps</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 7. Dental Implants -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-cyan">
+              <i data-lucide="anchor"></i>
+            </div>
+            <h3 class="service-title">Dental Implants</h3>
+            <p class="service-desc">Permanent titanium implants for single or full-arch missing teeth replacement, restoring 100% natural chewing function.</p>
+            <div class="service-footer">
+              <span class="service-tag">Tooth Replacement</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 8. Teeth Whitening -->
           <div class="glass-card service-card">
             <div class="service-icon-box icon-teal">
               <i data-lucide="sun"></i>
             </div>
-            <h3 class="service-title">Medical Peels &amp; Glow Treatments</h3>
-            <p class="service-desc">Dermatologist-grade exfoliating peels for hyperpigmentation, uneven skin tone, dark circles, and sun tan removal.</p>
+            <h3 class="service-title">Teeth Whitening</h3>
+            <p class="service-desc">Professional in-office laser whitening and customized home-care kits to brighten stained or discolored teeth by multiple shades.</p>
             <div class="service-footer">
-              <span class="service-tag">Skin Rejuvenation</span>
+              <span class="service-tag">Laser Brightening</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
 
+          <!-- 9. Braces / Orthodontics -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-emerald">
+              <i data-lucide="smile"></i>
+            </div>
+            <h3 class="service-title">Braces / Orthodontics</h3>
+            <p class="service-desc">Metal braces, ceramic braces, and clear invisible aligners for correcting crooked teeth, overcrowding, and bite misalignment.</p>
+            <div class="service-footer">
+              <span class="service-tag">Aligners &amp; Braces</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 10. Wisdom Tooth Treatment -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-indigo">
+              <i data-lucide="alert-circle"></i>
+            </div>
+            <h3 class="service-title">Wisdom Tooth Treatment</h3>
+            <p class="service-desc">Surgical management and painless extraction of impacted, painful, or misaligned third molar wisdom teeth.</p>
+            <div class="service-footer">
+              <span class="service-tag">Impacted Molars</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 11. Gum Treatment -->
           <div class="glass-card service-card">
             <div class="service-icon-box icon-purple">
-              <i data-lucide="video"></i>
+              <i data-lucide="heart-pulse"></i>
             </div>
-            <h3 class="service-title">Online Video Consultations</h3>
-            <p class="service-desc">Secure HD video consultations and digital prescriptions for follow-ups, routine skin checkups, and prescription renewals from home.</p>
+            <h3 class="service-title">Gum Treatment</h3>
+            <p class="service-desc">Deep periodontal root planing, laser gingivectomy, and therapeutic care for bleeding gums, gingivitis, and periodontitis.</p>
             <div class="service-footer">
-              <span class="service-tag">Tele-Dermatology</span>
+              <span class="service-tag">Periodontal Care</span>
+              <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
+            </div>
+          </div>
+
+          <!-- 12. Pediatric Dentistry -->
+          <div class="glass-card service-card">
+            <div class="service-icon-box icon-teal">
+              <i data-lucide="baby"></i>
+            </div>
+            <h3 class="service-title">Pediatric Dentistry</h3>
+            <p class="service-desc">Gentle, child-friendly dental care including fluoride treatments, pit &amp; fissure sealants, cavity prevention, and habit correction.</p>
+            <div class="service-footer">
+              <span class="service-tag">Kids Dental</span>
               <a href="#book" class="service-link">Book <i data-lucide="arrow-right" class="icon-xs"></i></a>
             </div>
           </div>
@@ -455,8 +554,8 @@
             <i data-lucide="clock" class="icon-sm"></i>
             <span>Transparent Healthcare</span>
           </div>
-          <h2 class="section-title">OPD Timings &amp; Consultation Fees</h2>
-          <p class="section-description">Clear, upfront Indian Rupee (INR) pricing with no hidden charges. Convenient morning &amp; evening OPD slots in Hazratganj.</p>
+          <h2 class="section-title">OPD Timings &amp; Configurable Fees</h2>
+          <p class="section-description">Demonstration of upfront, clear pricing structure. All rates and schedules can be customized for your dental clinic.</p>
         </div>
 
         <div class="fees-timings-grid">
@@ -488,7 +587,7 @@
 
             <div class="timing-note-box">
               <i data-lucide="info" class="icon-sm text-cyan"></i>
-              <p>Consultations are 15-20 minutes in length. Walk-ins accommodated based on slot availability.</p>
+              <p>Consultations are 20-30 minutes in length. Walk-ins accommodated based on slot availability.</p>
             </div>
           </div>
 
@@ -497,42 +596,42 @@
             <div class="card-top-icon text-cyan">
               <i data-lucide="credit-card" class="icon-lg"></i>
             </div>
-            <h3 class="card-heading">Transparent Fee Structure</h3>
-            <p class="card-subheading">Upfront pricing for in-person consultations and online tele-dermatology.</p>
+            <h3 class="card-heading">Configurable Fee Structure</h3>
+            <p class="card-subheading">Sample pricing for demonstration — your clinic sets its own exact rates during onboarding.</p>
 
             <div class="fees-pricing-list">
               <div class="fee-row featured-fee">
                 <div class="fee-info">
-                  <strong>New Patient Consultation</strong>
-                  <span>Comprehensive dermatological / scalp examination</span>
+                  <strong>Dental Consultation</strong>
+                  <span>Comprehensive oral examination &amp; digital imaging</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.generalFormatted">₹700</div>
+                <div class="fee-amount" data-bind="fees.generalFormatted">Consultation — Set Your Price</div>
               </div>
 
               <div class="fee-row">
                 <div class="fee-info">
                   <strong>Follow-Up Visit (within 10 days)</strong>
-                  <span>Review of treatment response &amp; prescription check</span>
+                  <span>Post-treatment review &amp; healing evaluation</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.followUpFormatted">₹400</div>
+                <div class="fee-amount" data-bind="fees.followUpFormatted">Follow-Up — Set Your Price</div>
               </div>
 
               <div class="fee-row">
                 <div class="fee-info">
-                  <strong>Tele-Dermatology Virtual Visit</strong>
-                  <span>Secure video consultation &amp; digital prescription</span>
+                  <strong>Online Video Consultation</strong>
+                  <span>Virtual dental assessment &amp; digital guidance</span>
                 </div>
-                <div class="fee-amount" data-bind="fees.teleConsultationFormatted">₹600</div>
+                <div class="fee-amount" data-bind="fees.teleConsultationFormatted">Online Consult — Set Your Price</div>
               </div>
             </div>
 
             <div class="senior-discount-pill">
               <i data-lucide="heart" class="icon-sm text-rose"></i>
-              <span data-bind="fees.seniorDiscount">10% Concession for Senior Citizens (60+) &amp; Students</span>
+              <span data-bind="fees.seniorDiscount">10% Concession for Senior Citizens (60+) &amp; Students (Configurable)</span>
             </div>
 
             <div class="payment-modes mt-3">
-              <span class="payment-label">Accepted Payment Modes:</span>
+              <span class="payment-label">Supported Payment Modes:</span>
               <div class="payment-tags">
                 <span class="ptag"><i data-lucide="smartphone" class="icon-xs"></i> UPI (GPay/PhonePe/Paytm)</span>
                 <span class="ptag"><i data-lucide="credit-card" class="icon-xs"></i> Credit / Debit Cards</span>
@@ -550,8 +649,8 @@
               <i data-lucide="shield-check" class="text-teal icon-md"></i>
             </div>
             <div class="ins-text">
-              <h4>Health Insurance Reimbursement &amp; TPA Invoicing</h4>
-              <p>We provide detailed GST invoices, diagnostic reports, and medical prescriptions for OPD health insurance reimbursement claims.</p>
+              <h4>Dental Insurance Reimbursement &amp; TPA Invoicing</h4>
+              <p>We provide detailed GST invoices, diagnostic reports, and physician prescriptions for dental insurance reimbursement claims.</p>
             </div>
             <div class="ins-tags-wrapper" id="insuranceTags">
               <span class="ins-badge">Star Health</span>
@@ -572,10 +671,10 @@
         <div class="section-header text-center">
           <div class="section-badge">
             <i data-lucide="map-pin" class="icon-sm"></i>
-            <span>Find Us Easily</span>
+            <span>Clinic Location</span>
           </div>
-          <h2 class="section-title">Clinic Location &amp; Directions</h2>
-          <p class="section-description">Centrally located on Sapru Marg, Hazratganj with dedicated basement parking and complete elevator accessibility.</p>
+          <h2 class="section-title">Location &amp; Accessibility</h2>
+          <p class="section-description">Centrally located with convenient patient parking and complete elevator accessibility.</p>
         </div>
 
         <div class="location-grid">
@@ -585,8 +684,8 @@
                 <i data-lucide="building-2" class="text-teal"></i>
               </div>
               <div>
-                <h3 class="loc-clinic-name" data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</h3>
-                <p class="loc-subtitle">Rohit Bhawan, Sapru Marg, Hazratganj</p>
+                <h3 class="loc-clinic-name" data-bind="clinic.name">Your Dental Clinic</h3>
+                <p class="loc-subtitle" data-bind="clinic.address">123 Healthcare Avenue, Suite 400</p>
               </div>
             </div>
 
@@ -595,8 +694,8 @@
                 <i data-lucide="map-pin" class="loc-item-icon text-cyan"></i>
                 <div>
                   <strong>Address</strong>
-                  <p data-bind="clinic.address">2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj</p>
-                  <p data-bind="clinic.city">Lucknow, Uttar Pradesh 226001</p>
+                  <p data-bind="clinic.address">123 Healthcare Avenue, Suite 400</p>
+                  <p data-bind="clinic.city">Your City, India</p>
                 </div>
               </div>
 
@@ -604,7 +703,7 @@
                 <i data-lucide="compass" class="loc-item-icon text-teal"></i>
                 <div>
                   <strong>Landmark</strong>
-                  <p data-bind="clinic.landmark">Opposite Sahara Ganj Mall, Near Hazratganj Metro Station</p>
+                  <p data-bind="clinic.landmark">Near Central Metro Station</p>
                 </div>
               </div>
 
@@ -612,7 +711,7 @@
                 <i data-lucide="car" class="loc-item-icon text-indigo"></i>
                 <div>
                   <strong>Parking Facility</strong>
-                  <p data-bind="clinic.parking">Dedicated basement parking with valet assistance and elevator access</p>
+                  <p data-bind="clinic.parking">Dedicated on-site patient parking with elevator access</p>
                 </div>
               </div>
 
@@ -620,16 +719,16 @@
                 <i data-lucide="phone" class="loc-item-icon text-emerald"></i>
                 <div>
                   <strong>Reception Desk</strong>
-                  <p><a href="tel:+915224098765" class="link-styled" data-bind="clinic.phone">+91 522 409 8765</a></p>
+                  <p><a href="tel:+91XXXXXXXXXX" class="link-styled" data-bind="clinic.phone">+91 XXXXX XXXXX</a></p>
                 </div>
               </div>
             </div>
 
             <div class="loc-action-btns">
-              <a href="https://maps.google.com/?q=Sapru+Marg+Hazratganj+Lucknow+Uttar+Pradesh" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+              <a href="#" onclick="alert('Demo Location: During onboarding, your exact Google Maps link will be connected.'); return false;" class="btn btn-primary btn-block">
                 <i data-lucide="navigation"></i> Open Google Maps
               </a>
-              <a href="tel:+915224098765" class="btn btn-glass btn-block">
+              <a href="tel:+91XXXXXXXXXX" class="btn btn-glass btn-block">
                 <i data-lucide="phone-call"></i> Call Front Desk
               </a>
             </div>
@@ -645,17 +744,17 @@
                   <i data-lucide="sparkles" class="icon-sm"></i>
                 </div>
                 <div class="pin-label">
-                  <strong data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</strong>
-                  <span>Rohit Bhawan, Sapru Marg, Hazratganj, Lucknow</span>
+                  <strong data-bind="clinic.name">Your Dental Clinic</strong>
+                  <span>123 Healthcare Avenue, Suite 400, Your City</span>
                 </div>
               </div>
 
               <div class="map-controls-overlay">
                 <div class="map-badge">
-                  <i data-lucide="train" class="icon-xs"></i> 5 Mins from Hazratganj Metro Station
+                  <i data-lucide="navigation" class="icon-xs"></i> 2 Mins from Central Metro Station
                 </div>
                 <div class="map-badge">
-                  <i data-lucide="car" class="icon-xs"></i> Direct Access from Ashok Marg &amp; Sapru Marg
+                  <i data-lucide="car" class="icon-xs"></i> Dedicated On-Site Patient Parking
                 </div>
               </div>
             </div>
@@ -674,8 +773,8 @@
                 <i data-lucide="calendar-plus" class="icon-sm"></i>
                 <span>Direct Reservation</span>
               </div>
-              <h2 class="booking-pane-title">Schedule Your Clinic Visit</h2>
-              <p class="booking-pane-desc">Select your preferred date and time slot below for a guaranteed zero-wait consultation with Dr. Ananya Rastogi.</p>
+              <h2 class="booking-pane-title">Schedule Dental Consultation</h2>
+              <p class="booking-pane-desc">Select your preferred date, time slot, and treatment interest for a guaranteed zero-wait consultation.</p>
 
               <div class="booking-perks">
                 <div class="bperk-item">
@@ -684,11 +783,11 @@
                 </div>
                 <div class="bperk-item">
                   <i data-lucide="shield-check" class="text-cyan"></i>
-                  <span>1-on-1 personalized time with Dr. Ananya Rastogi, MD</span>
+                  <span>1-on-1 personalized time with the dental specialist</span>
                 </div>
                 <div class="bperk-item">
                   <i data-lucide="file-check" class="text-emerald"></i>
-                  <span>Digital prescriptions &amp; clear skincare instructions</span>
+                  <span>Digital intraoral report &amp; transparent treatment plan</span>
                 </div>
               </div>
 
@@ -699,11 +798,11 @@
                   </div>
                   <div>
                     <strong>Prefer conversational booking?</strong>
-                    <p>Ask "Pill", our AI concierge, to find you a slot!</p>
+                    <p>Ask "MediBot", our AI dental assistant, to reserve your slot!</p>
                   </div>
                 </div>
-                <button class="btn btn-glass-sm btn-block mt-3" onclick="PillChat.openWithPrompt('I need to book an appointment with Dr. Ananya Rastogi')">
-                  <i data-lucide="message-square"></i> Book via Pill AI Chat
+                <button class="btn btn-glass-sm btn-block mt-3" onclick="MediBotChat.openWithPrompt('I need to book a dental appointment')">
+                  <i data-lucide="message-square"></i> Book via MediBot AI
                 </button>
               </div>
             </div>
@@ -711,14 +810,14 @@
             <!-- BOOKING FORM -->
             <div class="booking-form-pane">
               <form id="appointmentForm" class="glass-form" onsubmit="App.handleBookingSubmit(event)">
-                <h3 class="form-title">Patient &amp; Slot Details</h3>
+                <h3 class="form-title">Patient &amp; Slot Details (Demo)</h3>
                 
                 <div class="form-row">
                   <div class="form-group">
                     <label for="patientName" class="form-label">Full Name *</label>
                     <div class="input-wrapper">
                       <i data-lucide="user" class="input-icon"></i>
-                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Rohit Verma" required>
+                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Demo Patient" required>
                     </div>
                   </div>
 
@@ -726,7 +825,7 @@
                     <label for="phone" class="form-label">Phone Number *</label>
                     <div class="input-wrapper">
                       <i data-lucide="phone" class="input-icon"></i>
-                      <input type="tel" id="phone" name="phone" class="glass-input" placeholder="e.g. +91 98390 12345" required>
+                      <input type="tel" id="phone" name="phone" class="glass-input" placeholder="e.g. +91 XXXXX XXXXX" required>
                     </div>
                   </div>
                 </div>
@@ -736,7 +835,7 @@
                     <label for="email" class="form-label">Email Address (Optional)</label>
                     <div class="input-wrapper">
                       <i data-lucide="mail" class="input-icon"></i>
-                      <input type="email" id="email" name="email" class="glass-input" placeholder="e.g. rohit.verma@example.in">
+                      <input type="email" id="email" name="email" class="glass-input" placeholder="e.g. patient@example.com">
                     </div>
                   </div>
 
@@ -763,19 +862,19 @@
                 </div>
 
                 <div class="form-group">
-                  <label for="reason" class="form-label">Reason for Visit / Skin Concern</label>
+                  <label for="reason" class="form-label">Reason for Visit / Dental Concern</label>
                   <div class="input-wrapper">
                     <i data-lucide="clipboard-list" class="input-icon textarea-icon"></i>
-                    <textarea id="reason" name="reason" class="glass-textarea" rows="2" placeholder="e.g. Acne breakout, hair loss / PRP consultation, skin allergy rash, laser hair reduction..."></textarea>
+                    <textarea id="reason" name="reason" class="glass-textarea" rows="2" placeholder="e.g. Routine dental cleaning, tooth pain / root canal evaluation, dental filling, braces / aligners..."></textarea>
                   </div>
                 </div>
 
                 <div class="booking-summary-strip">
                   <div>
                     <span class="summary-label">Estimated Consultation Fee</span>
-                    <span class="summary-value" data-bind="fees.generalFormatted">₹700</span>
+                    <span class="summary-value" data-bind="fees.generalFormatted">Set Your Price</span>
                   </div>
-                  <span class="summary-tag">Pay at Clinic / UPI / Cards</span>
+                  <span class="summary-tag">Demo Mode • Pay at Clinic</span>
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-lg btn-block mt-3" id="submitBookingBtn">
@@ -792,24 +891,26 @@
   </main>
 
   <!-- ==================================================== -->
-  <!-- "PILL" AI CHATBOT FLOATING WIDGET -->
+  <!-- "MEDIBOT" AI DENTAL ASSISTANT - LARGE MODAL DIALOG   -->
   <!-- ==================================================== -->
-  <aside class="pill-chat-wrapper" id="pillChatWrapper" aria-label="Pill AI Support Concierge">
+  <aside class="pill-chat-wrapper" id="medibotChatWrapper" aria-label="MediBot AI Dental Assistant">
     <!-- Floating Launcher Trigger Button -->
-    <button class="pill-launcher-btn" id="pillLauncherBtn" onclick="PillChat.toggle()" aria-label="Open Pill AI Chatbot">
+    <button class="pill-launcher-btn" id="medibotLauncherBtn" onclick="MediBotChat.toggle()" aria-label="Open MediBot AI Chat">
       <div class="launcher-glow"></div>
       <div class="launcher-icon-wrapper">
         <i data-lucide="bot" class="pill-bot-icon"></i>
       </div>
       <div class="launcher-tooltip">
-        <span class="tooltip-badge">AI Concierge</span>
-        <span class="tooltip-title">Need help? Chat with Pill</span>
+        <span class="tooltip-badge">AI Dental Assistant</span>
+        <span class="tooltip-title">Need help? Chat with MediBot</span>
       </div>
       <span class="unread-dot"></span>
     </button>
+  </aside>
 
-    <!-- Expandable Glass Chat Window -->
-    <div class="pill-chat-window glass-card" id="pillChatWindow">
+  <!-- Large Modal Backdrop & Window -->
+  <div class="chat-modal-backdrop" id="chatModalBackdrop" onclick="MediBotChat.handleBackdropClick(event)">
+    <div class="medibot-large-modal glass-card" id="medibotLargeModal" role="dialog" aria-modal="true" aria-labelledby="chatModalTitle">
       <!-- Chat Header -->
       <div class="chat-header">
         <div class="chat-bot-identity">
@@ -819,22 +920,22 @@
           </div>
           <div class="bot-info-text">
             <div class="bot-name-row">
-              <span class="bot-name">Pill</span>
-              <span class="bot-tag">AI Clinic Concierge</span>
+              <span class="bot-name" id="chatModalTitle">MediBot</span>
+              <span class="bot-tag">Your Dental Care Assistant</span>
             </div>
-            <span class="bot-status" data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</span>
+            <span class="bot-status" data-bind="clinic.name">Your Dental Clinic</span>
           </div>
         </div>
         <div class="chat-header-actions">
           <div class="lang-toggle-group" id="chatLangToggle" title="Switch Language / भाषा बदलें">
-            <button type="button" class="lang-btn active" data-lang="en" onclick="PillChat.setLanguage('en')">EN</button>
-            <button type="button" class="lang-btn" data-lang="hi" onclick="PillChat.setLanguage('hi')">हिं</button>
+            <button type="button" class="lang-btn active" data-lang="en" onclick="MediBotChat.setLanguage('en')">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi" onclick="MediBotChat.setLanguage('hi')">हिं</button>
           </div>
-          <button class="header-icon-btn" onclick="PillChat.resetChat()" title="Restart Conversation">
-            <i data-lucide="rotate-ccw" class="icon-xs"></i>
+          <button class="header-icon-btn" onclick="MediBotChat.resetChat()" title="Restart Conversation">
+            <i data-lucide="rotate-ccw" class="icon-sm"></i>
           </button>
-          <button class="header-icon-btn" onclick="PillChat.toggle()" title="Minimize Chat">
-            <i data-lucide="x" class="icon-sm"></i>
+          <button class="header-icon-btn close-modal-btn" onclick="MediBotChat.close()" title="Close Assistant (Esc)">
+            <i data-lucide="x" class="icon-md"></i>
           </button>
         </div>
       </div>
@@ -842,33 +943,34 @@
       <!-- Chat Notice Guardrail Bar -->
       <div class="chat-guardrail-banner">
         <i data-lucide="shield-alert" class="icon-xs text-teal"></i>
-        <span id="chatGuardrailText">Administrative AI Assistant • Does not offer medical diagnosis</span>
+        <span id="chatGuardrailText">Administrative AI Assistant • Does not offer definitive medical diagnosis</span>
       </div>
 
       <!-- Chat Messages Container -->
       <div class="chat-messages-container" id="chatMessages">
-        <!-- Bot Welcome Message will be dynamically inserted here -->
+        <!-- Messages dynamically inserted here -->
       </div>
 
       <!-- Suggested Quick Action Chips -->
       <div class="chat-suggestions-carousel" id="chatSuggestions">
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('📅 Book Appointment')">📅 Book Slot</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('✨ Acne Treatments')">✨ Acne Info</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('💇 Hair Fall & PRP Info')">💇 Hair &amp; PRP</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('💰 Consultation Fees')">💰 Fees (₹700)</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('⚡ US-FDA Laser Info')">⚡ Laser Info</button>
-        <button type="button" class="chip-btn" onclick="PillChat.sendSuggestion('📍 Clinic Location (Lucknow)')">📍 Location</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('📅 Book Appointment')">📅 Book Appointment</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('🦷 Tooth Pain / RCT')">🦷 Tooth Pain / RCT</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('✨ Teeth Cleaning')">✨ Teeth Cleaning</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('🔩 Dental Implants')">🔩 Dental Implants</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('😁 Braces &amp; Aligners')">😁 Braces &amp; Aligners</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('💰 Consultation Fees')">💰 Consultation Fees</button>
+        <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('📍 Clinic Location')">📍 Clinic Location</button>
       </div>
 
       <!-- Chat Input Bar -->
-      <form class="chat-input-bar" id="chatInputForm" onsubmit="PillChat.handleSend(event)">
-        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask Pill about fees, acne, hair fall, or booking..." autocomplete="off">
+      <form class="chat-input-bar" id="chatInputForm" onsubmit="MediBotChat.handleSend(event)">
+        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask MediBot about tooth pain, cleaning, implants, braces, or booking..." autocomplete="off">
         <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send Message">
           <i data-lucide="send" class="icon-sm"></i>
         </button>
       </form>
     </div>
-  </aside>
+  </div>
 
   <!-- APPOINTMENT CONFIRMATION MODAL -->
   <dialog id="bookingSuccessModal" class="glass-modal">
@@ -877,28 +979,28 @@
         <i data-lucide="check-circle" class="icon-xl text-teal"></i>
       </div>
       <h3 class="modal-title">Appointment Confirmed!</h3>
-      <p class="modal-subtitle">Your consultation slot has been reserved with <strong data-bind="doctor.name">Dr. Ananya Rastogi, MD (Dermatology)</strong>.</p>
+      <p class="modal-subtitle">Your consultation slot has been reserved with <strong data-bind="doctor.name">Dr. Your Name</strong>.</p>
 
       <div class="modal-ticket-box">
         <div class="ticket-row">
           <span>Booking ID:</span>
-          <strong id="modalBookingId" class="text-cyan">APT-8099</strong>
+          <strong id="modalBookingId" class="text-cyan">APT-1001</strong>
         </div>
         <div class="ticket-row">
           <span>Patient Name:</span>
-          <strong id="modalPatientName">Rohit Verma</strong>
+          <strong id="modalPatientName">Demo Patient</strong>
         </div>
         <div class="ticket-row">
           <span>Date &amp; Time:</span>
-          <strong id="modalDateTime">Aug 18, 2026 at 10:00 AM</strong>
+          <strong id="modalDateTime">Sep 10, 2026 at 10:00 AM</strong>
         </div>
         <div class="ticket-row">
           <span>Location:</span>
-          <span data-bind="clinic.address">2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj, Lucknow</span>
+          <span data-bind="clinic.address">123 Healthcare Avenue, Suite 400, Your City</span>
         </div>
       </div>
 
-      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> A confirmation SMS and WhatsApp reminder will be sent to your mobile number.</p>
+      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> A confirmation SMS and WhatsApp reminder will be sent to the patient's registered number.</p>
 
       <div class="modal-actions">
         <button class="btn btn-primary btn-block" onclick="document.getElementById('bookingSuccessModal').close()">
@@ -917,14 +1019,14 @@
             <div class="brand-icon-wrapper">
               <i data-lucide="sparkles" class="brand-icon"></i>
             </div>
-            <span class="footer-brand-title" data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</span>
+            <span class="footer-brand-title" data-bind="clinic.name">Your Dental Clinic</span>
           </div>
           <p class="footer-text" data-bind="clinic.shortDescription">
-            A premier dermatology center in Lucknow offering evidence-based clinical skin care, advanced acne and allergy treatments, hair restoration, and US-FDA approved laser therapies.
+            A premier modern dental practice offering painless root canals, teeth cleaning &amp; whitening, dental implants, clear aligners, and comprehensive family oral healthcare.
           </p>
           <div class="footer-legal-badge">
             <i data-lucide="shield-check" class="icon-xs text-teal"></i>
-            <span>UP Medical Council Reg. #UP-64821</span>
+            <span>Dental Council Reg. #XXXXX</span>
           </div>
         </div>
 
@@ -932,8 +1034,8 @@
           <h4 class="footer-heading">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="#about">About Clinic</a></li>
-            <li><a href="#doctor">Dr. Ananya Rastogi, MD</a></li>
-            <li><a href="#services">Dermatology Services</a></li>
+            <li><a href="#doctor">Dr. Your Name</a></li>
+            <li><a href="#services">Dental Services</a></li>
             <li><a href="#fees-timings">Fees &amp; Timings</a></li>
             <li><a href="#location">Directions &amp; Map</a></li>
             <li><a href="#book">Book Appointment</a></li>
@@ -949,14 +1051,14 @@
             <i data-lucide="phone-call" class="icon-sm text-rose"></i>
             <div>
               <span class="emg-label">Helpline &amp; Appointments:</span>
-              <a href="tel:+919839012345" class="emg-phone" data-bind="clinic.emergencyPhone">+91 98390 12345</a>
+              <a href="tel:+91XXXXXXXXXX" class="emg-phone" data-bind="clinic.emergencyPhone">+91 XXXXX XXXXX</a>
             </div>
           </div>
         </div>
 
         <div class="footer-col">
           <h4 class="footer-heading">Clinic Owner Portal</h4>
-          <p class="footer-text">Manage dermatologist profile, OPD hours, consultation fees, and view booked patient appointments.</p>
+          <p class="footer-text">Manage dentist profile, OPD hours, consultation fees, and view booked patient appointments.</p>
           <a href="/admin" class="btn btn-glass-sm mt-3">
             <i data-lucide="lock" class="icon-xs"></i>
             <span>Open Admin Dashboard</span>
@@ -967,22 +1069,22 @@
       <!-- PATIENT PRIVACY & SECURITY TRUST STATEMENT -->
       <div class="privacy-trust-box mb-3">
         <i data-lucide="lock" class="icon-sm text-teal"></i>
-        <p><strong>Patient Privacy &amp; Security:</strong> Patient contact details and appointment notes are handled with strict privacy. Pill is an administrative support concierge and does not store or share sensitive personal medical records.</p>
+        <p><strong>Patient Privacy &amp; Security:</strong> Patient contact details and appointment notes are handled with strict privacy. MediBot is an administrative support assistant and does not store or share sensitive personal medical records.</p>
       </div>
 
       <!-- MEDICAL DISCLAIMER NOTICE -->
       <div class="medical-disclaimer-box">
         <i data-lucide="alert-triangle" class="icon-sm text-amber"></i>
-        <p><strong>Medical Disclaimer:</strong> "Pill" is an automated administrative and customer support concierge. It does not provide medical diagnoses, treatment plans, or drug prescriptions. For severe acute emergencies (e.g. severe drug reactions, extensive burns, breathing difficulty), please immediately dial <strong>112</strong> / <strong>108</strong> or proceed to the nearest emergency hospital.</p>
+        <p><strong>Medical Disclaimer:</strong> "MediBot" is an automated administrative and customer support concierge. It does not provide medical diagnoses, treatment plans, or drug prescriptions. For severe acute dental or facial emergencies, please immediately contact your emergency hospital.</p>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 <span data-bind="clinic.name">Aura Skin, Hair &amp; Laser Clinic</span>, Lucknow. All rights reserved. Demo Project.</p>
+        <p>&copy; 2026 <span data-bind="clinic.name">Your Dental Clinic</span>. Demo Project • Product Presentation for Dental Clinics.</p>
         <div class="footer-bottom-links">
           <a href="/admin" class="footer-role-switch-link" title="Switch to Clinic Owner / Doctor Portal">
-            <i data-lucide="lock" class="icon-xs"></i> <span>Clinic Owner / Doctor Login</span>
+            <i data-lucide="lock" class="icon-xs"></i> <span>Dentist / Admin Login</span>
           </a>
-          <span class="bot-credit">Powered by <strong>Pill AI Support Bot</strong></span>
+          <span class="bot-credit">Powered by <strong>MediBot AI Dental Assistant</strong></span>
         </div>
       </div>
     </div>
@@ -992,7 +1094,6 @@
   <script src="js/app.js"></script>
   <script src="js/chat.js"></script>
   <script>
-    // Initialize Lucide Icons
     if (window.lucide) {
       lucide.createIcons();
     }

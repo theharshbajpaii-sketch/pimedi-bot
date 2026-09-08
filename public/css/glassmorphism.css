@@ -1574,33 +1574,141 @@
   color: #ffffff;
 }
 
-/* Chat Window Modal */
-.pill-chat-window {
-  position: absolute;
-  bottom: 80px;
-  right: 0;
-  width: 410px;
-  height: 600px;
-  max-height: calc(100vh - 120px);
+/* ==========================================================================
+   MEDIBOT LARGE MODAL AI CHAT WINDOW & BACKDROP
+   ========================================================================== */
+
+/* Full Screen Modal Backdrop Overlay */
+.chat-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(4, 10, 24, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
-  flex-direction: column;
-  background: rgba(11, 20, 36, 0.92);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7), var(--glass-inset-glow);
-  transform: scale(0.9) translateY(20px);
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
   opacity: 0;
   pointer-events: none;
-  transition: all var(--transition-bounce);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Large Medical AI Chat Dialog */
+.medibot-large-modal,
+.pill-chat-window {
+  position: relative;
+  width: min(1050px, 78vw);
+  height: min(850px, 82vh);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 20, 38, 0.95);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.15), var(--glass-inset-glow);
+  transform: scale(0.95) translateY(15px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
 
+.chat-modal-backdrop.active .medibot-large-modal,
 .pill-chat-window.active {
   transform: scale(1) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+}
+
+body.chat-modal-open {
+  overflow: hidden;
+}
+
+/* Demo Onboarding Banner & Helper Tags */
+.demo-onboarding-banner {
+  background: linear-gradient(90deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.2), rgba(16, 185, 129, 0.15));
+  border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 100;
+}
+
+.demo-banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.demo-banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  color: var(--cyan-400);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.demo-banner-text {
+  flex: 1;
+  min-width: 260px;
+}
+
+.demo-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--teal-400);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: color 0.2s ease;
+}
+
+.demo-banner-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.onboarding-field-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--teal-400);
+  background: rgba(20, 184, 166, 0.12);
+  border: 1px solid rgba(20, 184, 166, 0.3);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.35rem;
+}
+
+.close-modal-btn {
+  color: #94a3b8;
+  transition: all 0.2s ease;
+}
+
+.close-modal-btn:hover {
+  color: #ffffff;
+  background: rgba(244, 63, 94, 0.2) !important;
+  border-color: rgba(244, 63, 94, 0.4) !important;
 }
 
 /* Chat Header */
@@ -2964,7 +3072,7 @@ body.mobile-menu-open {
   }
 
   /* ==========================================================================
-     PILL AI CHATBOT WIDGET - MOBILE RESPONSIVE FULL SHEET (<= 768px)
+     MEDIBOT AI CHATBOT - MOBILE RESPONSIVE FULL SHEET (<= 768px)
      ========================================================================== */
   .pill-chat-wrapper {
     bottom: 1.25rem;
@@ -2988,19 +3096,26 @@ body.mobile-menu-open {
     display: none; /* Hide hover tooltip on touch devices to avoid layout clipping */
   }
 
-  /* Mobile Full Sheet Chat Panel */
+  /* Mobile Full Screen Chat Panel */
+  .chat-modal-backdrop {
+    padding: 0;
+    background: rgba(4, 10, 24, 0.95);
+  }
+
+  .medibot-large-modal,
   .pill-chat-window {
     position: fixed;
-    top: 12px;
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    width: auto;
-    height: auto;
-    max-height: none;
-    border-radius: 20px;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
     z-index: 10000;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    box-shadow: none;
   }
 
   .chat-header {

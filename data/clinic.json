@@ -1,47 +1,46 @@
 {
   "clinic": {
-    "name": "Aura Skin, Hair & Laser Clinic",
-    "tagline": "Advanced Clinical Dermatology & Aesthetic Laser Care in Lucknow",
-    "shortDescription": "A premier dermatology center in Lucknow offering evidence-based clinical skin care, advanced acne and allergy treatments, hair restoration, and US-FDA approved laser therapies.",
-    "phone": "+91 522 409 8765",
-    "emergencyPhone": "+91 98390 12345",
-    "email": "care@auraskinlucknow.com",
-    "address": "2nd Floor, Rohit Bhawan, Sapru Marg, Hazratganj",
-    "city": "Lucknow, Uttar Pradesh 226001",
-    "landmark": "Opposite Sahara Ganj Mall, Near Hazratganj Metro Station",
-    "parking": "Dedicated basement parking with valet assistance and elevator access",
-    "mapUrl": "https://maps.google.com/?q=Sapru+Marg+Hazratganj+Lucknow+Uttar+Pradesh",
+    "name": "Your Dental Clinic",
+    "tagline": "Modern Dental Care & Advanced Implant Center",
+    "shortDescription": "A premier modern dental practice offering painless root canals, teeth cleaning & whitening, dental implants, clear aligners, and comprehensive family oral healthcare.",
+    "phone": "+91 XXXXX XXXXX",
+    "emergencyPhone": "+91 XXXXX XXXXX",
+    "email": "yourclinic@example.com",
+    "address": "123 Healthcare Avenue, Suite 400",
+    "city": "Your City, India",
+    "landmark": "Near Central Metro Station",
+    "parking": "Dedicated on-site patient parking with elevator access",
+    "mapUrl": "https://maps.google.com/?q=Your+Dental+Clinic",
     "adminPassword": "admin123"
   },
   "doctor": {
-    "name": "Dr. Ananya Rastogi, MD (Dermatology)",
-    "qualifications": "MBBS, MD (Dermatology, Venereology & Leprosy - DVL)",
-    "role": "Senior Consultant Dermatologist, Trichologist & Laser Specialist",
-    "experience": "12+ Years Clinical Practice",
-    "regNumber": "UPMC Reg. #UP-64821",
-    "bio": "Dr. Ananya Rastogi is a highly respected consultant dermatologist in Lucknow with over 12 years of specialized clinical experience. She specializes in targeted acne management, advanced hair restoration (PRP/GFC), chronic skin allergies, eczema, and US-FDA approved laser treatments. She is known for empathetic, patient-focused consultations and personalized skin health regimens.",
+    "name": "Dr. Your Name",
+    "qualifications": "BDS, MDS (Oral & Maxillofacial Surgery / Implantology)",
+    "role": "Senior Dental Surgeon & Implantologist",
+    "experience": "10+ Years Clinical Practice",
+    "regNumber": "Dental Council Reg. #XXXXX",
+    "bio": "Dr. Your Name is an experienced dental surgeon and implantologist dedicated to gentle, precision-driven oral care. Specializing in painless root canal treatments, aesthetic smile design, dental implants, and pediatric dental care, our practice combines state-of-the-art dental technology with a compassionate, patient-first approach.",
     "languages": [
       "Hindi",
-      "English",
-      "Awadhi / Urdu"
+      "English"
     ],
     "specializations": [
-      "Acne & Acne Scar Resurfacing",
-      "Hair Fall, Dandruff & PRP/GFC Restoration",
-      "Skin Allergies, Eczema & Psoriasis",
-      "US-FDA Laser Hair Reduction & Pigmentation",
-      "Medical Chemical Peels & Melasma Care",
-      "Anti-Aging & Skin Barrier Rejuvenation"
+      "Root Canal Treatment & Restorations",
+      "Dental Implants & Zirconia Crowns",
+      "Teeth Cleaning & Laser Whitening",
+      "Braces & Invisible Aligners",
+      "Painless Wisdom Tooth Extractions",
+      "Gum Disease Therapy & Pediatric Dental Care"
     ]
   },
   "fees": {
-    "general": 700,
-    "generalFormatted": "₹700",
-    "followUp": 400,
-    "followUpFormatted": "₹400 (within 10 days)",
-    "teleConsultation": 600,
-    "teleConsultationFormatted": "₹600",
-    "seniorDiscount": "10% Concession for Senior Citizens (60+) & Students",
+    "general": 500,
+    "generalFormatted": "Consultation — Set Your Price",
+    "followUp": 250,
+    "followUpFormatted": "Follow-Up — Set Your Price",
+    "teleConsultation": 400,
+    "teleConsultationFormatted": "Online Video Consult — Set Your Price",
+    "seniorDiscount": "10% Concession for Senior Citizens (60+) & Students (Configurable)",
     "paymentModes": [
       "UPI (Google Pay, PhonePe, Paytm)",
       "Credit & Debit Cards",
@@ -53,7 +52,7 @@
     "weekday": "Mon – Sat: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM",
     "saturday": "Saturday: 10:00 AM – 1:30 PM & 5:00 PM – 8:30 PM",
     "sunday": "Sunday: 10:30 AM – 1:30 PM (Prior Appointment Only)",
-    "slotDuration": "15-20 minutes",
+    "slotDuration": "20-30 minutes",
     "walkInPolicy": "Walk-ins accommodated based on slot availability; scheduled appointments receive zero-wait priority.",
     "timezone": "Asia/Kolkata",
     "timezoneName": "India Standard Time (IST)"
@@ -63,67 +62,103 @@
     "HDFC ERGO Health",
     "ICICI Lombard Health",
     "Care Health Insurance",
-    "Medi Assist & Major TPA Reimbursements",
-    "UPI & Digital Invoices Provided"
+    "Medi Assist & Major Dental Reimbursements",
+    "UPI & Itemized Digital Invoices Provided"
   ],
   "services": [
     {
-      "id": "acne-treatment",
-      "title": "Acne & Acne Scar Therapies",
-      "description": "Protocol-driven treatments for active cystic acne, comedones, customized salicylic/glycolic chemical peels, and fractional laser scar revision.",
+      "id": "dental-consultation",
+      "title": "Dental Consultation",
+      "description": "Comprehensive oral examination, digital intraoral imaging, cavity screening, and personalized dental treatment planning.",
+      "icon": "stethoscope"
+    },
+    {
+      "id": "teeth-cleaning",
+      "title": "Teeth Cleaning",
+      "description": "Ultrasonic scaling and prophylactic polishing to remove plaque, calculus (tartar), and stubborn stains for fresh breath and gum health.",
       "icon": "sparkles"
     },
     {
-      "id": "skin-allergies",
-      "title": "Skin Allergy, Rashes & Eczema",
-      "description": "Comprehensive diagnostic evaluation and soothing therapeutic relief for urticaria (hives), contact dermatitis, psoriasis, and fungal infections.",
+      "id": "dental-filling",
+      "title": "Dental Filling",
+      "description": "Tooth-colored composite resin and ceramic restorations to repair decayed, chipped, or worn teeth with seamless natural aesthetics.",
       "icon": "shield-plus"
     },
     {
-      "id": "hair-restoration",
-      "title": "Hair Fall & PRP / GFC Restoration",
-      "description": "Digital scalp dermoscopy, medical hair regrowth plans, anti-dandruff solutions, and advanced autologous Platelet-Rich Plasma (PRP) therapy.",
-      "icon": "heart-pulse"
-    },
-    {
-      "id": "laser-treatments",
-      "title": "US-FDA Approved Laser Procedures",
-      "description": "Painless triple-wavelength laser hair reduction, Q-switched laser for deep pigmentation and melasma, and Hollywood carbon laser peels.",
+      "id": "root-canal",
+      "title": "Root Canal Treatment",
+      "description": "Modern, pain-free rotary endodontic treatment to save infected or severely damaged teeth and relieve acute toothache.",
       "icon": "activity"
     },
     {
-      "id": "chemical-peels",
-      "title": "Medical Peels & Glow Treatments",
-      "description": "Dermatologist-grade exfoliating peels for hyperpigmentation, uneven skin tone, dark circles, and sun tan removal.",
+      "id": "tooth-extraction",
+      "title": "Tooth Extraction",
+      "description": "Gentle, minimally invasive tooth removals under local anesthesia with comprehensive post-extraction socket preservation.",
+      "icon": "minus-circle"
+    },
+    {
+      "id": "dental-crowns",
+      "title": "Dental Crowns",
+      "description": "High-strength ceramic and zirconia crowns and bridges to restore structural integrity, biting strength, and lifelike tooth appearance.",
+      "icon": "award"
+    },
+    {
+      "id": "dental-implants",
+      "title": "Dental Implants",
+      "description": "Permanent titanium implants for single or full-arch missing teeth replacement, restoring 100% natural chewing function.",
+      "icon": "anchor"
+    },
+    {
+      "id": "teeth-whitening",
+      "title": "Teeth Whitening",
+      "description": "Professional in-office laser whitening and customized home-care kits to brighten stained or discolored teeth by multiple shades.",
       "icon": "sun"
     },
     {
-      "id": "tele-dermatology",
-      "title": "Online Video Consultations",
-      "description": "Secure HD video consultations and digital prescriptions for follow-ups, routine skin checkups, and prescription renewals from home.",
-      "icon": "video"
+      "id": "braces-orthodontics",
+      "title": "Braces / Orthodontics",
+      "description": "Metal braces, ceramic braces, and clear invisible aligners for correcting crooked teeth, overcrowding, and bite misalignment.",
+      "icon": "smile"
+    },
+    {
+      "id": "wisdom-tooth",
+      "title": "Wisdom Tooth Treatment",
+      "description": "Surgical management and painless extraction of impacted, painful, or misaligned third molar wisdom teeth.",
+      "icon": "alert-circle"
+    },
+    {
+      "id": "gum-treatment",
+      "title": "Gum Treatment",
+      "description": "Deep periodontal root planing, laser gingivectomy, and therapeutic care for bleeding gums, gingivitis, and periodontitis.",
+      "icon": "heart-pulse"
+    },
+    {
+      "id": "pediatric-dentistry",
+      "title": "Pediatric Dentistry",
+      "description": "Gentle, child-friendly dental care including fluoride treatments, pit & fissure sealants, cavity prevention, and habit correction.",
+      "icon": "baby"
     }
   ],
   "faqs": [
     {
-      "question": "What treatments are available for acne, pimples, and acne scars?",
-      "answer": "We offer evidence-based acne solutions customized to your skin type, including salicylic/glycolic chemical peels, topical and oral retinoid protocols, comedone extractions, and fractional CO2 laser/subcision for stubborn acne scars."
+      "question": "What should I do if I have severe tooth pain or dental sensitivity?",
+      "answer": "Tooth pain is often caused by deep cavities, enamel erosion, cracked teeth, or nerve infection. We recommend booking a prompt dental consultation for intraoral examination and digital X-rays to relieve pain safely."
     },
     {
-      "question": "How do you diagnose and treat skin allergies and recurring rashes?",
-      "answer": "Dr. Ananya Rastogi conducts in-depth skin allergy evaluations for urticaria (hives), contact dermatitis, and eczema. We provide allergen guidance, barrier repair formulations, and non-drowsy antihistamine protocols."
+      "question": "Is Root Canal Treatment (RCT) painful?",
+      "answer": "Modern root canal treatments are virtually painless! With advanced local anesthetics and rotary endodontic systems, the procedure relieves toothache and feels very similar to receiving a standard dental filling."
     },
     {
-      "question": "What treatments are provided for excessive hair fall and thinning?",
-      "answer": "Our hair clinic offers high-resolution digital dermoscopy, peptide mesotherapy, medical hair regrowth therapies, and advanced autologous PRP (Platelet-Rich Plasma) / GFC (Growth Factor Concentrate) restoration."
+      "question": "How often should I get professional teeth cleaning?",
+      "answer": "Dental associations recommend getting professional teeth cleaning (scaling and polishing) every 6 months to eliminate plaque, prevent tartar buildup, protect gums, and maintain fresh breath."
     },
     {
-      "question": "What laser treatments do you offer and are they safe for Indian skin?",
-      "answer": "Yes, our US-FDA approved lasers are calibrated specifically for Indian skin types (Fitzpatrick III-V). Services include painless laser hair reduction, Q-Switched Nd:YAG laser for pigmentation/melasma, carbon laser peels, and tattoo removal."
+      "question": "What are the options for replacing missing teeth?",
+      "answer": "We offer long-lasting replacement options including permanent titanium Dental Implants, custom Zirconia Crowns & Bridges, and removable dentures tailored to your oral health and budget."
     },
     {
       "question": "What is the consultation fee and follow-up visit policy?",
-      "answer": "The initial consultation fee is ₹700 (including thorough skin and hair examination). Established follow-up visits within 10 days are ₹400. Online tele-consultations are ₹600. Scheduled visits receive zero-wait priority."
+      "answer": "Consultation fees and treatment packages can be customized in the clinic admin portal during onboarding. Pre-booked online appointments receive zero-wait priority entry."
     }
   ]
 }

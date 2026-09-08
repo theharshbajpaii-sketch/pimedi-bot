@@ -4,17 +4,58 @@
 
 const Admin = {
   token: null,
+  user: null,
   clinicData: null,
   appointments: [],
   filteredAppointments: [],
 
-  init() {
-    this.token = sessionStorage.getItem('pill_admin_token');
+  async init() {
+    this.token = sessionStorage.getItem('pill_access_token');
+    const restored = await this.restoreSession();
+    if (restored) this.showDashboard();
+    else this.showLogin();
+  },
+
+  async restoreSession() {
     if (this.token) {
-      this.showDashboard();
-    } else {
-      this.showLogin();
+      const response = await fetch('/api/auth/me', {
+        headers: { Authorization: `Bearer ${this.token}` },
+        credentials: 'same-origin'
+      });
+      if (response.ok) {
+        const data = await response.json();
+        this.user = data.user;
+        return true;
+      }
     }
+    return this.refreshSession();
+  },
+
+  async refreshSession() {
+    try {
+      const response = await fetch('/api/auth/refresh', {
+        method: 'POST',
+        credentials: 'same-origin'
+      });
+      if (!response.ok) return false;
+      const data = await response.json();
+      this.token = data.accessToken;
+      this.user = data.user;
+      sessionStorage.setItem('pill_access_token', this.token);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  },
+
+  async apiFetch(url, options = {}, retryAfterRefresh = true) {
+    const headers = new Headers(options.headers || {});
+    if (this.token) headers.set('Authorization', `Bearer ${this.token}`);
+    const response = await fetch(url, { ...options, headers, credentials: 'same-origin' });
+    if (response.status === 401 && retryAfterRefresh && await this.refreshSession()) {
+      return this.apiFetch(url, options, false);
+    }
+    return response;
   },
 
   showLogin() {
@@ -27,11 +68,14 @@ const Admin = {
     document.getElementById('dashboardScreen').classList.remove('hidden');
     this.loadClinicConfig();
     this.loadAppointments();
+    const identity = document.getElementById('adminIdentity');
+    if (identity && this.user) identity.textContent = `${this.user.name} • ${this.user.role.replace('_', ' ')}`;
   },
 
   // Handle Admin Authentication
   async handleLogin(event) {
     event.preventDefault();
+    const emailInput = document.getElementById('adminEmail');
     const passwordInput = document.getElementById('adminPassword');
     const alertBox = document.getElementById('loginAlert');
     const submitBtn = document.getElementById('loginBtn');
@@ -40,16 +84,18 @@ const Admin = {
     submitBtn.innerHTML = `<span class="spinner-mini"></span> Verifying...`;
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: passwordInput.value.trim() })
+        credentials: 'same-origin',
+        body: JSON.stringify({ email: emailInput.value.trim(), password: passwordInput.value })
       });
 
       const data = await res.json();
       if (res.ok && data.success) {
-        this.token = data.token;
-        sessionStorage.setItem('pill_admin_token', this.token);
+        this.token = data.accessToken;
+        this.user = data.user;
+        sessionStorage.setItem('pill_access_token', this.token);
         this.showDashboard();
         if (alertBox) alertBox.classList.add('hidden');
       } else {
@@ -68,9 +114,15 @@ const Admin = {
     }
   },
 
-  logout() {
-    sessionStorage.removeItem('pill_admin_token');
+  async logout() {
+    try {
+      await this.apiFetch('/api/auth/logout', { method: 'POST' }, false);
+    } catch (_) {
+      // Clear client state even if the network is unavailable.
+    }
+    sessionStorage.removeItem('pill_access_token');
     this.token = null;
+    this.user = null;
     this.showLogin();
   },
 
@@ -87,7 +139,7 @@ const Admin = {
   // Load Clinic Configuration
   async loadClinicConfig() {
     try {
-      const res = await fetch('/api/clinic');
+      const res = await this.apiFetch('/api/admin/clinic');
       if (!res.ok) throw new Error('Failed to load clinic settings');
       this.clinicData = await res.json();
 
@@ -189,20 +241,14 @@ const Admin = {
       }
     };
 
-    const newPassword = document.getElementById('cfg_admin_password').value.trim();
-    if (newPassword) {
-      payload.clinic.adminPassword = newPassword;
-    }
-
     saveBtn.disabled = true;
-    saveBtn.innerHTML = `<span class="spinner-mini"></span> Persisting to disk...`;
+    saveBtn.innerHTML = `<span class="spinner-mini"></span> Saving securely...`;
 
     try {
-      const res = await fetch('/api/clinic', {
-        method: 'POST',
+      const res = await this.apiFetch('/api/admin/clinic', {
+        method: 'PUT',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${this.token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(payload)
       });
@@ -238,7 +284,7 @@ const Admin = {
   // ==========================================
   async loadAppointments() {
     try {
-      const res = await fetch('/api/appointments');
+      const res = await this.apiFetch('/api/admin/appointments');
       if (!res.ok) throw new Error('Failed to fetch appointments');
       this.appointments = await res.json();
       this.filteredAppointments = [...this.appointments];
@@ -326,7 +372,7 @@ const Admin = {
 
   async updateAppointmentStatus(id, newStatus) {
     try {
-      const res = await fetch(`/api/appointments/${id}`, {
+      const res = await this.apiFetch(`/api/admin/appointments/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })

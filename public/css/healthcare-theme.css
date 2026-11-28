@@ -1,0 +1,459 @@
+:root {
+  color-scheme: light;
+  --bg-main: #f4f8f8;
+  --bg-darker: #eaf1f2;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --text-primary: #17343b;
+  --text-secondary: #526c73;
+  --text-muted: #6b8288;
+  --text-highlight: #176f69;
+  --teal-400: #176f69;
+  --teal-500: #125d59;
+  --cyan-400: #176f69;
+  --cyan-500: #125d59;
+  --emerald-400: #36795f;
+  --emerald-500: #2f6c55;
+  --indigo-400: #466c9b;
+  --indigo-500: #365a87;
+  --rose-400: #b54747;
+  --amber-400: #95621d;
+  --grad-primary: #176f69;
+  --grad-accent: #365a87;
+  --grad-surface: #ffffff;
+  --grad-glow: transparent;
+  --border-glass: #dce7e8;
+  --border-glass-light: #cbd9db;
+  --border-focus: #5b9c96;
+  --glass-blur: none;
+  --glass-shadow: 0 8px 24px rgba(27, 57, 63, 0.07);
+  --glass-inset-glow: none;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --onb-bg-dark: #f4f8f8;
+  --onb-card-bg: #ffffff;
+  --onb-card-border: #dce7e8;
+  --onb-card-border-focus: #5b9c96;
+  --onb-primary: #176f69;
+  --onb-primary-hover: #125d59;
+  --onb-primary-glow: rgba(23, 111, 105, 0.14);
+  --onb-secondary: #365a87;
+  --onb-accent: #466c9b;
+  --onb-success: #36795f;
+  --onb-warning: #95621d;
+  --onb-danger: #b54747;
+  --onb-text-main: #17343b;
+  --onb-text-muted: #526c73;
+  --onb-text-subtle: #6b8288;
+  --onb-input-bg: #ffffff;
+  --onb-input-border: #cbd9db;
+}
+
+html {
+  color-scheme: light;
+}
+
+body,
+body.admin-body,
+body.onboarding-body {
+  background: #f4f8f8 !important;
+  color: #17343b;
+}
+
+body.onboarding-body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand-title,
+.brand-subtitle,
+.nav-link,
+.role-card-title,
+.role-modal-title,
+.hero-title,
+.section-title,
+.card-heading,
+.bot-name,
+.onb-step-title,
+.onb-hero-title,
+.onb-brand-text h1,
+.admin-brand-title,
+.login-title,
+.apt-heading {
+  color: #17343b !important;
+  -webkit-text-fill-color: #17343b;
+}
+
+.gradient-text,
+.onb-brand-text h1 {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+.gradient-text {
+  color: #176f69;
+  -webkit-text-fill-color: #176f69;
+}
+
+.text-teal,
+.text-cyan,
+.text-emerald,
+.text-indigo,
+.text-rose,
+.text-amber,
+.link-styled,
+.banner-link,
+.demo-banner-link,
+.nav-link:hover {
+  color: #176f69 !important;
+}
+
+.ambient-glow,
+.onb-glow-orb,
+.role-modal-glow,
+.role-card-glow {
+  display: none !important;
+}
+
+.glass-card,
+.role-modal-card,
+.login-card,
+.admin-navbar,
+.metric-tile,
+.appointments-card,
+.simulator-card,
+.config-card,
+.sticky-save-bar,
+.onb-progress-card,
+.onb-form-card,
+.onb-option-card,
+.onb-dropzone,
+.doctor-full-profile,
+.timings-card,
+.fees-card,
+.location-info-card,
+.booking-hero-container,
+.glass-form {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-color: #dce7e8;
+  box-shadow: 0 8px 24px rgba(27, 57, 63, 0.07);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #17343b;
+}
+
+.glass-card:hover {
+  border-color: #c7d9da;
+  box-shadow: 0 12px 30px rgba(27, 57, 63, 0.1);
+}
+
+.top-banner,
+.glass-navbar,
+.admin-navbar,
+.onb-header,
+.chat-header,
+.chat-suggestions-carousel,
+.chat-input-bar {
+  background: #ffffff !important;
+  border-color: #dce7e8 !important;
+  box-shadow: 0 1px 3px rgba(27, 57, 63, 0.04);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.demo-onboarding-banner {
+  background: #eaf4f2;
+  border-color: #d4e6e3;
+  color: #34545a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.demo-banner-pill,
+.section-badge,
+.onboarding-field-tag,
+.bot-tag,
+.chat-guardrail-banner {
+  background: #e9f4f2;
+  border-color: #d3e7e3;
+  color: #176f69;
+}
+
+.btn-primary,
+.tab-btn.active,
+.chat-send-btn {
+  background: #176f69 !important;
+  border-color: #176f69 !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(23, 111, 105, 0.16);
+}
+
+.btn-primary:hover,
+.tab-btn.active:hover,
+.chat-send-btn:hover {
+  background: #125d59 !important;
+  border-color: #125d59 !important;
+  box-shadow: 0 5px 12px rgba(23, 111, 105, 0.2);
+  transform: translateY(-1px);
+}
+
+.btn-secondary,
+.btn-glass,
+.btn-glass-sm,
+.tab-btn,
+.header-icon-btn {
+  background: #f1f6f6;
+  border-color: #dce7e8;
+  color: #29484f;
+  backdrop-filter: none;
+}
+
+.btn-secondary:hover,
+.btn-glass:hover,
+.btn-glass-sm:hover,
+.tab-btn:hover,
+.header-icon-btn:hover {
+  background: #e6f0ef;
+  border-color: #b9d5d2;
+  color: #125d59;
+  transform: translateY(-1px);
+}
+
+.glass-input,
+.glass-select,
+.glass-textarea,
+.search-input,
+.chat-input-field {
+  background: #ffffff !important;
+  border: 1px solid #cbd9db !important;
+  color: #17343b !important;
+  box-shadow: none;
+}
+
+.glass-input:focus,
+.glass-select:focus,
+.glass-textarea:focus,
+.search-input:focus,
+.chat-input-field:focus {
+  border-color: #5b9c96 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(23, 111, 105, 0.14) !important;
+}
+
+.glass-input::placeholder,
+.glass-textarea::placeholder,
+.search-input::placeholder,
+.chat-input-field::placeholder {
+  color: #71878c !important;
+}
+
+.glass-select option {
+  background: #ffffff;
+  color: #17343b;
+}
+
+.top-banner,
+.banner-right,
+.status-text,
+.section-description,
+.nav-link,
+.brand-subtitle,
+.role-modal-desc,
+.role-card-sub,
+.login-subtitle,
+.metric-label,
+.save-bar-info,
+.onb-step-desc,
+.onb-form-card .form-label,
+.onb-hero-subtitle,
+.onb-brand-text span {
+  color: #526c73;
+}
+
+.glass-navbar {
+  border-bottom: 1px solid #dce7e8;
+}
+
+.nav-link:hover {
+  background: #eff5f5;
+}
+
+.mobile-toggle {
+  background: #f1f6f6 !important;
+  border: 1px solid #dce7e8 !important;
+  color: #29484f !important;
+}
+
+.mobile-toggle:hover {
+  background: #e6f0ef !important;
+  color: #125d59 !important;
+}
+
+.chat-modal-backdrop,
+.role-modal-backdrop {
+  background: rgba(23, 52, 59, 0.38);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.medibot-large-modal,
+.pill-chat-window {
+  background: #ffffff !important;
+  border: 1px solid #dce7e8 !important;
+  box-shadow: 0 24px 64px rgba(23, 52, 59, 0.2);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.chat-messages-container {
+  background: #f4f8f8;
+}
+
+.chat-guardrail-banner {
+  border-bottom-color: #dce7e8;
+}
+
+.bot .bubble-content,
+.typing-indicator {
+  background: #ffffff;
+  border-color: #dce7e8;
+  color: #29484f;
+}
+
+.user .bubble-content {
+  background: #176f69;
+  color: #ffffff;
+}
+
+.chat-input-bar {
+  border-top: 1px solid #dce7e8;
+}
+
+.chat-input-field {
+  border-radius: 12px;
+}
+
+.dashboard-tabs-bar {
+  background: #eaf1f2;
+}
+
+.metric-value,
+.config-card-header h3,
+.apt-heading,
+.onb-progress-meta,
+.onb-form-card {
+  color: #17343b;
+}
+
+.metric-icon-box,
+.admin-password-block,
+.table-responsive,
+.onb-day-row,
+.onb-payment-option {
+  background: #f4f8f8;
+  border-color: #dce7e8;
+}
+
+.glass-table th {
+  background: #edf3f3;
+  color: #526c73;
+}
+
+.glass-table td {
+  border-color: #e3ebec;
+  color: #29484f;
+}
+
+.onb-brand-logo,
+.bot-avatar-frame,
+.bubble-avatar {
+  background: #e4f1ef;
+  color: #176f69;
+  box-shadow: none;
+}
+
+.brand-icon-img,
+.onb-brand-logo-img,
+.pill-bot-logo-img,
+.bot-header-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.onb-brand-logo {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #dce7e8;
+}
+
+.onb-step-tag,
+.onb-crumb-item.active,
+.onb-crumb-item.completed {
+  background: #e6f2f0;
+  border-color: #c9e2de;
+  color: #176f69;
+}
+
+.onb-crumb-item,
+.onb-copy-btn {
+  background: #f1f6f6;
+  border-color: #dce7e8;
+  color: #526c73;
+}
+
+.onb-crumb-item:hover,
+.onb-copy-btn:hover {
+  background: #e6f0ef;
+  color: #125d59;
+}
+
+.onb-progress-bar-fill {
+  background: #176f69;
+}
+
+.sticky-save-bar {
+  border-color: #dce7e8;
+}
+
+.sticky-save-bar .save-bar-info code {
+  background: #eff5f5;
+  color: #176f69;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(23, 111, 105, 0.45);
+  outline-offset: 2px;
+}
+
+.chat-modal-open,
+.role-modal-open {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -204,7 +204,17 @@ class AuthService {
   }
 
   async loginFallback(input, context) {
-    const legacyPassword = await this.jsonStore.getLegacyAdminPassword();
+    if (env.isProduction) {
+      const error = new Error('Legacy JSON authentication is unavailable in production. Configure DATABASE_URL.');
+      error.statusCode = 503;
+      throw error;
+    }
+    const legacyPassword = process.env.LEGACY_ADMIN_PASSWORD;
+    if (!legacyPassword) {
+      const error = new Error('Set LEGACY_ADMIN_PASSWORD in the local development environment to enable JSON-mode admin login.');
+      error.statusCode = 503;
+      throw error;
+    }
     const expectedEmail = this.fallbackEmail.toLowerCase();
     if (!legacyPassword || input.email.toLowerCase() !== expectedEmail || input.password !== legacyPassword) {
       const error = new Error('Invalid email or password.');

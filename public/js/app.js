@@ -15,6 +15,7 @@ const App = {
     this.initSlotPicker();
     this.initDateConstraint();
     this.initMobileMenu();
+    this.initChatLauncherVisibility();
     this.initTimezoneDetection();
   },
 
@@ -101,11 +102,13 @@ const App = {
       }
     });
 
+    this.renderClinicImages(data);
+
     // Render Specializations if present
     if (data.doctor && data.doctor.specializations && document.getElementById('specializationsList')) {
       const listEl = document.getElementById('specializationsList');
       listEl.innerHTML = data.doctor.specializations.map(spec => `
-        <div class="spec-pill"><i data-lucide="check-circle-2"></i> ${spec}</div>
+        <div class="spec-pill"><i data-lucide="check-circle-2"></i> ${SafeRender.escapeHtml(spec)}</div>
       `).join('');
     }
 
@@ -113,7 +116,7 @@ const App = {
     if (data.insurances && document.getElementById('insuranceTags')) {
       const insEl = document.getElementById('insuranceTags');
       insEl.innerHTML = data.insurances.map(ins => `
-        <span class="ins-badge">${ins}</span>
+        <span class="ins-badge">${SafeRender.escapeHtml(ins)}</span>
       `).join('');
     }
 
@@ -123,10 +126,68 @@ const App = {
     }
   },
 
+  renderClinicImages(data) {
+    const images = data?.images || {};
+    const setPhoto = (imageId, fallbackId, image, alt) => {
+      const img = document.getElementById(imageId);
+      const fallback = document.getElementById(fallbackId);
+      if (!img || !fallback) return;
+      img.onerror = () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+      if (image?.url) {
+        img.alt = alt;
+        img.src = image.url;
+        img.hidden = false;
+        fallback.hidden = true;
+      } else {
+        img.removeAttribute('src');
+        img.hidden = true;
+        fallback.hidden = false;
+      }
+    };
+
+    const doctorName = data?.doctor?.name || 'Doctor';
+    setPhoto('doctorHeroPhoto', 'doctorHeroPhotoFallback', images.doctorPhoto, `${doctorName} profile photo`);
+    setPhoto('doctorProfilePhoto', 'doctorProfilePhotoFallback', images.doctorPhoto, `${doctorName} profile photo`);
+    setPhoto('clinicHeroPhoto', 'clinicHeroPhotoFallback', images.heroPhoto, 'Photo of the dental clinic');
+
+    const galleryGrid = document.getElementById('clinicPublicGalleryGrid');
+    if (!galleryGrid) return;
+    galleryGrid.replaceChildren();
+    const gallery = Array.isArray(images.gallery) ? images.gallery : [];
+    if (!gallery.length) {
+      const empty = document.createElement('p');
+      empty.className = 'clinic-public-gallery-empty';
+      empty.textContent = 'Clinic gallery photos have not been added yet.';
+      galleryGrid.append(empty);
+      return;
+    }
+
+    gallery.forEach((image, index) => {
+      const figure = document.createElement('figure');
+      figure.className = 'clinic-public-gallery-item';
+      const img = document.createElement('img');
+      img.src = image.url;
+      img.alt = `Clinic gallery photo ${index + 1}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        figure.classList.add('image-missing');
+        img.hidden = true;
+      }, { once: true });
+      figure.append(img);
+      galleryGrid.append(figure);
+    });
+  },
+
   // Initialize interactive time slot chips
   initSlotPicker() {
     const chips = document.querySelectorAll('.slot-chip');
     const inputSlot = document.getElementById('timeSlot');
+    chips.forEach(chip => chip.classList.remove('selected'));
+    if (inputSlot) inputSlot.value = '';
 
     chips.forEach(chip => {
       chip.addEventListener('click', () => {
@@ -143,10 +204,17 @@ const App = {
   initDateConstraint() {
     const dateInput = document.getElementById('date');
     if (dateInput) {
-      const today = new Date().toISOString().split('T')[0];
+      const today = this.getLocalDateString();
       dateInput.min = today;
-      dateInput.value = today;
+      dateInput.value = '';
     }
+  },
+
+  getLocalDateString(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
   },
 
   // Mobile menu hamburger toggle
@@ -194,12 +262,47 @@ const App = {
     document.body.classList.remove('mobile-menu-open');
   },
 
+  initChatLauncherVisibility() {
+    let updateFrame = null;
+    const scheduleUpdate = () => {
+      if (updateFrame !== null) return;
+      updateFrame = requestAnimationFrame(() => {
+        updateFrame = null;
+        this.updateChatLauncherVisibility();
+      });
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    this.updateChatLauncherVisibility();
+  },
+
+  updateChatLauncherVisibility() {
+    const wrapper = document.getElementById('medibotChatWrapper');
+    if (!wrapper) return;
+    const blockers = [document.getElementById('appointmentForm'), document.querySelector('footer')].filter(Boolean);
+    const contentIsVisible = blockers.some((element) => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.bottom > 0 && bounds.top < window.innerHeight;
+    });
+    wrapper.classList.toggle('is-obscured', contentIsVisible);
+  },
+
   // Handle appointment form submission
   async handleBookingSubmit(event) {
     event.preventDefault();
     const form = event.target;
     const submitBtn = document.getElementById('submitBookingBtn');
     const alertBox = document.getElementById('bookingAlert');
+
+    if (!form.timeSlot.value) {
+      if (alertBox) {
+        alertBox.className = 'booking-alert-msg error';
+        alertBox.textContent = 'Please select a preferred time slot.';
+        alertBox.classList.remove('hidden');
+      }
+      return;
+    }
 
     const formData = {
       patientName: form.patientName.value,
@@ -213,7 +316,7 @@ const App = {
     };
 
     submitBtn.disabled = true;
-    submitBtn.innerHTML = `<span class="spinner-mini"></span> Reserving Slot...`;
+    submitBtn.innerHTML = `<span class="spinner-mini"></span> Sending Request...`;
 
     try {
       const res = await fetch('/api/appointments', {
@@ -238,7 +341,7 @@ const App = {
 
         if (alertBox) {
           alertBox.className = 'booking-alert-msg success';
-          alertBox.textContent = 'Appointment confirmed successfully!';
+          alertBox.textContent = 'Your appointment request was sent. The clinic will contact you to confirm availability.';
           setTimeout(() => alertBox.classList.add('hidden'), 5000);
         }
       } else {
@@ -252,46 +355,25 @@ const App = {
       }
     } finally {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<i data-lucide="check-circle"></i> <span>Confirm Appointment</span>`;
+      submitBtn.innerHTML = `<i data-lucide="check-circle"></i> <span>Send Appointment Request</span>`;
       if (window.lucide) lucide.createIcons();
     }
   },
 
   // Timezone Detection & Live OPD Hours Status Comparison
-  async initTimezoneDetection() {
+  initTimezoneDetection() {
     const badgeContainer = document.getElementById('clinicLiveStatusBadge');
     if (!badgeContainer) return;
 
     const clinicTz = this.clinicData?.timings?.timezone || 'Asia/Kolkata';
-
-    let visitorTz = null;
-
-    // 1. Fetch visitor timezone from ipapi.co (with 3s abort timeout)
+    let visitorTz;
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
-      const response = await fetch('https://ipapi.co/json/', { signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (response.ok) {
-        const ipData = await response.json();
-        if (ipData && ipData.timezone) {
-          visitorTz = ipData.timezone;
-        }
-      }
-    } catch (err) {
-      // Gracefully fall back to client browser timezone
+      visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch (error) {
+      console.warn('Unable to detect the browser timezone:', error);
+      return;
     }
 
-    // 2. Fallback to client browser timezone if ipapi is unavailable
-    if (!visitorTz) {
-      try {
-        visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      } catch (e) {
-        visitorTz = null;
-      }
-    }
-
-    // If still no timezone, fail gracefully without showing badge
     if (!visitorTz) return;
 
     this.renderLiveStatusBadge(badgeContainer, clinicTz, visitorTz);

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">MediBot</title>
+  <desc id="desc">A friendly dental assistant robot mark</desc>
+  <rect width="256" height="256" rx="56" fill="#176f69"/>
+  <circle cx="128" cy="48" r="14" fill="#dff5f1"/>
+  <rect x="124" y="58" width="8" height="18" rx="4" fill="#dff5f1"/>
+  <rect x="56" y="82" width="144" height="106" rx="52" fill="#dff5f1"/>
+  <rect x="70" y="96" width="116" height="78" rx="38" fill="#17343b"/>
+  <path d="M91 126c4-15 25-15 29 0M136 126c4-15 25-15 29 0" fill="none" stroke="#dff5f1" stroke-width="9" stroke-linecap="round"/>
+  <rect x="119" y="145" width="18" height="18" rx="9" fill="#176f69"/>
+  <path d="M128 188c-13 0-20 34-38 34-19 0-24-29-24-49 0-23 14-38 62-38s62 15 62 38c0 20-5 49-24 49-18 0-25-34-38-34z" fill="#dff5f1"/>
+  <path d="M128 188c-8 0-15 24-24 30 17 12 31 12 48 0-9-6-16-30-24-30z" fill="#176f69"/>
+  <path d="M48 122c-12 0-18 10-18 22s6 22 18 22M208 122c12 0 18 10 18 22s-6 22-18 22" fill="none" stroke="#dff5f1" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -89,12 +89,15 @@ migration cannot cause a running service to perform unexpected schema changes.
 
 Without `DATABASE_URL`, the app starts in JSON compatibility mode and logs a
 clear warning. The public landing page/chatbot and old demo data remain usable.
-For local legacy dashboard login only, use:
+The JSON compatibility login is only available outside production. Its default
+email is `owner@yourclinic.com`. The legacy plaintext password in
+`data/clinic.json` is no longer accepted for login.
 
-```text
-Email: owner@yourclinic.com
-Password: the current value in data/clinic.json (admin123)
-```
+For local development, create an ignored `.env.local` file with a unique
+`LEGACY_ADMIN_PASSWORD` and optional `LEGACY_ADMIN_EMAIL`. The development
+server reads this file only when `NODE_ENV=development`. Production
+authentication uses PostgreSQL and never reads this local file or JSON
+fallback credentials.
 
 This compatibility login uses server-side random, expiring sessions rather than
 the old prefix token. It is not production-safe because the legacy source file

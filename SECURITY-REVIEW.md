@@ -1,38 +1,38 @@
 # MediBot Security Review
 
-Audit-only review of the current working tree. This document records findings and recommended fixes; application code was not changed as part of the review.
+Evidence-based review status for the current working tree. The original three findings below have been remediated and should not be reported as unresolved.
 
 | # | Severity | File | Lines | Vulnerability | Confidence |
 |---|----------|------|-------|---------------|------------|
-| 1 | 🟠 HIGH | [public/js/admin.js](public/js/admin.js#L633), [src/services/validation.js](src/services/validation.js#L316) | 633; 316 | Stored XSS via onboarding `preferredMethods` rendered into `innerHTML` without validating or escaping array elements | 9/10 |
-| 2 | 🟠 HIGH | [server.js](server.js#L380), [src/repositories/clinic-store.js](src/repositories/clinic-store.js#L390) | 380-396, 447; 390-431 | Onboarding submissions and private files are not scoped to the authorized clinic after clinic-level authorization | 9/10 |
-| 3 | 🟠 HIGH | [src/db/pool.js](src/db/pool.js#L14), [src/config/env.js](src/config/env.js#L17) | 14; 17 | PostgreSQL TLS accepts certificates without validation when SSL is enabled | 8/10 |
+| 1 | 🟠 HIGH | [public/js/admin.js](public/js/admin.js#L633), [src/services/validation.js](src/services/validation.js#L41), [src/services/validation.js](src/services/validation.js#L377) | 633; 41-46; 377 | **Resolved:** Stored XSS risk was closed by array element validation and HTML escaping before `innerHTML` rendering | 9/10 |
+| 2 | 🟠 HIGH | [server.js](server.js#L433), [src/repositories/clinic-store.js](src/repositories/clinic-store.js#L388) | 433-506; 388-456 | **Resolved:** Onboarding list, detail, update, apply, and file access now carry clinic scope for clinic users; platform admins retain explicit cross-tenant scope | 9/10 |
+| 3 | 🟠 HIGH | [src/db/pool.js](src/db/pool.js#L5), [src/config/env.js](src/config/env.js#L17) | 5-12; 17 | **Resolved:** PostgreSQL rejects untrusted TLS certificates and production startup rejects disabled TLS | 8/10 |
 
 ## Findings
 
-### 1. Stored cross-site scripting in onboarding review
+### 1. Stored cross-site scripting in onboarding review — resolved
 
-**Evidence:** The public onboarding endpoint accepts submissions in `server.js`. `validateOnboardingSubmission` assigns `paymentSettings.preferredMethods` as an array without validating its elements (`src/services/validation.js:316`). The admin onboarding review interpolates those values directly into an HTML string assigned to `innerHTML` (`public/js/admin.js:633`).
+**Evidence:** `arrayOfText` validates every preferred-payment-method item as text (`src/services/validation.js:41-46`), and the admin review escapes the resulting values before joining/interpolating them (`public/js/admin.js:625-632`).
 
-**Impact:** A crafted onboarding submission can store markup that executes in an administrator's browser when the submission is reviewed. This can act with the reviewer's authenticated browser privileges.
+**Impact before remediation:** A crafted onboarding submission could execute markup in an administrator's browser.
 
-**Recommended fix:** Validate each array element against an allowlist and render user-controlled values as text (or escape each value using the project's established escaping helper). Avoid interpolating untrusted values into HTML.
+**Verification:** `tests/security.test.js` verifies executable SVG/file references and object-shaped values are rejected, and SafeRender escaping remains covered.
 
-### 2. Cross-tenant access to onboarding submissions and files
+### 2. Cross-tenant access to onboarding submissions and files — resolved
 
-**Evidence:** The onboarding list, detail, and file endpoints use `appointmentAdminAccess` (`server.js:380-396, 447`), which performs authentication, role, and clinic-access checks. The repository list query does not add a clinic predicate (`src/repositories/clinic-store.js:390-419`), and the detail query selects by submission ID or reference alone (`src/repositories/clinic-store.js:424-431`). The JSON store follows the same unscoped access pattern.
+**Evidence:** Clinic-level users are required to match their auth clinic against the route/repository clinic scope (`src/middleware/auth.js:21-39`). Repository list/detail/update/file methods apply `clinicId` predicates in PostgreSQL and JSON modes (`src/repositories/clinic-store.js:388-456`, `src/repositories/json-store.js:112-170`).
 
-**Impact:** An authenticated clinic-level user who can reach these routes may be able to list or retrieve onboarding records and uploaded files belonging to other clinics, exposing business/contact details and submitted documents.
+**Impact before remediation:** A clinic user could retrieve records or files outside its tenant.
 
-**Recommended fix:** Scope list, detail, and file retrieval to the clinic identity authorized for the request. Define and separately enforce any intended platform-admin cross-tenant access in both PostgreSQL and JSON modes.
+**Verification:** `tests/security.test.js` includes clinic middleware and JSON appointment tenant-isolation regressions. Onboarding JSON scoping also has a focused regression test.
 
-### 3. PostgreSQL TLS certificate validation disabled
+### 3. PostgreSQL TLS certificate validation disabled — resolved
 
-**Evidence:** The connection pool sets `rejectUnauthorized: false` when database SSL is enabled (`src/db/pool.js:14`); SSL is enabled by default in the environment configuration (`src/config/env.js:17`).
+**Evidence:** `createSslConfig` sets `rejectUnauthorized: true` and rejects a disabled-TLS setting in production (`src/db/pool.js:5-12`). An optional CA may be supplied explicitly through `DATABASE_SSL_CA` (`src/config/env.js:17`).
 
-**Impact:** The client does not verify the PostgreSQL server certificate, weakening protection against interception or a misconfigured/untrusted database endpoint.
+**Impact before remediation:** The database client could accept an unverified certificate.
 
-**Recommended fix:** Keep certificate verification enabled by default. If a deployment requires a nonstandard CA, configure and trust that CA explicitly rather than disabling verification.
+**Verification:** `tests/security.test.js` verifies production TLS cannot be disabled and certificate verification remains enabled.
 
 ## Scope and limitations
 

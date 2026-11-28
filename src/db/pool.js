@@ -3,6 +3,17 @@ const env = require('../config/env');
 
 let pool = null;
 
+function createSslConfig({ enabled = env.databaseSsl, isProduction = env.isProduction, ca = env.databaseSslCa } = {}) {
+  if (!enabled) {
+    if (isProduction) throw new Error('PostgreSQL TLS cannot be disabled in production.');
+    return false;
+  }
+  return {
+    rejectUnauthorized: true,
+    ...(ca ? { ca } : {})
+  };
+}
+
 function getPool() {
   if (!env.databaseEnabled) {
     throw new Error('PostgreSQL is not configured. Set DATABASE_URL before using database features.');
@@ -11,14 +22,14 @@ function getPool() {
   if (!pool) {
     pool = new Pool({
       connectionString: env.databaseUrl,
-      ssl: env.databaseSsl ? { rejectUnauthorized: false } : false,
+      ssl: createSslConfig(),
       max: 10,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 10_000
     });
 
     pool.on('error', (error) => {
-      console.error('Unexpected PostgreSQL pool error:', error.message);
+      console.error('Unexpected PostgreSQL pool error:', error.code || 'unknown database error');
     });
   }
 
@@ -53,4 +64,4 @@ async function closePool() {
   pool = null;
 }
 
-module.exports = { getPool, query, withTransaction, ping, closePool };
+module.exports = { getPool, query, withTransaction, ping, closePool, createSslConfig };

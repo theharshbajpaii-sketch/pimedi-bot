@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Your Dental Clinic | Dr. Your Name (Dentist &amp; Implantologist) | Modern Dental SaaS Demo</title>
+  <link rel="icon" href="/assets/medibot-mark.svg" type="image/svg+xml">
   <meta name="description" content="Modern dental clinic SaaS demo featuring painless root canal treatment, dental implants, teeth cleaning & whitening, braces, and MediBot AI dental assistant.">
   
   <!-- Google Fonts -->
@@ -17,6 +18,8 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/healthcare-theme.css">
+  <link rel="stylesheet" href="css/clinic-images.css">
 </head>
 <body>
   <!-- ==================================================== -->
@@ -28,7 +31,7 @@
       
       <div class="role-modal-header text-center">
         <div class="brand-icon-wrapper role-brand-icon mx-auto mb-3">
-          <i data-lucide="sparkles" class="brand-icon"></i>
+          <img src="/assets/medibot-mark.svg" alt="MediBot – AI Dental Assistant" class="brand-icon-img">
         </div>
         <div class="role-clinic-tag" data-bind="clinic.name">Your Dental Clinic</div>
         <h2 class="role-modal-title" id="roleModalTitle">Welcome to Dental SaaS Demo</h2>
@@ -121,7 +124,7 @@
     <div class="container nav-container">
       <a href="#" class="brand-logo">
         <div class="brand-icon-wrapper">
-          <i data-lucide="sparkles" class="brand-icon"></i>
+          <img src="/assets/medibot-mark.svg" alt="MediBot Logo" class="brand-icon-img">
         </div>
         <div class="brand-text-group">
           <span class="brand-title" data-bind="clinic.name">Your Dental Clinic</span>
@@ -246,7 +249,8 @@
             <div class="doctor-avatar-wrapper">
               <div class="doctor-avatar-ring">
                 <div class="doctor-avatar-placeholder">
-                  <i data-lucide="sparkles" class="doc-icon-large text-teal"></i>
+                  <img id="doctorHeroPhoto" class="doctor-public-photo" alt="Doctor profile photo" hidden>
+                  <i id="doctorHeroPhotoFallback" data-lucide="user-round" class="doc-icon-large text-teal"></i>
                 </div>
               </div>
               <div class="verified-seal">
@@ -255,7 +259,7 @@
             </div>
 
             <div class="doctor-hero-info">
-              <div class="onboarding-field-tag">Doctor Profile Placeholder</div>
+              <div class="onboarding-field-tag">Lead Dental Specialist</div>
               <h2 class="doctor-name" data-bind="doctor.name">Dr. Your Name</h2>
               <p class="doctor-degrees" data-bind="doctor.qualifications">BDS, MDS (Oral &amp; Maxillofacial Surgery / Implantology)</p>
               <p class="doctor-title" data-bind="doctor.role">Senior Dental Surgeon &amp; Implantologist</p>
@@ -288,6 +292,26 @@
       </div>
     </section>
 
+    <section class="section-padding clinic-visuals-section" id="clinic-gallery">
+      <div class="container">
+        <div class="clinic-cover-frame">
+          <img id="clinicHeroPhoto" alt="Clinic cover photo" hidden>
+          <div id="clinicHeroPhotoFallback" class="clinic-visual-placeholder">
+            <i data-lucide="building-2"></i>
+            <span>Clinic photo not added yet</span>
+          </div>
+        </div>
+        <div class="section-header text-center clinic-gallery-heading">
+          <div class="section-badge"><i data-lucide="images" class="icon-sm"></i><span>Our Clinic</span></div>
+          <h2 class="section-title">A Closer Look at the Practice</h2>
+          <p class="section-description">Photos shared by the clinic team.</p>
+        </div>
+        <div id="clinicPublicGalleryGrid" class="clinic-public-gallery" aria-live="polite">
+          <p class="clinic-public-gallery-empty">Clinic gallery photos have not been added yet.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- DOCTOR PROFILE SECTION -->
     <section class="section-padding" id="doctor">
       <div class="container">
@@ -304,7 +328,8 @@
           <div class="doctor-profile-grid">
             <div class="profile-sidebar">
               <div class="profile-avatar-large">
-                <i data-lucide="sparkles" class="avatar-big-icon text-teal"></i>
+                <img id="doctorProfilePhoto" class="doctor-public-photo" alt="Doctor profile photo" hidden>
+                <i id="doctorProfilePhotoFallback" data-lucide="user-round" class="avatar-big-icon text-teal"></i>
               </div>
               <div class="onboarding-field-tag mb-2">Customizable in Onboarding</div>
               <h3 class="profile-name" data-bind="doctor.name">Dr. Your Name</h3>
@@ -810,14 +835,14 @@
             <!-- BOOKING FORM -->
             <div class="booking-form-pane">
               <form id="appointmentForm" class="glass-form" onsubmit="App.handleBookingSubmit(event)">
-                <h3 class="form-title">Patient &amp; Slot Details (Demo)</h3>
+                <h3 class="form-title">Request an Appointment</h3>
                 
                 <div class="form-row">
                   <div class="form-group">
                     <label for="patientName" class="form-label">Full Name *</label>
                     <div class="input-wrapper">
                       <i data-lucide="user" class="input-icon"></i>
-                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Demo Patient" required>
+                      <input type="text" id="patientName" name="patientName" class="glass-input" placeholder="e.g. Alex Sample" required>
                     </div>
                   </div>
 
@@ -851,14 +876,14 @@
                 <div class="form-group">
                   <label class="form-label">Select Preferred Time Slot *</label>
                   <div class="slot-chips-grid" id="slotPicker">
-                    <button type="button" class="slot-chip selected" data-slot="10:00 AM">10:00 AM</button>
+                    <button type="button" class="slot-chip" data-slot="10:00 AM">10:00 AM</button>
                     <button type="button" class="slot-chip" data-slot="11:30 AM">11:30 AM</button>
                     <button type="button" class="slot-chip" data-slot="12:45 PM">12:45 PM</button>
                     <button type="button" class="slot-chip" data-slot="05:00 PM">05:00 PM</button>
                     <button type="button" class="slot-chip" data-slot="06:15 PM">06:15 PM</button>
                     <button type="button" class="slot-chip" data-slot="07:30 PM">07:30 PM</button>
                   </div>
-                  <input type="hidden" id="timeSlot" name="timeSlot" value="10:00 AM">
+                  <input type="hidden" id="timeSlot" name="timeSlot" value="">
                 </div>
 
                 <div class="form-group">
@@ -879,7 +904,7 @@
 
                 <button type="submit" class="btn btn-primary btn-lg btn-block mt-3" id="submitBookingBtn">
                   <i data-lucide="check-circle"></i>
-                  <span>Confirm Appointment</span>
+                  <span>Send Appointment Request</span>
                 </button>
                 <div id="bookingAlert" class="booking-alert-msg hidden"></div>
               </form>
@@ -898,7 +923,7 @@
     <button class="pill-launcher-btn" id="medibotLauncherBtn" onclick="MediBotChat.toggle()" aria-label="Open MediBot AI Chat">
       <div class="launcher-glow"></div>
       <div class="launcher-icon-wrapper">
-        <i data-lucide="bot" class="pill-bot-icon"></i>
+        <img src="/assets/medibot-mark.svg" alt="Chat with MediBot" class="pill-bot-logo-img">
       </div>
       <div class="launcher-tooltip">
         <span class="tooltip-badge">AI Dental Assistant</span>
@@ -915,7 +940,7 @@
       <div class="chat-header">
         <div class="chat-bot-identity">
           <div class="bot-avatar-frame">
-            <i data-lucide="bot" class="bot-header-icon"></i>
+            <img src="/assets/medibot-mark.svg" alt="MediBot" class="bot-header-logo-img">
             <span class="bot-online-indicator"></span>
           </div>
           <div class="bot-info-text">
@@ -964,7 +989,7 @@
 
       <!-- Chat Input Bar -->
       <form class="chat-input-bar" id="chatInputForm" onsubmit="MediBotChat.handleSend(event)">
-        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask MediBot about tooth pain, cleaning, implants, braces, or booking..." autocomplete="off">
+        <input type="text" id="chatInput" class="chat-input-field" placeholder="Ask about clinic information or appointment requests..." autocomplete="off">
         <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send Message">
           <i data-lucide="send" class="icon-sm"></i>
         </button>
@@ -978,29 +1003,29 @@
       <div class="modal-success-icon">
         <i data-lucide="check-circle" class="icon-xl text-teal"></i>
       </div>
-      <h3 class="modal-title">Appointment Confirmed!</h3>
-      <p class="modal-subtitle">Your consultation slot has been reserved with <strong data-bind="doctor.name">Dr. Your Name</strong>.</p>
+      <h3 class="modal-title">Appointment Request Received</h3>
+      <p class="modal-subtitle">The clinic will contact you to confirm availability for your requested time.</p>
 
       <div class="modal-ticket-box">
         <div class="ticket-row">
-          <span>Booking ID:</span>
-          <strong id="modalBookingId" class="text-cyan">APT-1001</strong>
+          <span>Request ID:</span>
+          <strong id="modalBookingId" class="text-cyan">—</strong>
         </div>
         <div class="ticket-row">
           <span>Patient Name:</span>
-          <strong id="modalPatientName">Demo Patient</strong>
+          <strong id="modalPatientName">—</strong>
         </div>
         <div class="ticket-row">
           <span>Date &amp; Time:</span>
-          <strong id="modalDateTime">Sep 10, 2026 at 10:00 AM</strong>
+          <strong id="modalDateTime">—</strong>
         </div>
         <div class="ticket-row">
           <span>Location:</span>
-          <span data-bind="clinic.address">123 Healthcare Avenue, Suite 400, Your City</span>
+          <span data-bind="clinic.address">Clinic address not provided.</span>
         </div>
       </div>
 
-      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> A confirmation SMS and WhatsApp reminder will be sent to the patient's registered number.</p>
+      <p class="modal-note"><i data-lucide="info" class="icon-xs"></i> This demo does not send SMS or WhatsApp messages.</p>
 
       <div class="modal-actions">
         <button class="btn btn-primary btn-block" onclick="document.getElementById('bookingSuccessModal').close()">
@@ -1017,7 +1042,7 @@
         <div class="footer-col brand-col">
           <div class="footer-brand">
             <div class="brand-icon-wrapper">
-              <i data-lucide="sparkles" class="brand-icon"></i>
+              <img src="/assets/medibot-mark.svg" alt="MediBot Logo" class="brand-icon-img">
             </div>
             <span class="footer-brand-title" data-bind="clinic.name">Your Dental Clinic</span>
           </div>
@@ -1091,6 +1116,7 @@
   </footer>
 
   <!-- Scripts -->
+  <script src="js/safe-render.js"></script>
   <script src="js/app.js"></script>
   <script src="js/chat.js"></script>
   <script>

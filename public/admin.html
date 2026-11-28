@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dentist &amp; Admin Portal | Dental Clinic Command Center</title>
+  <link rel="icon" href="/assets/medibot-mark.svg" type="image/svg+xml">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +18,8 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/glassmorphism.css">
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/healthcare-theme.css">
+  <link rel="stylesheet" href="css/clinic-images.css">
 </head>
 <body class="admin-body">
   <!-- Background Orbs -->
@@ -29,7 +32,7 @@
     <div class="glass-card login-card">
       <div class="login-header">
         <div class="brand-icon-wrapper mx-auto mb-3">
-          <i data-lucide="lock" class="brand-icon"></i>
+          <img src="/assets/medibot-mark.svg" alt="MediBot" class="brand-icon-img">
         </div>
         <h1 class="login-title">Dentist &amp; Admin Portal</h1>
         <p class="login-subtitle">Sign in securely to manage your dental clinic settings and appointments</p>
@@ -47,7 +50,7 @@
           <label for="adminPassword" class="form-label">Password</label>
           <div class="input-wrapper">
             <i data-lucide="key" class="input-icon"></i>
-            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter your password (demo: admin123)" autocomplete="current-password" required>
+            <input type="password" id="adminPassword" class="glass-input" placeholder="Enter your password" autocomplete="current-password" required>
           </div>
         </div>
 
@@ -72,7 +75,7 @@
       <div class="admin-nav-content">
         <div class="admin-brand">
           <div class="brand-icon-wrapper">
-            <i data-lucide="shield-check" class="brand-icon"></i>
+            <img src="/assets/medibot-mark.svg" alt="MediBot" class="brand-icon-img">
           </div>
           <div>
             <h2 class="admin-brand-title">Dental Clinic Command Center</h2>
@@ -126,7 +129,7 @@
           </div>
           <div>
             <span class="metric-label">Lead Dental Specialist</span>
-            <h3 class="metric-value" id="statDoctorName">Dr. Your Name</h3>
+            <h3 class="metric-value" id="statDoctorName">Not configured</h3>
           </div>
         </div>
 
@@ -136,7 +139,7 @@
           </div>
           <div>
             <span class="metric-label">Consultation Fee</span>
-            <h3 class="metric-value" id="statConsultFee">Set Your Price</h3>
+            <h3 class="metric-value" id="statConsultFee">Not configured</h3>
           </div>
         </div>
 
@@ -160,6 +163,10 @@
         <button class="tab-btn" onclick="Admin.switchTab('appointmentsTab', this)">
           <i data-lucide="calendar" class="icon-sm"></i>
           <span>Patient Appointments (<span id="tabAptBadge">0</span>)</span>
+        </button>
+        <button id="onboardingTabNav" class="tab-btn" onclick="Admin.switchTab('onboardingTab', this)">
+          <i data-lucide="clipboard-list" class="icon-sm"></i>
+          <span>Clinic Onboarding Requests (<span id="tabOnbBadge">0</span>)</span>
         </button>
         <button class="tab-btn" onclick="Admin.switchTab('simulatorTab', this)">
           <i data-lucide="bot" class="icon-sm"></i>
@@ -347,6 +354,91 @@
           </div>
           <div id="configAlert" class="booking-alert-msg hidden mt-3"></div>
         </form>
+
+        <section class="glass-card config-card clinic-branding-card mt-4" aria-labelledby="clinicImagesHeading">
+          <div class="config-card-header">
+            <i data-lucide="images" class="text-teal"></i>
+            <div>
+              <h3 id="clinicImagesHeading">Clinic Branding Images</h3>
+              <p class="text-muted font-sm">Manage the published doctor photo, clinic cover, and clinic gallery.</p>
+            </div>
+          </div>
+
+          <div class="clinic-image-cards">
+            <article class="clinic-image-card" data-image-card="doctorPhoto">
+              <div class="clinic-image-heading">
+                <h4>Doctor Profile Photo</h4>
+                <p id="doctorPhotoIdentity">Doctor name and designation are taken from Clinic Settings.</p>
+              </div>
+              <div class="clinic-image-preview clinic-image-avatar">
+                <img id="doctorPhotoCurrentImg" alt="Doctor profile photo" hidden>
+                <div id="doctorPhotoPlaceholder" class="clinic-image-placeholder">
+                  <i data-lucide="user-round"></i><span>No profile photo uploaded</span>
+                </div>
+                <img id="doctorPhotoPendingImg" class="clinic-image-pending-preview" alt="Selected doctor photo preview" hidden>
+              </div>
+              <label class="clinic-image-dropzone" data-image-drop="doctorPhoto" for="doctorPhotoInput">
+                <input class="clinic-image-input" data-image-key="doctorPhoto" type="file" id="doctorPhotoInput" accept="image/jpeg,image/png,image/webp">
+                <span>Drop an image here or <strong>browse files</strong></span>
+                <small>JPG, PNG, or WebP</small>
+              </label>
+              <progress class="clinic-image-progress" id="doctorPhotoProgress" max="100" value="0" aria-label="Doctor photo upload progress" hidden></progress>
+              <p class="clinic-image-status" id="doctorPhotoStatus" role="status" aria-live="polite"></p>
+              <div class="clinic-image-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-image-action="upload" data-image-key="doctorPhoto" disabled>Upload photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-image-action="cancel" data-image-key="doctorPhoto" hidden>Cancel preview</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-image-action="remove" data-image-key="doctorPhoto" hidden>Remove photo</button>
+              </div>
+            </article>
+
+            <article class="clinic-image-card" data-image-card="heroPhoto">
+              <div class="clinic-image-heading">
+                <h4>Main Clinic Photo</h4>
+                <p>Used as the clinic cover image on the public website.</p>
+              </div>
+              <div class="clinic-image-preview clinic-image-cover-preview">
+                <img id="heroPhotoCurrentImg" alt="Main clinic photo" hidden>
+                <div id="heroPhotoPlaceholder" class="clinic-image-placeholder">
+                  <i data-lucide="building-2"></i><span>No clinic photo uploaded</span>
+                </div>
+                <img id="heroPhotoPendingImg" class="clinic-image-pending-preview" alt="Selected clinic photo preview" hidden>
+              </div>
+              <label class="clinic-image-dropzone" data-image-drop="heroPhoto" for="heroPhotoInput">
+                <input class="clinic-image-input" data-image-key="heroPhoto" type="file" id="heroPhotoInput" accept="image/jpeg,image/png,image/webp">
+                <span>Drop an image here or <strong>browse files</strong></span>
+                <small>JPG, PNG, or WebP</small>
+              </label>
+              <progress class="clinic-image-progress" id="heroPhotoProgress" max="100" value="0" aria-label="Clinic cover upload progress" hidden></progress>
+              <p class="clinic-image-status" id="heroPhotoStatus" role="status" aria-live="polite"></p>
+              <div class="clinic-image-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-image-action="upload" data-image-key="heroPhoto" disabled>Upload photo</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-image-action="cancel" data-image-key="heroPhoto" hidden>Cancel preview</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-image-action="remove" data-image-key="heroPhoto" hidden>Remove photo</button>
+              </div>
+            </article>
+
+            <article class="clinic-image-card clinic-gallery-card" data-image-card="gallery">
+              <div class="clinic-image-heading">
+                <h4>Clinic Gallery</h4>
+                <p id="clinicGalleryLimit">Add clinic photos to the public gallery.</p>
+              </div>
+              <div class="clinic-gallery-grid" id="clinicGalleryGrid"></div>
+              <div class="clinic-gallery-pending-grid" id="clinicGalleryPendingGrid" hidden></div>
+              <label class="clinic-image-dropzone" data-image-drop="gallery" for="clinicGalleryInput">
+                <input class="clinic-image-input" data-image-key="gallery" type="file" id="clinicGalleryInput" accept="image/jpeg,image/png,image/webp" multiple>
+                <span>Drop clinic photos here or <strong>browse files</strong></span>
+                <small id="clinicGalleryFormatHelp">JPG, PNG, or WebP · up to 8 images</small>
+              </label>
+              <progress class="clinic-image-progress" id="clinicGalleryProgress" max="100" value="0" aria-label="Clinic gallery upload progress" hidden></progress>
+              <p class="clinic-image-status" id="clinicGalleryStatus" role="status" aria-live="polite"></p>
+              <div class="clinic-image-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-image-action="upload" data-image-key="gallery" disabled>Upload selected images</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-image-action="cancel" data-image-key="gallery" hidden>Cancel preview</button>
+              </div>
+            </article>
+          </div>
+          <p class="clinic-image-help">Photos are published only after a successful upload. Maximum file size: <span id="clinicImageMaxSize">5 MB</span> per image.</p>
+        </section>
       </section>
 
       <!-- TAB 2: APPOINTMENTS MANAGEMENT -->
@@ -400,7 +492,60 @@
         </div>
       </section>
 
-      <!-- TAB 3: MEDIBOT SIMULATOR -->
+      <!-- TAB 3: CLINIC ONBOARDING REQUESTS -->
+      <section id="onboardingTab" class="admin-tab-content hidden">
+        <div class="glass-card appointments-card">
+          <div class="apt-toolbar">
+            <div class="apt-toolbar-left">
+              <h3 class="apt-heading">Clinic Onboarding Submissions</h3>
+              <p class="text-muted font-sm">Review incoming dentist onboarding records, manage deployment statuses, and configure MediBot.</p>
+            </div>
+            <div class="apt-toolbar-actions">
+              <div class="search-box">
+                <i data-lucide="search" class="icon-xs search-icon"></i>
+                <input type="text" id="onbSearchInput" class="glass-input search-input" placeholder="Search clinic, reference ID, phone..." oninput="Admin.filterOnboardingSubmissions()">
+              </div>
+              <select id="onbStatusFilter" class="glass-select" onchange="Admin.filterOnboardingSubmissions()">
+                <option value="ALL">All Statuses</option>
+                <option value="submitted">Submitted</option>
+                <option value="under_review">Under Review</option>
+                <option value="in_progress">In Progress</option>
+                <option value="awaiting_information">Awaiting Information</option>
+                <option value="ready_for_deployment">Ready for Deployment</option>
+                <option value="completed">Completed</option>
+                <option value="draft">Draft</option>
+              </select>
+              <button class="btn btn-glass-sm" onclick="Admin.loadOnboardingSubmissions()">
+                <i data-lucide="refresh-cw" class="icon-xs"></i> Refresh
+              </button>
+              <a href="/onboarding" target="_blank" class="btn btn-secondary btn-sm" title="Open Public Onboarding Form in New Tab">
+                <i data-lucide="external-link" class="icon-xs"></i> Open Form
+              </a>
+            </div>
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="glass-table" id="onboardingTable">
+              <thead>
+                <tr>
+                  <th>Reference ID</th>
+                  <th>Clinic Name</th>
+                  <th>Contact Details</th>
+                  <th>Doctors &amp; Services</th>
+                  <th>Submitted At</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="onboardingTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MEDIBOT SIMULATOR -->
       <section id="simulatorTab" class="admin-tab-content hidden">
         <div class="glass-card simulator-card">
           <div class="sim-header">
@@ -436,9 +581,58 @@
         </div>
       </section>
     </main>
+
+    <!-- ONBOARDING DETAILS REVIEW MODAL -->
+    <div id="onboardingReviewModal" class="admin-modal-backdrop hidden">
+      <div class="admin-modal-card glass-card">
+        <div class="admin-modal-header">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+              <span class="status-tag" id="modalStatusTag">Submitted</span>
+              <span class="text-cyan font-sm" style="font-family: monospace; font-weight: 700;" id="modalRefId">ONB-2026-XXXX</span>
+            </div>
+            <h2 style="font-size: 1.5rem; margin: 0; color: #fff;" id="modalClinicTitle">Clinic Name</h2>
+            <p class="text-muted font-sm" style="margin: 0;" id="modalSubmitDate">Submitted on ...</p>
+          </div>
+          <button class="btn btn-glass-sm" onclick="Admin.closeOnboardingModal()">
+            <i data-lucide="x" class="icon-sm"></i>
+          </button>
+        </div>
+
+        <div class="admin-modal-body" id="modalReviewContent">
+          <!-- Dynamically populated 14-step review cards -->
+        </div>
+
+        <div class="admin-modal-footer">
+          <div class="modal-footer-left">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <label for="modalStatusSelect" class="form-label" style="margin: 0; white-space: nowrap;">Review Status:</label>
+              <select id="modalStatusSelect" class="glass-select font-sm" style="width: auto;">
+                <option value="submitted">Submitted</option>
+                <option value="under_review">Under Review</option>
+                <option value="in_progress">In Progress</option>
+                <option value="awaiting_information">Awaiting Information</option>
+                <option value="ready_for_deployment">Ready for Deployment</option>
+                <option value="completed">Completed</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="Admin.applyModalOnboardingToClinic()">
+              <i data-lucide="sparkles" class="icon-xs"></i> Apply to Active Clinic Config
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="Admin.saveModalOnboardingStatus()">
+              <i data-lucide="save" class="icon-xs"></i> Save Status &amp; Notes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Scripts -->
+  <script src="js/safe-render.js"></script>
   <script src="js/admin.js"></script>
   <script>
     if (window.lucide) {

@@ -7,6 +7,7 @@ const MediBotChat = {
   isOpen: false,
   currentLang: 'en', // 'en' | 'hi'
   history: [],
+  greetingRendered: false,
   bookingState: null, // Used for multi-step interactive in-chat booking
   clinicInfo: null,
   clinicSlug: null,
@@ -15,7 +16,7 @@ const MediBotChat = {
     this.clinicSlug = this.resolveClinicSlug();
     this.currentLang = sessionStorage.getItem('medibot_chat_lang') || 'en';
     this.updateLangToggleUI();
-    this.fetchClinicInfo();
+    this.fetchClinicInfo(true);
     this.renderInitialGreeting();
     this.initKeyboardListeners();
     window.addEventListener('focus', () => this.fetchClinicInfo(true));
@@ -25,6 +26,19 @@ const MediBotChat = {
     const querySlug = new URLSearchParams(window.location.search).get('clinic');
     const pathMatch = window.location.pathname.match(/^\/clinic\/([a-z0-9-]+)\/?$/i);
     return querySlug || pathMatch?.[1]?.toLowerCase() || null;
+  },
+
+  getLocalDateString(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  },
+
+  getLocalTomorrowDateString() {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    return this.getLocalDateString(tomorrow);
   },
 
   initKeyboardListeners() {
@@ -42,7 +56,7 @@ const MediBotChat = {
       if (res.ok) {
         this.clinicInfo = await res.json();
         this.updateLangToggleUI();
-        if (refreshGreeting && this.history.length === 0) this.renderInitialGreeting();
+        if (refreshGreeting && this.history.length === 0 && !this.bookingState) this.renderInitialGreeting(true);
       }
     } catch (e) {
       console.warn('Failed to load clinic info for MediBot:', e);
@@ -61,8 +75,8 @@ const MediBotChat = {
       this.resetChat();
     } else {
       const notice = lang === 'hi' 
-        ? '🇮🇳 भाषा बदलकर **हिंदी** कर दी गई है। अब आप दांत दर्द, दांतों की सफाई, रूट कैनाल, इम्प्लांट, ब्रेसेस और फीस के बारे में हिंदी में पूछ सकते हैं।' 
-        : '🌐 Language switched to **English**. You can now ask about tooth pain, teeth cleaning, root canals, implants, braces, and booking in English.';
+        ? '🇮🇳 भाषा **हिंदी** में बदल दी गई है। मैं क्लिनिक की प्रकाशित जानकारी और अपॉइंटमेंट अनुरोध में मदद कर सकता हूँ।'
+        : '🌐 Language switched to **English**. I can help with published clinic information and appointment requests.';
       this.appendBotMessage(notice, false, this.getDefaultSuggestions());
     }
   },
@@ -80,11 +94,11 @@ const MediBotChat = {
     const input = document.getElementById('chatInput');
     const guardrail = document.getElementById('chatGuardrailText');
     if (this.currentLang === 'hi') {
-      if (input) input.placeholder = 'दांत दर्द, सफाई, रूट कैनाल, इम्प्लांट, ब्रेसेस या अपॉइंटमेंट के बारे में पूछें...';
-      if (guardrail) guardrail.textContent = 'प्रशासनिक AI सहायक • चिकित्सीय सलाह या प्रिस्क्रिप्शन नहीं देता';
+      if (input) input.placeholder = 'क्लिनिक की जानकारी या अपॉइंटमेंट अनुरोध के बारे में पूछें...';
+      if (guardrail) guardrail.textContent = 'क्लिनिक जानकारी और अपॉइंटमेंट • चिकित्सीय सलाह नहीं';
     } else {
-      if (input) input.placeholder = 'Ask MediBot about tooth pain, cleaning, implants, braces, or booking...';
-      if (guardrail) guardrail.textContent = 'Administrative AI Assistant • Does not offer definitive medical diagnosis';
+      if (input) input.placeholder = 'Ask about clinic information or appointment requests...';
+      if (guardrail) guardrail.textContent = 'Clinic information and appointment requests • Not medical advice';
     }
   },
 
@@ -92,22 +106,16 @@ const MediBotChat = {
     if (this.currentLang === 'hi') {
       return [
         '📅 अपॉइंटमेंट बुक करें',
-        '🦷 दांत दर्द / कैविटी',
-        '✨ दांतों की सफाई',
-        '🔩 डेंटल इम्प्लांट्स',
-        '😁 ब्रेसेस व अलाइनर्स',
         '💰 परामर्श शुल्क (फीस)',
-        '📍 क्लिनिक का पता'
+        '⏰ क्लिनिक का समय',
+        '📍 क्लिनिक संपर्क जानकारी'
       ];
     }
     return [
       '📅 Book Appointment',
-      '🦷 Tooth Pain / RCT',
-      '✨ Teeth Cleaning',
-      '🔩 Dental Implants',
-      '😁 Braces & Aligners',
       '💰 Consultation Fees',
-      '📍 Clinic Location'
+      '⏰ Clinic Hours',
+      '📍 Clinic Contact Details'
     ];
   },
 
@@ -117,9 +125,12 @@ const MediBotChat = {
     const unreadDot = document.querySelector('.unread-dot');
     
     this.isOpen = true;
+    // Save scroll position before locking body (iOS scroll-lock pattern)
+    this._savedScrollY = window.scrollY;
     if (backdrop) backdrop.classList.add('active');
     if (modal) modal.classList.add('active');
     document.body.classList.add('chat-modal-open');
+    document.body.style.top = `-${this._savedScrollY}px`;
     if (unreadDot) unreadDot.style.display = 'none';
 
     const input = document.getElementById('chatInput');
@@ -137,6 +148,10 @@ const MediBotChat = {
     if (backdrop) backdrop.classList.remove('active');
     if (modal) modal.classList.remove('active');
     document.body.classList.remove('chat-modal-open');
+    // Restore scroll position after removing body lock
+    document.body.style.top = '';
+    window.scrollTo(0, this._savedScrollY || 0);
+    if (typeof App !== 'undefined') App.updateChatLauncherVisibility();
   },
 
   toggle() {
@@ -164,22 +179,28 @@ const MediBotChat = {
 
   resetChat() {
     this.history = [];
+    this.greetingRendered = false;
     this.bookingState = null;
     const container = document.getElementById('chatMessages');
-    if (container) container.innerHTML = '';
+    if (container) container.replaceChildren();
     this.renderInitialGreeting();
   },
 
-  renderInitialGreeting() {
-    const clinicName = this.clinicInfo?.clinic?.name || 'Your Dental Clinic';
-    const city = this.clinicInfo?.clinic?.city || 'Your City, India';
-    
+  renderInitialGreeting(replaceExisting = false) {
+    if (this.greetingRendered && !replaceExisting) return;
+    if (replaceExisting) document.getElementById('chatMessages')?.replaceChildren();
+    this.greetingRendered = true;
+    const rawClinicName = this.clinicInfo?.clinic?.name;
+    const clinicName = typeof rawClinicName === 'string' && !/^your\b/i.test(rawClinicName.trim())
+      ? rawClinicName.trim()
+      : (this.currentLang === 'hi' ? 'क्लिनिक' : 'the clinic');
+
     if (this.currentLang === 'hi') {
-      const greeting = `नमस्ते! 👋 मैं **मेडीबॉट (MediBot)** हूँ, **${clinicName}** (${city}) का AI डेंटल सहायक।\n\nमैं आपकी इन विषयों में मदद कर सकता हूँ:\n• 📅 **डेंटल परामर्श (अपॉइंटमेंट) बुक करना**\n• 🦷 **दांत दर्द, कैविटी, रूट कैनाल (RCT) व फिलिंग**\n• ✨ **दांतों की सफाई (Scaling) और टीथ व्हाइटनिंग**\n• 🔩 **डेंटल इम्प्लांट, कैप (क्राउन) व नए दांत**\n• 😁 **ब्रेसेस एवं इनविजिबल अलाइनर्स**\n• 💰 **परामर्श शुल्क व समय की जानकारी**\n\nआज मैं आपकी क्या सहायता कर सकता हूँ?`;
-      this.appendBotMessage(greeting, false, this.getDefaultSuggestions());
+      const greeting = `नमस्ते! 👋 मैं **MediBot** हूँ, **${clinicName}** का क्लिनिक सहायक।\n\nमैं क्लिनिक की प्रकाशित जानकारी और अपॉइंटमेंट अनुरोध में मदद कर सकता हूँ। मैं लक्षणों का निदान या दवा/उपचार की सलाह नहीं दे सकता।`;
+      this.appendBotMessage(greeting, false, this.getDefaultSuggestions(), null, false);
     } else {
-      const greeting = `Hello! 👋 I'm **MediBot**, your AI dental care assistant for **${clinicName}** (${city}).\n\nI can assist you with:\n• 📅 **Booking a dental consultation**\n• 🦷 **Tooth pain, cavities, root canal (RCT) & fillings**\n• ✨ **Teeth cleaning (scaling) & laser whitening**\n• 🔩 **Dental implants, crowns & missing teeth replacement**\n• 😁 **Braces & invisible clear aligners**\n• 💰 **Consultation fees & OPD timings**\n\nHow may I help you today?`;
-      this.appendBotMessage(greeting, false, this.getDefaultSuggestions());
+      const greeting = `Hello! 👋 I'm **MediBot**, the clinic assistant for **${clinicName}**.\n\nI can help with published clinic information and appointment requests. I can’t diagnose symptoms or recommend medicines or treatment.`;
+      this.appendBotMessage(greeting, false, this.getDefaultSuggestions(), null, false);
     }
   },
 
@@ -214,8 +235,11 @@ const MediBotChat = {
       lower === 'book slot' ||
       lower.includes('i want to book an appointment') ||
       lower.includes('schedule a consultation') ||
+      lower.includes('preferred date and time') ||
+      lower.includes('pick date and time') ||
       text.includes('अपॉइंटमेंट बुक') ||
       text.includes('बुक स्लॉट') ||
+      text.includes('तारीख और समय चुनें') ||
       text.includes('डॉक्टर से मिलना') ||
       text.includes('दिखाना है')
     ) {
@@ -223,6 +247,8 @@ const MediBotChat = {
       return;
     }
 
+    const conversationHistory = this.history.slice(-12);
+    this.recordHistory('user', text);
     this.showTyping();
 
     try {
@@ -231,7 +257,7 @@ const MediBotChat = {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: text,
-          history: this.history,
+          history: conversationHistory,
           lang: this.currentLang,
           clinicSlug: this.clinicSlug || undefined
         })
@@ -242,8 +268,6 @@ const MediBotChat = {
 
       if (res.ok) {
         this.appendBotMessage(data.reply, data.isMedicalGuardrail, data.suggestions, data.action);
-        this.history.push({ role: 'user', content: text });
-        this.history.push({ role: 'bot', content: data.reply });
       } else {
         const errMsg = this.currentLang === 'hi' 
           ? 'क्षमा करें, क्लिनिक डेस्क से कनेक्ट करने में समस्या आई। कृपया पुनः प्रयास करें।' 
@@ -263,6 +287,7 @@ const MediBotChat = {
   // IN-CHAT CONVERSATIONAL BOOKING FLOW
   // ==========================================
   startInChatBooking() {
+    this.history = [];
     this.bookingState = {
       step: 1,
       data: {
@@ -274,18 +299,18 @@ const MediBotChat = {
       }
     };
 
-    const today = new Date().toISOString().split('T')[0];
-    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    const today = this.getLocalDateString();
+    const tomorrow = this.getLocalTomorrowDateString();
 
     if (this.currentLang === 'hi') {
-      const msg = `आइए आपके डेंटल परामर्श (अपॉइंटमेंट) को शेड्यूल करें! 🗓️\n\n**चरण 1 (4 में से)**: आप किस दिन आना पसंद करेंगे?\n• **"आज"**, **"कल"**, या कोई विशेष तारीख (उदा. **${today}**) बताएं।`;
+      const msg = `आइए अपॉइंटमेंट अनुरोध शुरू करें! 🗓️\n\n**चरण 1 (4 में से)**: आप किस दिन आना पसंद करेंगे?\n• **"आज"**, **"कल"**, या कोई विशेष तारीख (उदा. **${today}**) बताएं।`;
       this.appendBotMessage(msg, false, [
         `📅 आज (${today})`,
         `📅 कल (${tomorrow})`,
         '❌ बुकिंग रद्द करें'
       ]);
     } else {
-      const msg = `Let's schedule your dental consultation! 🗓️\n\n**Step 1 of 4**: Which day would you prefer to visit?\n• Reply **"Today"**, **"Tomorrow"**, or enter a specific date (e.g. **${today}**).`;
+      const msg = `Let's start an appointment request! 🗓️\n\n**Step 1 of 4**: Which day would you prefer to visit?\n• Reply **"Today"**, **"Tomorrow"**, or enter a specific date (e.g. **${today}**).`;
       this.appendBotMessage(msg, false, [
         `📅 Today (${today})`,
         `📅 Tomorrow (${tomorrow})`,
@@ -317,14 +342,26 @@ const MediBotChat = {
       } else if (lower.includes('tomorrow') || text.includes('कल')) {
         state.data.date = new Date(Date.now() + 86400000).toISOString().split('T')[0];
       } else {
-        const match = text.match(/\d{4}-\d{2}-\d{2}/) || text.match(/\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/i);
-        state.data.date = match ? match[0] : new Date().toISOString().split('T')[0];
+        const match = text.match(/^\d{4}-\d{2}-\d{2}$/);
+        const parsedDate = match ? new Date(`${match[0]}T00:00:00.000Z`) : null;
+        if (!match || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== match[0]) {
+          const prompt = isHi
+            ? 'कृपया तारीख **YYYY-MM-DD** प्रारूप में दर्ज करें, या **आज** / **कल** चुनें।'
+            : 'Please enter a valid date in **YYYY-MM-DD** format, or choose **Today** or **Tomorrow**.';
+          this.appendBotMessage(prompt, false, [
+            `📅 ${isHi ? 'आज' : 'Today'} (${this.getLocalDateString()})`,
+            `📅 ${isHi ? 'कल' : 'Tomorrow'} (${this.getLocalTomorrowDateString()})`,
+            isHi ? '❌ बुकिंग रद्द करें' : '❌ Cancel Booking'
+          ]);
+          return;
+        }
+        state.data.date = match[0];
       }
 
       state.step = 2;
       const msg = isHi
-        ? `तारीख चुनी गई: **${state.data.date}**।\n\n**चरण 2 (4 में से)**: कृपया अपनी पसंद का समय (स्लॉट) चुनें:`
-        : `Great, scheduled for **${state.data.date}**.\n\n**Step 2 of 4**: Please select your preferred consultation time slot:`;
+        ? `पसंदीदा तारीख नोट की गई: **${state.data.date}**।\n\n**चरण 2 (4 में से)**: कृपया अपनी पसंद का समय चुनें:`
+        : `Thanks, I noted **${state.data.date}** as your preferred date.\n\n**Step 2 of 4**: Please select your preferred consultation time:`;
 
       this.appendBotMessage(msg, false, [
         '⏰ 10:00 AM',
@@ -344,8 +381,8 @@ const MediBotChat = {
 
       state.step = 3;
       const msg = isHi
-        ? `समय चुना गया: **${state.data.timeSlot}**।\n\n**चरण 3 (4 में से)**: कृपया **मरीज का पूरा नाम** और **फोन नंबर** बताएं (उदा. *Demo Patient, +91 XXXXX XXXXX*):`
-        : `Slot selected: **${state.data.timeSlot}**.\n\n**Step 3 of 4**: Please provide the **Patient's Name** and **Phone Number** (e.g. *Demo Patient, +91 XXXXX XXXXX*):`;
+        ? `पसंदीदा समय नोट किया गया: **${state.data.timeSlot}**।\n\n**चरण 3 (4 में से)**: कृपया **मरीज का पूरा नाम** और **फोन नंबर** बताएं।`
+        : `Thanks, I noted **${state.data.timeSlot}** as your preferred time.\n\n**Step 3 of 4**: Please provide the **patient's full name** and **phone number**.`;
 
       this.appendBotMessage(msg, false, [
         isHi ? '❌ बुकिंग रद्द करें' : '❌ Cancel Booking'
@@ -355,17 +392,21 @@ const MediBotChat = {
 
     // Step 3: Parse Patient Name & Phone
     if (state.step === 3) {
-      const parts = text.split(/,|\band\b|-|और/);
-      let name = text;
-      let phone = '+91 XXXXX XXXXX';
-
-      const phoneMatch = text.match(/(\+?\d[\d\s-()]{7,15}\d)/);
-      if (phoneMatch) {
-        phone = phoneMatch[0].trim();
-        name = text.replace(phoneMatch[0], '').replace(/[,]/g, '').trim();
+      const phoneMatch = text.match(/\+?\d[\d\s()-]{6,30}/);
+      const phone = phoneMatch ? phoneMatch[0].trim() : '';
+      const phoneDigits = phone.replace(/\D/g, '');
+      const name = phoneMatch
+        ? `${text.slice(0, phoneMatch.index)} ${text.slice(phoneMatch.index + phoneMatch[0].length)}`.replace(/^[\s,;-]+|[\s,;-]+$/g, '').trim()
+        : '';
+      if (phoneDigits.length < 7 || phoneDigits.length > 32 || !name || name.length > 160) {
+        const prompt = isHi
+          ? 'कृपया अपना पूरा नाम और वैध फोन नंबर दोनों दें, उदाहरण: *Alex Sample, +1 555 010 1234*।'
+          : 'Please provide both your full name and a valid phone number, for example: *Alex Sample, +1 555 010 1234*.';
+        this.appendBotMessage(prompt);
+        return;
       }
 
-      state.data.patientName = name || (isHi ? 'डेमो मरीज' : 'Demo Patient');
+      state.data.patientName = name;
       state.data.phone = phone;
 
       state.step = 4;
@@ -401,12 +442,10 @@ const MediBotChat = {
 
         if (res.ok && data.success) {
           const apt = data.appointment;
-          const confirmTitle = isHi ? 'अपॉइंटमेंट सफलतापूर्वक बुक हुआ!' : 'Appointment Confirmed!';
-          const feeText = this.clinicInfo?.fees?.generalFormatted || 'Set Your Price';
-          const payClinicText = isHi ? '(क्लिनिक पर भुगतान)' : '(Pay at clinic)';
-          const smsText = isHi 
-            ? `पुष्टिकरण SMS & WhatsApp संदेश मरीज के नंबर पर भेज दिया गया है` 
-            : `Confirmation text & WhatsApp reminder sent to registered number`;
+          const confirmTitle = isHi ? 'अनुरोध प्राप्त हुआ' : 'Request received';
+          const confirmationText = isHi
+            ? 'आपका अनुरोध क्लिनिक को भेज दिया गया है। क्लिनिक उपलब्धता की पुष्टि के लिए आपसे संपर्क करेगा।'
+            : 'Your request was sent to the clinic. The clinic will contact you to confirm availability.';
 
           const confirmCard = `
             <div class="chat-confirmation-card">
@@ -415,14 +454,13 @@ const MediBotChat = {
                 <strong>${confirmTitle}</strong>
               </div>
               <div class="confirm-body">
-                <div><span>${isHi ? 'बुकिंग ID:' : 'Booking ID:'}</span> <strong class="text-cyan">${apt.id}</strong></div>
-                <div><span>${isHi ? 'मरीज:' : 'Patient:'}</span> <strong>${apt.patientName}</strong></div>
-                <div><span>${isHi ? 'तारीख व समय:' : 'Date & Time:'}</span> <strong>${apt.date} at ${apt.timeSlot}</strong></div>
-                <div><span>${isHi ? 'क्लिनिक:' : 'Clinic:'}</span> <strong>${this.clinicInfo?.clinic?.name || 'Your Dental Clinic'}</strong></div>
-                <div><span>${isHi ? 'परामर्श शुल्क:' : 'Consultation Fee:'}</span> <strong>${feeText}</strong> ${payClinicText}</div>
+                <div><span>${isHi ? 'अनुरोध ID:' : 'Request ID:'}</span> <strong class="text-cyan">${SafeRender.escapeHtml(apt.id)}</strong></div>
+                <div><span>${isHi ? 'मरीज:' : 'Patient:'}</span> <strong>${SafeRender.escapeHtml(apt.patientName)}</strong></div>
+                <div><span>${isHi ? 'पसंदीदा तारीख व समय:' : 'Requested date & time:'}</span> <strong>${SafeRender.escapeHtml(apt.date)} at ${SafeRender.escapeHtml(apt.timeSlot)}</strong></div>
+                <div><span>${isHi ? 'क्लिनिक:' : 'Clinic:'}</span> <strong>${SafeRender.escapeHtml(this.clinicInfo?.clinic?.name || 'Your Dental Clinic')}</strong></div>
               </div>
               <div class="confirm-foot">
-                <small>${smsText}</small>
+                <small>${confirmationText}</small>
               </div>
             </div>
           `;
@@ -477,7 +515,7 @@ const MediBotChat = {
     if (window.lucide) lucide.createIcons();
   },
 
-  appendBotMessage(text, isGuardrail = false, suggestions = [], action = null) {
+  appendBotMessage(text, isGuardrail = false, suggestions = [], action = null, recordHistory = true) {
     const container = document.getElementById('chatMessages');
     if (!container) return;
 
@@ -516,6 +554,7 @@ const MediBotChat = {
       </div>
     `;
     container.appendChild(bubble);
+    if (recordHistory && !this.bookingState) this.recordHistory('bot', text);
     this.updateSuggestions(suggestions);
     this.scrollToBottom();
     if (window.lucide) lucide.createIcons();
@@ -532,6 +571,7 @@ const MediBotChat = {
       <div class="bubble-content">${htmlContent}</div>
     `;
     container.appendChild(bubble);
+    this.recordHistory('bot', 'Appointment request submitted. Availability is pending clinic confirmation.');
     this.updateSuggestions(suggestions);
     this.scrollToBottom();
     if (window.lucide) lucide.createIcons();
@@ -539,11 +579,18 @@ const MediBotChat = {
 
   updateSuggestions(suggestions) {
     const carousel = document.getElementById('chatSuggestions');
-    if (!carousel || !suggestions || suggestions.length === 0) return;
-
-    carousel.innerHTML = suggestions.map(s => `
-      <button type="button" class="chip-btn" onclick="MediBotChat.sendSuggestion('${this.escapeHtml(s)}')">${s}</button>
-    `).join('');
+    if (!carousel) return;
+    carousel.replaceChildren();
+    if (!Array.isArray(suggestions)) return;
+    suggestions.forEach((suggestion) => {
+      const label = String(suggestion);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'chip-btn';
+      button.textContent = label;
+      button.addEventListener('click', () => this.sendSuggestion(label));
+      carousel.appendChild(button);
+    });
   },
 
   showTyping() {
@@ -572,6 +619,11 @@ const MediBotChat = {
     if (el) el.remove();
   },
 
+  recordHistory(role, content) {
+    this.history.push({ role, content: String(content).slice(0, 1000) });
+    if (this.history.length > 20) this.history.splice(0, this.history.length - 20);
+  },
+
   scrollToBottom() {
     const container = document.getElementById('chatMessages');
     if (container) {
@@ -580,22 +632,11 @@ const MediBotChat = {
   },
 
   formatMarkdown(text) {
-    if (!text) return '';
-    return text
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/• (.*?)(?=\n|$)/g, '<li>$1</li>')
-      .replace(/\n\n/g, '<br><br>')
-      .replace(/\n/g, '<br>');
+    return SafeRender.formatMarkdown(text);
   },
 
   escapeHtml(str) {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+    return SafeRender.escapeHtml(str);
   }
 };
 

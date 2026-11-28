@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MediBot Clinic Onboarding | Setup Your AI Dental Concierge</title>
+  <link rel="icon" href="/assets/medibot-mark.svg" type="image/svg+xml">
+  <meta name="description" content="Configure your dental clinic's digital assistant, online booking, working hours, and dental service pricing with MediBot SaaS.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glassmorphism.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/healthcare-theme.css">
+</head>
+<body class="onboarding-body">
+  <!-- Ambient Glow Orbs -->
+  <div class="onb-glow-orb onb-glow-1"></div>
+  <div class="onb-glow-orb onb-glow-2"></div>
+  <div class="onb-glow-orb onb-glow-3"></div>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="onb-header">
+    <div class="onb-header-inner">
+      <a href="/" class="onb-brand-link">
+        <div class="onb-brand-logo">
+          <img src="/assets/medibot-mark.svg" alt="MediBot" class="onb-brand-logo-img">
+        </div>
+        <div class="onb-brand-text">
+          <h1>MediBot</h1>
+          <span>Clinic Portal Setup</span>
+        </div>
+      </a>
+
+      <div class="onb-header-actions">
+        <div class="onb-save-badge">
+          <span class="onb-save-dot"></span>
+          <span>Draft Auto-Saved</span>
+        </div>
+        <a href="/" class="btn btn-secondary" style="padding: 0.45rem 0.9rem; font-size: 0.85rem;">
+          <i data-lucide="arrow-left" class="icon-xs"></i>
+          <span>Public Site</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="onb-main-layout">
+    <!-- Hero Header -->
+    <div class="onb-hero-banner">
+      <div class="onb-hero-badge">
+        <i data-lucide="sparkles" class="icon-xs"></i> SaaS Technical Onboarding
+      </div>
+      <h1 class="onb-hero-title">MediBot Clinic Onboarding</h1>
+      <p class="onb-hero-subtitle">
+        Let's set up your clinic's digital assistant. Please provide the following information to configure your MediBot platform.
+      </p>
+    </div>
+
+    <!-- Progress Card -->
+    <div class="onb-progress-card" id="onbProgressCard">
+      <div class="onb-progress-meta">
+        <div class="onb-step-counter-text">
+          <span class="onb-step-tag" id="stepTagBadge">Step 1 of 14</span>
+          <span id="stepTitleSummary">Clinic Information</span>
+        </div>
+        <div class="onb-step-percent" id="stepPercentText">7% Completed</div>
+      </div>
+      <div class="onb-progress-bar-track">
+        <div class="onb-progress-bar-fill" id="progressBarFill" style="width: 7.14%;"></div>
+      </div>
+
+      <!-- Quick Step Navigation Breadcrumbs -->
+      <div class="onb-step-breadcrumbs" id="stepBreadcrumbs">
+        <!-- Generated dynamically in JS -->
+      </div>
+    </div>
+
+    <!-- Multi-Step Wizard Form Card -->
+    <div class="onb-form-card" id="onbFormContainer">
+      <form id="onboardingWizardForm" onsubmit="OnboardingApp.handleSubmit(event)">
+
+        <!-- ==========================================
+             STEP 1: CLINIC INFORMATION
+             ========================================== -->
+        <section class="onb-step-pane active" data-step="1">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="building-2"></i> Step 1: Clinic Information</h2>
+            <p class="onb-step-desc">Enter your practice identity, primary contact details, and location.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="clinicName">Clinic Name <span class="req-star">*</span></label>
+            <input type="text" id="clinicName" class="glass-input" placeholder="e.g. Your Dental Clinic" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="completeAddress">Complete Address <span class="req-star">*</span></label>
+            <textarea id="completeAddress" class="glass-textarea" rows="2" placeholder="e.g. 123 Healthcare Avenue, Suite 400" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="city">City <span class="req-star">*</span></label>
+              <input type="text" id="city" class="glass-input" placeholder="e.g. Your City" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pinCode">PIN / Postal Code <span class="req-star">*</span></label>
+              <input type="text" id="pinCode" class="glass-input" placeholder="e.g. 110001" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="clinicPhone">Clinic Phone (Reception) <span class="req-star">*</span></label>
+              <input type="tel" id="clinicPhone" class="glass-input" placeholder="e.g. +91 XXXXX XXXXX" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="whatsappNumber">WhatsApp Number</label>
+              <input type="tel" id="whatsappNumber" class="glass-input" placeholder="e.g. +91 XXXXX XXXXX">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="officialEmail">Official Email <span class="req-star">*</span></label>
+              <input type="email" id="officialEmail" class="glass-input" placeholder="e.g. yourclinic@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="googleMapsUrl">Google Maps Link</label>
+              <input type="url" id="googleMapsUrl" class="glass-input" placeholder="e.g. https://maps.google.com/?q=Your+Dental+Clinic">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="existingWebsite">Existing Website (if any)</label>
+              <input type="url" id="existingWebsite" class="glass-input" placeholder="e.g. https://yourclinic.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="socialLinks">Instagram / Facebook Links</label>
+              <input type="text" id="socialLinks" class="glass-input" placeholder="e.g. @yourdentalclinic">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 2: WEBSITE LAUNCH
+             ========================================== -->
+        <section class="onb-step-pane" data-step="2">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="globe"></i> Step 2: Website Launch Strategy</h2>
+            <p class="onb-step-desc">Select how you would like MediBot to be deployed for your patients.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">How would you like MediBot to be launched? <span class="req-star">*</span></label>
+            <div class="onb-option-grid">
+              <label class="onb-option-card selected" onclick="OnboardingApp.handleLaunchOptionSelect('integrate_existing', this)">
+                <input type="radio" name="launchOption" value="integrate_existing" checked>
+                <div class="onb-option-icon"><i data-lucide="code"></i></div>
+                <h3 class="onb-option-title">Integrate into Existing Website</h3>
+                <p class="onb-option-desc">Embed MediBot concierge and online booking directly into your current clinic site.</p>
+              </label>
+
+              <label class="onb-option-card" onclick="OnboardingApp.handleLaunchOptionSelect('new_domain', this)">
+                <input type="radio" name="launchOption" value="new_domain">
+                <div class="onb-option-icon"><i data-lucide="layout"></i></div>
+                <h3 class="onb-option-title">Launch as a New Website</h3>
+                <p class="onb-option-desc">Deploy a brand new high-conversion medical landing page on a custom domain.</p>
+              </label>
+
+              <label class="onb-option-card" onclick="OnboardingApp.handleLaunchOptionSelect('need_help', this)">
+                <input type="radio" name="launchOption" value="need_help">
+                <div class="onb-option-icon"><i data-lucide="help-circle"></i></div>
+                <h3 class="onb-option-title">Help Registering a Domain</h3>
+                <p class="onb-option-desc">Our technical team will assist in choosing, purchasing, and configuring your clinic domain.</p>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conditional Fields based on option -->
+          <div id="launchOpt1Fields" class="mt-4">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="launchExistingWebsiteUrl">Existing Website URL</label>
+                <input type="url" id="launchExistingWebsiteUrl" class="glass-input" placeholder="e.g. https://www.yourclinic.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="launchExistingDomain">Existing Domain Name</label>
+                <input type="text" id="launchExistingDomain" class="glass-input" placeholder="e.g. yourclinic.com">
+              </div>
+            </div>
+          </div>
+
+          <div id="launchOpt2Fields" class="mt-4 hidden">
+            <div class="form-group">
+              <label class="form-label" for="launchPreferredDomain">Preferred Domain Name</label>
+              <input type="text" id="launchPreferredDomain" class="glass-input" placeholder="e.g. yourdentalclinic.in">
+            </div>
+          </div>
+
+          <div id="launchOpt3Fields" class="mt-4 hidden">
+            <div class="form-group">
+              <label class="form-label" for="launchHelpDomain">Preferred Domain Name Ideas (Optional)</label>
+              <input type="text" id="launchHelpDomain" class="glass-input" placeholder="e.g. drnamecare.com or citydental.in">
+            </div>
+          </div>
+
+          <div class="onb-notice-box">
+            <i data-lucide="info" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Domain Registration Notice</h4>
+              <p>Domain registration and annual purchase costs, if applicable, are billed separately at actual registry rates.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 3: DOCTOR INFORMATION
+             ========================================== -->
+        <section class="onb-step-pane" data-step="3">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="stethoscope"></i> Step 3: Doctor Information</h2>
+            <p class="onb-step-desc">Add details for all dentists and clinical specialists practicing at your clinic.</p>
+          </div>
+
+          <div id="doctorsContainer" class="onb-repeater-container">
+            <!-- Doctor cards injected here -->
+          </div>
+
+          <button type="button" class="btn-add-item" onclick="OnboardingApp.addDoctor()">
+            <i data-lucide="plus"></i>
+            <span>+ Add Another Doctor</span>
+          </button>
+        </section>
+
+        <!-- ==========================================
+             STEP 4: DENTAL SERVICES
+             ========================================== -->
+        <section class="onb-step-pane" data-step="4">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="sparkles"></i> Step 4: Dental Services &amp; Pricing</h2>
+            <p class="onb-step-desc">Configure dental procedures offered by your clinic. Click suggestion chips to quickly insert template services.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Suggested Dental Service Templates (Click to add):</label>
+            <div class="onb-chip-group">
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Dental Consultation', 'Comprehensive oral examination, digital X-rays, cavity check, and custom treatment planning.', '500', '20-30 mins')"><i data-lucide="plus" class="icon-xs"></i> Dental Consultation</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Teeth Cleaning & Scaling', 'Ultrasonic scaling and polishing to remove plaque, tartar and surface stains for healthy gums.', '1200', '30-45 mins')"><i data-lucide="plus" class="icon-xs"></i> Teeth Cleaning</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Root Canal Treatment', 'Painless single/multi-sitting rotary endodontic therapy to eliminate nerve infection.', '3500', '45-60 mins')"><i data-lucide="plus" class="icon-xs"></i> Root Canal</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Dental Implants', 'Permanent titanium tooth replacement with natural biting strength and aesthetics.', '22000', '60 mins')"><i data-lucide="plus" class="icon-xs"></i> Dental Implants</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Braces & Invisible Aligners', 'Orthodontic teeth alignment using self-ligating metal braces or clear aligners.', '25000', '30-45 mins')"><i data-lucide="plus" class="icon-xs"></i> Braces</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Dental Filling', 'Tooth-colored aesthetic composite resin filling for cavities and chipped teeth.', '1000', '20-30 mins')"><i data-lucide="plus" class="icon-xs"></i> Dental Filling</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Tooth Extraction', 'Gentle, pain-free tooth extraction and surgical wisdom tooth removal under local anesthesia.', '1500', '30-45 mins')"><i data-lucide="plus" class="icon-xs"></i> Tooth Extraction</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Crowns & Bridges', 'High-strength Zirconia and Ceramic caps to protect damaged teeth and bridge missing gaps.', '4000', '30-45 mins')"><i data-lucide="plus" class="icon-xs"></i> Crowns &amp; Bridges</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Teeth Whitening', 'In-office laser whitening treatment to brighten discolored teeth by multiple shades.', '6000', '45-60 mins')"><i data-lucide="plus" class="icon-xs"></i> Teeth Whitening</button>
+              <button type="button" class="onb-chip-btn" onclick="OnboardingApp.addServiceFromTemplate('Pediatric Dentistry', 'Child-friendly gentle dental checkups, fluoride application, and pit & fissure sealants.', '800', '20-30 mins')"><i data-lucide="plus" class="icon-xs"></i> Pediatric Dentistry</button>
+            </div>
+          </div>
+
+          <div id="servicesContainer" class="onb-repeater-container">
+            <!-- Service cards injected here -->
+          </div>
+
+          <button type="button" class="btn-add-item" onclick="OnboardingApp.addService()">
+            <i data-lucide="plus"></i>
+            <span>+ Add Custom Service</span>
+          </button>
+        </section>
+
+        <!-- ==========================================
+             STEP 5: CLINIC TIMINGS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="5">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="clock"></i> Step 5: Clinic Weekly Timings</h2>
+            <p class="onb-step-desc">Set your operational hours for every day of the week and slot capacity.</p>
+          </div>
+
+          <div class="form-row mb-3">
+            <div class="form-group">
+              <label class="form-label" for="slotDuration">Appointment Slot Duration</label>
+              <select id="slotDuration" class="glass-select">
+                <option value="15 minutes">15 Minutes</option>
+                <option value="20 minutes">20 Minutes</option>
+                <option value="30 minutes" selected>30 Minutes (Recommended)</option>
+                <option value="45 minutes">45 Minutes</option>
+                <option value="60 minutes">60 Minutes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="maxAppointmentsPerSlot">Max Appointments Per Slot</label>
+              <select id="maxAppointmentsPerSlot" class="glass-select">
+                <option value="1" selected>1 Patient (Zero Waiting)</option>
+                <option value="2">2 Patients</option>
+                <option value="3">3 Patients</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+            <button type="button" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="OnboardingApp.applyMondayHoursToWeekdays()">
+              <i data-lucide="copy" class="icon-xs"></i> Apply Monday hours to Mon–Sat
+            </button>
+          </div>
+
+          <div class="onb-timings-grid" id="timingsGridContainer">
+            <!-- Injected 7 days rows via JS -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 6: APPOINTMENT SETTINGS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="6">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="calendar-check"></i> Step 6: Appointment Rules &amp; Policies</h2>
+            <p class="onb-step-desc">Define booking confirmation rules, cancellation windows, and walk-in policies.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Online Appointment Booking</label>
+              <select id="aptOnlineBooking" class="glass-select">
+                <option value="yes" selected>Enabled (Patients can book online)</option>
+                <option value="no">Disabled (Inquiry only)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Online Payment Before Confirmation</label>
+              <select id="aptPaymentRequired" class="glass-select">
+                <option value="no" selected>Not Required (Pay at Clinic)</option>
+                <option value="yes">Required (Pre-pay consultation fee)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Walk-in Appointments</label>
+              <select id="aptWalkIns" class="glass-select">
+                <option value="allowed" selected>Allowed (Subject to slot availability)</option>
+                <option value="not_allowed">Not Allowed (Strict appointment only)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Appointment Confirmation Workflow</label>
+              <select id="aptConfirmationType" class="glass-select">
+                <option value="automatic" selected>Automatic instant confirmation</option>
+                <option value="approval">Requires clinic / doctor approval</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Cancellations Allowed?</label>
+              <select id="aptCancellationAllowed" class="glass-select">
+                <option value="yes" selected>Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aptCancellationPolicy">Cancellation Policy / Cut-off</label>
+              <input type="text" id="aptCancellationPolicy" class="glass-input" placeholder="e.g. Free cancellation up to 4 hours prior">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Rescheduling Allowed?</label>
+              <select id="aptReschedulingAllowed" class="glass-select">
+                <option value="yes" selected>Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="aptReschedulingPolicy">Rescheduling Policy</label>
+              <input type="text" id="aptReschedulingPolicy" class="glass-input" placeholder="e.g. Up to 2 hours before scheduled slot">
+            </div>
+          </div>
+
+          <div class="onb-notice-box security">
+            <i data-lucide="shield-check" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Strict Payment Verification Security</h4>
+              <p>When online payment is enabled, MediBot confirms appointments exclusively after the backend cryptographic webhook verifies payment. Frontend confirmations alone are never trusted.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 7: PAYMENT SETTINGS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="7">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="credit-card"></i> Step 7: Payment Gateway Configuration</h2>
+            <p class="onb-step-desc">Connect digital payment collection for consultation fees and advance booking.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Does the clinic already have a Razorpay account? <span class="req-star">*</span></label>
+            <div class="onb-option-grid">
+              <label class="onb-option-card selected" onclick="OnboardingApp.selectRadioCard(this)">
+                <input type="radio" name="hasRazorpay" value="yes" checked>
+                <div class="onb-option-icon"><i data-lucide="check-circle"></i></div>
+                <h3 class="onb-option-title">Yes, Active Account</h3>
+                <p class="onb-option-desc">Our clinic has an existing Razorpay merchant account.</p>
+              </label>
+
+              <label class="onb-option-card" onclick="OnboardingApp.selectRadioCard(this)">
+                <input type="radio" name="hasRazorpay" value="no">
+                <div class="onb-option-icon"><i data-lucide="x-circle"></i></div>
+                <h3 class="onb-option-title">No Account Yet</h3>
+                <p class="onb-option-desc">We will create a new Razorpay account for our clinic.</p>
+              </label>
+
+              <label class="onb-option-card" onclick="OnboardingApp.selectRadioCard(this)">
+                <input type="radio" name="hasRazorpay" value="need_assistance">
+                <div class="onb-option-icon"><i data-lucide="help-circle"></i></div>
+                <h3 class="onb-option-title">Need Assistance</h3>
+                <p class="onb-option-desc">Please assist us with Razorpay KYC and gateway onboarding.</p>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group mt-4">
+            <label class="form-label" for="razorpayKycStatus">Razorpay Account / KYC Status</label>
+            <input type="text" id="razorpayKycStatus" class="glass-input" placeholder="e.g. Fully KYC verified / In progress">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Preferred Accepted Payment Modes</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="payModeUpi" checked> UPI (GPay, PhonePe, Paytm)
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="payModeCards" checked> Credit &amp; Debit Cards
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="payModeNetbanking" checked> Net Banking
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="payModeClinic" checked> Pay at Clinic (Cash/POS)
+              </label>
+            </div>
+          </div>
+
+          <div class="onb-notice-box security">
+            <i data-lucide="lock" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Security Guarantee: Zero Secrets Collected</h4>
+              <p>Payment gateway API keys, secret credentials, or passwords will NEVER be entered on this form. The clinic's OWN dedicated Razorpay gateway account will be securely linked during live technical onboarding. We never use personal accounts for client clinics.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 8: EMAIL & NOTIFICATIONS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="8">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="bell"></i> Step 8: Email &amp; Messaging Notifications</h2>
+            <p class="onb-step-desc">Configure automated appointment alerts for patients and clinic staff.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="notifEmail">Official Notification Email <span class="req-star">*</span></label>
+              <input type="email" id="notifEmail" class="glass-input" placeholder="e.g. notifications@yourclinic.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notifSenderName">Preferred Sender / Display Name</label>
+              <input type="text" id="notifSenderName" class="glass-input" placeholder="e.g. Your Dental Clinic">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Patient Notification Events to Activate:</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtConfirm" checked> Appointment Confirmation
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtPayment" checked> Payment Receipt / Invoice
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtCancel" checked> Cancellation Notice
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtReschedule" checked> Rescheduling Confirmation
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtReminder" checked> 24-Hour Prior Reminder
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="notifEvtFollowup" checked> Post-Treatment Follow-up
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row mt-4">
+            <div class="form-group">
+              <label class="form-label">WhatsApp Notifications Required?</label>
+              <select id="notifWhatsAppReq" class="glass-select">
+                <option value="yes" selected>Yes (Recommended for patient engagement)</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="notifWhatsAppProvider">Existing WhatsApp API Provider (if any)</label>
+              <input type="text" id="notifWhatsAppProvider" class="glass-input" placeholder="e.g. Gupshup, Wati, Meta Cloud API, or None">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">SMS Alerts Required?</label>
+            <select id="notifSmsReq" class="glass-select">
+              <option value="yes">Yes</option>
+              <option value="no" selected>No (WhatsApp &amp; Email preferred)</option>
+            </select>
+          </div>
+
+          <div class="onb-notice-box">
+            <i data-lucide="info" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Messaging Provider Notice</h4>
+              <p>Third-party WhatsApp Business API and SMS gateway usage charges are billed directly by respective providers based on message volume.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 9: MEDIBOT KNOWLEDGE BASE
+             ========================================== -->
+        <section class="onb-step-pane" data-step="9">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="bot"></i> Step 9: MediBot AI Knowledge Base</h2>
+            <p class="onb-step-desc">Train your clinic's AI assistant with clinic-approved answers and dental procedure guidelines.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="faqTimings">Clinic Timings &amp; Appointment Instructions for AI</label>
+            <textarea id="faqTimings" class="glass-textarea" rows="2" placeholder="e.g. Appointments recommended; walk-ins accepted between 10am-1pm..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="faqLocation">Landmarks &amp; Parking Instructions</label>
+              <input type="text" id="faqLocation" class="glass-input" placeholder="e.g. Dedicated basement parking with lift access to 4th floor">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faqEmergency">Emergency Care Availability</label>
+              <input type="text" id="faqEmergency" class="glass-input" placeholder="e.g. 24/7 dental trauma triage on emergency helpline">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="faqInsurance">Insurance / Mediclaim / TPA Policies</label>
+              <input type="text" id="faqInsurance" class="glass-input" placeholder="e.g. Cashless Star Health, HDFC Ergo & itemized reimbursement bills">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="faqPayments">Accepted Payment Methods for AI</label>
+              <input type="text" id="faqPayments" class="glass-input" placeholder="e.g. UPI, All Major Credit/Debit Cards, Cash, 0% EMI">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="faqDentalNotes">Custom Dental Procedure Notes (RCT, Implants, Braces, Whitening, etc.)</label>
+            <textarea id="faqDentalNotes" class="glass-textarea" rows="3" placeholder="Provide any specific doctor philosophies, warranty on crowns/implants, or painless anesthesia techniques for MediBot to highlight..."></textarea>
+          </div>
+
+          <div class="onb-notice-box warning">
+            <i data-lucide="alert-triangle" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Safety Guardrail Built-in</h4>
+              <p>MediBot is an administrative concierge and scheduling assistant. It is strictly programmed not to diagnose medical conditions or prescribe medications independently.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 10: PATIENT BOOKING FIELDS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="10">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="list-checks"></i> Step 10: Patient Booking Fields</h2>
+            <p class="onb-step-desc">Choose which information your clinic requires from patients during online scheduling.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Core Patient Information Required:</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem;">
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: not-allowed; opacity: 0.8;">
+                <input type="checkbox" checked disabled> Patient Full Name (Mandatory)
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: not-allowed; opacity: 0.8;">
+                <input type="checkbox" checked disabled> Mobile Number (Mandatory)
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldEmail" checked> Email Address
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldService" checked> Selected Dental Service
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldDate" checked> Appointment Date
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldTime" checked> Preferred Time Slot
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldAge"> Patient Age / Date of Birth
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldGender"> Gender
+              </label>
+              <label class="glass-input" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="bkFieldComplaint" checked> Chief Complaint / Reason for Visit
+              </label>
+            </div>
+          </div>
+
+          <div class="onb-notice-box">
+            <i data-lucide="shield" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Patient Privacy Standard</h4>
+              <p>We minimize form friction by only asking patients for essential booking details, ensuring high appointment conversion rates while safeguarding medical privacy.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 11: BRANDING & ASSETS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="11">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="palette"></i> Step 11: Clinic Branding &amp; Visual Design</h2>
+            <p class="onb-step-desc">Upload your clinic logo, photos, and choose brand color accents.</p>
+          </div>
+
+          <!-- Logo Dropzone -->
+          <div class="form-group">
+            <label class="form-label">Clinic Logo (PNG, JPG, WEBP — Max 5MB)</label>
+            <div class="onb-dropzone" onclick="document.getElementById('logoFileInput').click()">
+              <input type="file" id="logoFileInput" class="hidden" accept="image/png,image/jpeg,image/webp" onchange="OnboardingApp.handleFileUpload(this, 'logo')">
+              <div class="onb-dropzone-icon"><i data-lucide="upload-cloud"></i></div>
+              <h4 class="onb-dropzone-title">Click to upload clinic logo</h4>
+              <p class="onb-dropzone-hint">Transparent PNG recommended</p>
+              <div id="logoPreviewWrap" class="onb-file-preview-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Clinic Photos Dropzone -->
+          <div class="form-group">
+            <label class="form-label">Clinic / Operatory Photos (Max 5MB per file)</label>
+            <div class="onb-dropzone" onclick="document.getElementById('clinicPhotosInput').click()">
+              <input type="file" id="clinicPhotosInput" class="hidden" accept="image/png,image/jpeg,image/webp" multiple onchange="OnboardingApp.handleFileUpload(this, 'clinic_photo')">
+              <div class="onb-dropzone-icon"><i data-lucide="image"></i></div>
+              <h4 class="onb-dropzone-title">Click to upload clinic interior / reception photos</h4>
+              <p class="onb-dropzone-hint">Upload up to 5 high-resolution photos</p>
+              <div id="clinicPhotosPreviewWrap" class="onb-file-preview-wrap"></div>
+            </div>
+          </div>
+
+          <!-- Colors & Theme -->
+          <div class="form-row mt-4">
+            <div class="form-group">
+              <label class="form-label" for="primaryColor">Primary Brand Color</label>
+              <div class="onb-color-row">
+                <input type="color" id="primaryColorPicker" value="#06b6d4" onchange="document.getElementById('primaryColor').value = this.value">
+                <input type="text" id="primaryColor" class="glass-input" value="#06b6d4" oninput="document.getElementById('primaryColorPicker').value = this.value">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="secondaryColor">Secondary Accent Color</label>
+              <div class="onb-color-row">
+                <input type="color" id="secondaryColorPicker" value="#0d9488" onchange="document.getElementById('secondaryColor').value = this.value">
+                <input type="text" id="secondaryColor" class="glass-input" value="#0d9488" oninput="document.getElementById('secondaryColorPicker').value = this.value">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="designPreference">Design Aesthetic Preference</label>
+              <select id="designPreference" class="glass-select">
+                <option value="Modern" selected>Modern (Clean Dark Mode + Glow Accents)</option>
+                <option value="Minimal">Minimal (Subtle, sleek &amp; crisp)</option>
+                <option value="Premium">Premium (High-end luxury aesthetic)</option>
+                <option value="Professional">Professional (Classic clinical medical)</option>
+                <option value="Custom">Custom (Tailored to brand guidelines)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="referenceWebsite">Reference Website (Design Inspiration)</label>
+              <input type="url" id="referenceWebsite" class="glass-input" placeholder="e.g. https://awwwards.com or dental site you like">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 12: DOMAIN & TECHNICAL INFORMATION
+             ========================================== -->
+        <section class="onb-step-pane" data-step="12">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="server"></i> Step 12: Domain &amp; Technical Setup</h2>
+            <p class="onb-step-desc">Help us coordinate domain routing, DNS configuration, and technical hosting.</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="techDomain">Existing Domain (if owned)</label>
+              <input type="text" id="techDomain" class="glass-input" placeholder="e.g. yourclinic.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="techDomainProvider">Domain Registrar / Provider</label>
+              <input type="text" id="techDomainProvider" class="glass-input" placeholder="e.g. GoDaddy, Namecheap, Cloudflare, Google">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="techHosting">Existing Hosting (if any)</label>
+              <input type="text" id="techHosting" class="glass-input" placeholder="e.g. Hostinger, AWS, cPanel, Vercel, None">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="techPlatform">Website CMS / Platform (if any)</label>
+              <input type="text" id="techPlatform" class="glass-input" placeholder="e.g. WordPress, Webflow, Custom HTML, None">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Technical Contact Person:</label>
+            <div class="form-row-3">
+              <input type="text" id="techContactName" class="glass-input" placeholder="Contact Name">
+              <input type="tel" id="techContactPhone" class="glass-input" placeholder="Contact Phone">
+              <input type="email" id="techContactEmail" class="glass-input" placeholder="Contact Email">
+            </div>
+          </div>
+
+          <div class="onb-notice-box security">
+            <i data-lucide="shield-check" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>No Passwords Policy</h4>
+              <p>Never enter domain, hosting or server passwords on this form. Secure collaborator access (DNS delegations or temporary tokens) will be coordinated directly with your technical contact.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 13: BILLING INFORMATION
+             ========================================== -->
+        <section class="onb-step-pane" data-step="13">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="receipt"></i> Step 13: Billing &amp; Invoicing Details</h2>
+            <p class="onb-step-desc">Enter legal business credentials for SaaS platform invoicing and GST receipts.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="billingLegalName">Legal / Business Name <span class="req-star">*</span></label>
+            <input type="text" id="billingLegalName" class="glass-input" placeholder="e.g. Your Dental Healthcare Private Limited" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="billingAddress">Registered Billing Address <span class="req-star">*</span></label>
+            <textarea id="billingAddress" class="glass-textarea" rows="2" placeholder="e.g. 123 Healthcare Avenue, Suite 400, Your City, State - PIN" required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="billingEmail">Billing / Accounts Email <span class="req-star">*</span></label>
+              <input type="email" id="billingEmail" class="glass-input" placeholder="e.g. accounts@yourclinic.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="billingGstin">GSTIN Number (Optional)</label>
+              <input type="text" id="billingGstin" class="glass-input" placeholder="e.g. 07AAAAA0000A1Z5">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             STEP 14: ADDITIONAL REQUIREMENTS
+             ========================================== -->
+        <section class="onb-step-pane" data-step="14">
+          <div class="onb-step-header">
+            <h2 class="onb-step-title"><i data-lucide="check-square"></i> Step 14: Additional Requirements &amp; Review</h2>
+            <p class="onb-step-desc">Specify any custom staff access, integrations, or special instructions before final submission.</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="addReqNotes">Additional Requirements or Custom Feature Requests</label>
+            <textarea id="addReqNotes" class="glass-textarea" rows="4" placeholder="Mention any custom workflows, WhatsApp templates, doctor-specific schedules, or integrations you would like included in your clinic's setup..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Multiple Doctors / Staff Accounts Required?</label>
+              <select id="addReqStaff" class="glass-select">
+                <option value="yes" selected>Yes (Multiple staff logins)</option>
+                <option value="no">No (Single clinic owner login)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Separate Reception Admin Account Required?</label>
+              <select id="addReqAdmin" class="glass-select">
+                <option value="yes" selected>Yes</option>
+                <option value="no">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="onb-notice-box security">
+            <i data-lucide="check-circle" class="onb-notice-icon"></i>
+            <div class="onb-notice-content">
+              <h4>Ready for Submission</h4>
+              <p>Clicking Submit will securely transmit your structured clinic configuration to our onboarding deployment team. You will receive a unique Onboarding Reference ID.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navigation Action Buttons -->
+        <div class="onb-nav-bar">
+          <button type="button" class="btn btn-secondary" id="btnPrevStep" onclick="OnboardingApp.prevStep()" style="visibility: hidden;">
+            <i data-lucide="arrow-left"></i>
+            <span>Previous Step</span>
+          </button>
+
+          <div style="display: flex; gap: 0.75rem;">
+            <button type="button" class="btn btn-primary btn-lg" id="btnNextStep" onclick="OnboardingApp.nextStep()">
+              <span>Next Step</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg hidden" id="btnSubmitForm">
+              <i data-lucide="send"></i>
+              <span>Submit Clinic Onboarding</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="wizardAlertBox" class="onb-alert-banner hidden"></div>
+      </form>
+    </div>
+
+    <!-- SUCCESS SCREEN (Shown upon successful submission) -->
+    <div id="onbSuccessScreen" class="onb-form-card onb-success-card hidden">
+      <div class="onb-success-icon-wrap">
+        <i data-lucide="check" style="width: 44px; height: 44px;"></i>
+      </div>
+      <h2 class="onb-hero-title" style="font-size: 2.25rem;">Onboarding Submitted Successfully</h2>
+      <p class="onb-hero-subtitle">
+        Thank you! Your onboarding details have been submitted. Our team will review your information and begin configuring your MediBot clinic platform.
+      </p>
+
+      <div class="onb-ref-box">
+        <div class="onb-ref-row">
+          <span class="onb-ref-label">Reference ID</span>
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <span class="onb-ref-code" id="successRefId">ONB-2026-XXXX</span>
+            <button type="button" class="onb-copy-btn" onclick="OnboardingApp.copyReferenceId()">
+              <i data-lucide="copy" class="icon-xs"></i>
+              <span id="copyBtnText">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="onb-ref-row">
+          <span class="onb-ref-label">Submission Date</span>
+          <span style="font-weight: 600; color: #f8fafc;" id="successDateText">September 9, 2026</span>
+        </div>
+        <div class="onb-ref-row" style="margin-bottom: 0;">
+          <span class="onb-ref-label">Status</span>
+          <span style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;">Submitted</span>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 2rem;">
+        <button type="button" class="btn btn-secondary" onclick="window.print()">
+          <i data-lucide="printer"></i>
+          <span>Print / Save Summary</span>
+        </button>
+        <a href="/" class="btn btn-primary">
+          <i data-lucide="home"></i>
+          <span>Return to Homepage</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/safe-render.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script>
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
